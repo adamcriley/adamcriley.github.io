@@ -6,7 +6,7 @@ const WIDGET_CONFIG = {
     enableClaudeAPI: true,
     fallbackToSimulation: true,
     maxBooksToShow: 50,
-    defaultSortBy: "rating", // rating, title, author, dateAdded
+    defaultSortBy: "title", // rating, title, author, dateAdded
     showBookCovers: true,
     showRatings: true,
     showDuration: true,
