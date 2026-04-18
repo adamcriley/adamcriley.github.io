@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Gardens of Stillwater</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-50: #EAF3DE;
+    --green-100: #C0DD97;
+    --green-200: #97C459;
+    --green-400: #639922;
+    --green-600: #3B6D11;
+    --green-800: #27500A;
+    --green-900: #173404;
+    --earth-light: #F5F0E8;
+    --white: #FAFEF7;
+    --text-dark: #1A2E0D;
+    --text-muted: #6B7A5A;
+    --pad-x: clamp(1.25rem, 5vw, 5rem);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    background: var(--white);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem var(--pad-x);
+    background: rgba(23, 52, 4, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(192, 221, 151, 0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--green-50);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .nav-logo span { color: var(--green-200); font-style: italic; }
+
+  .nav-links { list-style: none; display: flex; gap: 2rem; }
+  .nav-links li a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(234, 243, 222, 0.75);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links li a:hover { color: var(--green-100); }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--green-50);
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-drawer {
+    display: none;
+    position: fixed;
+    top: 56px; left: 0; right: 0;
+    background: rgba(23, 52, 4, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 1.25rem var(--pad-x) 1.75rem;
+    border-bottom: 1px solid rgba(192, 221, 151, 0.15);
+    z-index: 199;
+    flex-direction: column;
+  }
+  .nav-drawer.open { display: flex; }
+  .nav-drawer a {
+    display: block;
+    padding: 0.9rem 0;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--green-50);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(192, 221, 151, 0.1);
+    letter-spacing: 0.04em;
+  }
+  .nav-drawer a:last-child { border-bottom: none; }
+
+  /* HERO
+  =====================================================
+  HERO BACKGROUND IMAGE
+  Replace the gradient placeholder with your photo:
+
+    background-image:
+      linear-gradient(...)  <- keep this overlay
+      url('your-photo.jpg');  <- add your image here
+
+  Recommended: wide landscape photo, 1800px+ wide.
+  The gradient overlay keeps the text readable.
+  ===================================================== */
+  .hero {
+    min-height: 100svh;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 7rem var(--pad-x) 5rem;
+    position: relative;
+    overflow: hidden;
+    background-image:
+      linear-gradient(175deg,
+        rgba(23, 52, 4, 0.15) 0%,
+        rgba(23, 52, 4, 0.78) 60%,
+        rgba(23, 52, 4, 0.55) 100%
+      ),
+      linear-gradient(160deg, #27500A 0%, #3B6D11 28%, #639922 58%, #97C459 78%, #C0DD97 100%);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-100);
+    margin-bottom: 1.5rem;
+    padding: 0.4rem 1rem;
+    background: rgba(99, 153, 34, 0.3);
+    border-radius: 999px;
+    border: 1px solid rgba(192, 221, 151, 0.4);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  h1 em { font-style: italic; color: var(--green-100); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: rgba(234, 243, 222, 0.88);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.85;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 0.85rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: var(--green-600);
+    color: #fff;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--green-800); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    color: var(--green-50);
+    border: 1.5px solid rgba(192, 221, 151, 0.5);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover { background: rgba(99,153,34,0.2); border-color: var(--green-100); }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--green-800);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .stat-item {
+    padding: 2rem var(--pad-x);
+    text-align: center;
+    border-right: 1px solid rgba(192, 221, 151, 0.15);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--green-100);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--green-200);
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+  }
+  .stat-desc {
+    font-size: 0.82rem;
+    color: var(--green-100);
+    opacity: 0.5;
+    line-height: 1.6;
+    max-width: 180px;
+    margin: 0 auto;
+  }
+
+  /* SHARED */
+  section { padding: 5rem var(--pad-x); }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 4vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--green-900);
+    letter-spacing: -0.01em;
+  }
+  h2 em { font-style: italic; color: var(--green-600); }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green-400);
+    display: block;
+    margin-bottom: 0.85rem;
+  }
+
+  /* INTRO */
+  .intro { background: var(--earth-light); }
+  .intro-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .intro-text p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 1.25rem;
+    line-height: 1.85;
+  }
+  .intro-text p + p { margin-top: 0.85rem; }
+
+  .intro-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .istat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid rgba(99, 153, 34, 0.15);
+  }
+  .istat-card:first-child {
+    grid-column: 1 / -1;
+    background: var(--green-800);
+    border-color: transparent;
+  }
+  .istat-card:first-child .istat-num { color: var(--green-50); }
+  .istat-card:first-child .istat-lbl { color: var(--green-200); opacity: 0.9; }
+  .istat-card:first-child .istat-desc { color: var(--green-100); opacity: 0.65; }
+  .istat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 600;
+    color: var(--green-800); line-height: 1; margin-bottom: 0.25rem;
+  }
+  .istat-lbl {
+    font-size: 0.72rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-muted); margin-bottom: 0.4rem;
+  }
+  .istat-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* HOW IT WORKS */
+  .how-it-works { background: var(--white); }
+  .how-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+    gap: 2rem;
+  }
+  .how-header p {
+    font-size: 1rem; color: var(--text-muted);
+    max-width: 360px; line-height: 1.8; flex-shrink: 0;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 2.4rem;
+    left: calc(16.6% + 1.5rem);
+    right: calc(16.6% + 1.5rem);
+    height: 1px;
+    background: linear-gradient(to right, var(--green-200), var(--green-100));
+  }
+  .step-num {
+    width: 4.8rem; height: 4.8rem;
+    border-radius: 50%;
+    background: var(--green-50);
+    border: 1.5px solid var(--green-100);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600;
+    color: var(--green-600);
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .step:nth-child(2) .step-num { background: var(--green-400); border-color: var(--green-400); color: white; }
+  h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--green-900);
+    margin-bottom: 0.65rem; line-height: 1.2;
+  }
+  .step p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; }
+
+  /* WHY */
+  .why { background: var(--green-900); position: relative; overflow: hidden; }
+  .why::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 480px; height: 480px;
+    background: rgba(99, 153, 34, 0.1);
+    border-radius: 50%; pointer-events: none;
+  }
+  .why .section-label { color: var(--green-200); }
+  .why h2 { color: var(--green-50); }
+  .why h2 em { color: var(--green-200); }
+  .why-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    position: relative; z-index: 1;
+  }
+  .why-text p {
+    color: var(--green-100); opacity: 0.78;
+    font-size: 1rem; margin-top: 1.25rem;
+    line-height: 1.85;
+  }
+  .why-text .btn-primary { margin-top: 2rem; background: var(--green-400); }
+  .why-feature {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; gap: 1.1rem; align-items: flex-start;
+  }
+  .why-feature:last-child { border-bottom: none; }
+  .why-icon {
+    width: 2.4rem; height: 2.4rem; flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(99, 153, 34, 0.22);
+    border: 1px solid rgba(99, 153, 34, 0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 0.15rem;
+  }
+  .why-icon svg { width: 15px; height: 15px; }
+  h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 600;
+    color: white; margin-bottom: 0.3rem;
+  }
+  .why-feature p { font-size: 0.88rem; color: rgba(192, 221, 151, 0.7); line-height: 1.7; }
+
+  /* TESTIMONIAL */
+  .testimonial { background: var(--green-50); }
+  .testimonial-inner { text-align: center; max-width: 740px; margin: 0 auto; }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem; color: var(--green-100);
+    line-height: 0.5; display: block; margin-bottom: 1rem;
+  }
+  blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.25rem, 3vw, 1.9rem);
+    font-style: italic;
+    color: var(--green-800); line-height: 1.55; margin-bottom: 1.75rem;
+  }
+  .testimonial-author {
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .testimonial-stars { display: flex; gap: 4px; justify-content: center; margin-bottom: 1.5rem; }
+  .star {
+    width: 16px; height: 16px; background: var(--green-400);
+    clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  }
+
+  /* CTA */
+  .cta { background: white; text-align: center; }
+  .cta-inner { max-width: 600px; margin: 0 auto; }
+  .cta h2 { margin-bottom: 1rem; }
+  .cta-body-text {
+    font-size: 1rem; color: var(--text-muted);
+    margin-bottom: 2.5rem; line-height: 1.85;
+  }
+  .cta-form {
+    display: flex; gap: 0.75rem;
+    max-width: 460px; margin: 0 auto 1rem;
+  }
+  .cta-form input {
+    flex: 1; min-width: 0;
+    padding: 0.9rem 1.25rem;
+    border: 1.5px solid var(--green-100);
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--text-dark);
+    background: var(--white); outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-form input:focus { border-color: var(--green-400); }
+  .cta-note { font-size: 0.8rem; color: var(--text-muted); opacity: 0.65; }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-900);
+    padding: 2.5rem var(--pad-x);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--green-50);
+  }
+  .footer-logo span { color: var(--green-200); font-style: italic; }
+  footer p { font-size: 0.8rem; color: var(--green-200); opacity: 0.5; }
+  footer ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  footer ul li a {
+    font-size: 0.8rem; color: var(--green-200);
+    text-decoration: none; opacity: 0.6; transition: opacity 0.2s;
+  }
+  footer ul li a:hover { opacity: 1; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+  }
+
+  @media (max-width: 800px) {
+    .intro-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .why-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .how-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .how-header p { max-width: 100%; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 3.5rem var(--pad-x); }
+
+    .stats-strip { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(192, 221, 151, 0.15); padding: 1.75rem var(--pad-x); }
+    .stat-item:last-child { border-bottom: none; }
+
+    .intro-stats { grid-template-columns: 1fr; }
+    .istat-card:first-child { grid-column: 1; }
+
+    .steps { grid-template-columns: 1fr; gap: 2rem; }
+    .steps::before { display: none; }
+
+    .cta-form { flex-direction: column; }
+    .cta-form .btn-primary { text-align: center; }
+
+    footer { flex-direction: column; text-align: center; }
+    footer ul { justify-content: center; }
+  }
+
+  @media (max-width: 380px) {
+    .hero-btns { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-ghost { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Home Gardens <span>of Stillwater</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Toggle menu" onclick="this.classList.toggle('open'); document.getElementById('nav-drawer').classList.toggle('open');">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer" id="nav-drawer">
+  <a href="#how" onclick="closeDrawer()">Process</a>
+  <a href="#why" onclick="closeDrawer()">Why Us</a>
+  <a href="#contact" onclick="closeDrawer()">Contact</a>
+</div>
+
+<section class="hero">
+  <div class="hero-content reveal">
+    <span class="hero-eyebrow">Professional Landscape Design</span>
+    <h1>Your dream yard is <em>closer</em> than you think</h1>
+    <p class="hero-sub">We create custom, sustainable landscape plans that fit your vision, your budget, and your lifestyle — and teach you everything you need to bring it to life yourself.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Start Your Plan</a>
+      <a href="#how" class="btn-ghost">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <div class="stat-num">70%</div>
+    <div class="stat-label">Average Savings</div>
+    <div class="stat-desc">vs. hiring a full-service installation firm</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.1s">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Independent</div>
+    <div class="stat-desc">No nursery ties — only the best plants for you</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:0.2s">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Plant Palette</div>
+    <div class="stat-desc">Full range of available plant material</div>
+  </div>
+</div>
+
+<section class="intro" id="about">
+  <div class="intro-inner">
+    <div class="intro-text reveal">
+      <span class="section-label">Our Philosophy</span>
+      <h2>Beautiful landscapes shouldn't <em>break the bank</em></h2>
+      <p>A professionally designed yard isn't just for those with unlimited budgets. You have the drive to create something extraordinary — we give you the plan, the knowledge, and the confidence to make it happen.</p>
+      <p>Our custom Master Landscape Design Plans are built around you: your property, your tastes, and your goals. We use sustainable design principles and thoughtfully chosen plants to create a yard that's beautiful, functional, and genuinely easy to care for.</p>
+    </div>
+    <div class="intro-stats reveal">
+      <div class="istat-card">
+        <div class="istat-num">70%</div>
+        <div class="istat-lbl">Of Installation Cost is Labor</div>
+        <div class="istat-desc">When you install yourself, you unlock enormous savings — without sacrificing the professional result.</div>
+      </div>
+      <div class="istat-card">
+        <div class="istat-num">100%</div>
+        <div class="istat-lbl">Independent</div>
+        <div class="istat-desc">No nursery affiliation. Just the best plants for your yard.</div>
+      </div>
+      <div class="istat-card">
+        <div class="istat-num">∞</div>
+        <div class="istat-lbl">Plant Palette</div>
+        <div class="istat-desc">Not limited to any in-house catalog. We choose from everything.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="how">
+  <div class="how-header reveal">
+    <div>
+      <span class="section-label">The Process</span>
+      <h2>From vision to <em>reality</em></h2>
+    </div>
+    <p>Three clear steps that transform your outdoor space — with you informed and in control every step of the way.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3>Share Your Vision</h3>
+      <p>We start by listening. Tell us how you want to use your space, what inspires you, and what your property's unique challenges are. Your lifestyle drives every decision.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:0.12s">
+      <div class="step-num">02</div>
+      <h3>Receive Your Custom Plan</h3>
+      <p>We create a comprehensive Master Landscape Design Plan — complete with plant selections, placement, and layout — all chosen for beauty, sustainability, and low long-term maintenance.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:0.24s">
+      <div class="step-num">03</div>
+      <h3>Learn &amp; Install with Confidence</h3>
+      <p>We educate you alongside your design. You'll have the knowledge to install with confidence, reduce chemical use, lower your carbon footprint, and enjoy results that last.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="why-text reveal">
+      <span class="section-label">Why Choose Home Gardens</span>
+      <h2>We work <em>only</em> for you</h2>
+      <p>Unlike designers tied to nurseries or installation crews, our only goal is to create the best possible outcome for you and your property. That independence makes all the difference.</p>
+      <a href="#contact" class="btn-primary">Get Your Free Consultation</a>
+    </div>
+    <div class="why-features reveal">
+      <div class="why-feature">
+        <div class="why-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1C4.13 1 1 4.13 1 8s3.13 7 7 7 7-3.13 7-7-3.13-7-7-7zm3.2 5.6l-3.7 3.7a.7.7 0 01-1 0L4.8 8.6a.7.7 0 011-1L7 8.8l3.2-3.2a.7.7 0 011 1z" fill="#97C459"/></svg></div>
+        <div>
+          <h4>Truly Independent Advice</h4>
+          <p>Not affiliated with any nursery, supplier, or install crew — every recommendation is made purely in your interest, from the widest possible plant palette.</p>
+        </div>
+      </div>
+      <div class="why-feature">
+        <div class="why-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1C4.13 1 1 4.13 1 8s3.13 7 7 7 7-3.13 7-7-3.13-7-7-7zm3.2 5.6l-3.7 3.7a.7.7 0 01-1 0L4.8 8.6a.7.7 0 011-1L7 8.8l3.2-3.2a.7.7 0 011 1z" fill="#97C459"/></svg></div>
+        <div>
+          <h4>Education Built Into Every Plan</h4>
+          <p>We make sure you understand every plant choice and placement decision so you can install with confidence and care for your landscape long-term.</p>
+        </div>
+      </div>
+      <div class="why-feature">
+        <div class="why-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1C4.13 1 1 4.13 1 8s3.13 7 7 7 7-3.13 7-7-3.13-7-7-7zm3.2 5.6l-3.7 3.7a.7.7 0 01-1 0L4.8 8.6a.7.7 0 011-1L7 8.8l3.2-3.2a.7.7 0 011 1z" fill="#97C459"/></svg></div>
+        <div>
+          <h4>Sustainable by Design</h4>
+          <p>Good plant placement means less watering, fewer chemicals, lower maintenance costs, and a smaller carbon footprint — without sacrificing beauty.</p>
+        </div>
+      </div>
+      <div class="why-feature">
+        <div class="why-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1C4.13 1 1 4.13 1 8s3.13 7 7 7 7-3.13 7-7-3.13-7-7-7zm3.2 5.6l-3.7 3.7a.7.7 0 01-1 0L4.8 8.6a.7.7 0 011-1L7 8.8l3.2-3.2a.7.7 0 011 1z" fill="#97C459"/></svg></div>
+        <div>
+          <h4>Professional Results, Accessible Costs</h4>
+          <p>Expert design at a fraction of a full-service firm's price. Your savings go straight into your landscape, not someone else's overhead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="testimonial-inner reveal">
+    <span class="quote-mark">"</span>
+    <div class="testimonial-stars">
+      <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+    </div>
+    <blockquote>Working with Home Gardens of Stillwater was the best decision we made for our home. The plan was so clear and detailed — we installed the whole thing ourselves and saved thousands. Our neighbors keep asking who we hired!</blockquote>
+    <p class="testimonial-author">— Louisa &amp; Adam R., Homeowners</p>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="cta-inner reveal">
+    <span class="section-label">Get Started</span>
+    <h2>Ready to <em>transform</em> your yard?</h2>
+    <p class="cta-body-text">Tell us about your project and we'll be in touch to schedule your free initial consultation. There's no obligation — just a conversation about the possibilities.</p>
+    <div class="cta-form">
+      <input type="email" placeholder="Your email address">
+      <a href="mailto:hello@website.com" class="btn-primary">Contact Us</a>
+    </div>
+    <p class="cta-note">Or call us directly — we'd love to talk about your yard.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Home Gardens <span>of Stillwater</span></div>
+  <p>© 2026 Home Gardens of Stillwater. All rights reserved.</p>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  function closeDrawer() {
+    document.getElementById('nav-drawer').classList.remove('open');
+    document.querySelector('.nav-toggle').classList.remove('open');
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
