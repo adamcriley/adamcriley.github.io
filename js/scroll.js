@@ -15,6 +15,7 @@
   var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrow = window.matchMedia('(max-width: 820px)');
+  var touch = window.matchMedia('(pointer: coarse)').matches || (narrow.matches && navigator.maxTouchPoints > 0);
   var scenes = [].slice.call(document.querySelectorAll('[data-scene]'));
   var locals = [].slice.call(document.querySelectorAll('[data-local]'));
   var accents = [].slice.call(document.querySelectorAll('[data-accent]'));
@@ -50,76 +51,109 @@
     vw = window.innerWidth;
     sizeTracks();
     read();
+    wake();
   }
 
+  /* On phones the address bar sliding in and out fires resize over and over
+     mid-scroll. Only a change of width is a real layout change there. */
+  function onResize() {
+    if (touch && window.innerWidth === vw) return;
+    measure();
+  }
+
+  /* Reads all happen before writes, so a scroll never forces a second layout. */
+  var activeAccent = null, isScrolled = null;
   function read() {
-    var y = window.scrollY;
-    scenes.forEach(function (s, i) {
-      var r = s.getBoundingClientRect();
-      var len = r.height - vh;
-      state[i].target = len > 0 ? clamp(-r.top / len, 0, 1) : (r.top < vh && r.bottom > 0 ? 1 : 0);
-    });
-
-    var max = document.body.scrollHeight - vh;
-    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
-    if (nav) nav.classList.toggle('scrolled', y > vh * 0.6);
-
-    var mid = vh * 0.45, active = null;
+    var y = window.scrollY, mid = vh * 0.45, active = null;
+    var rects = scenes.map(function (s) { return s.getBoundingClientRect(); });
     accents.forEach(function (a) {
       var r = a.getBoundingClientRect();
       if (r.top <= mid && r.bottom > mid) active = a;
     });
-    if (active) {
-      root.style.setProperty('--nav-accent', active.dataset.accent);
-      var id = active.id;
-      navLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + id); });
-    }
+    var max = document.body.scrollHeight - vh;
 
+    rects.forEach(function (r, i) {
+      var len = r.height - vh;
+      state[i].target = len > 0 ? clamp(-r.top / len, 0, 1) : (r.top < vh && r.bottom > 0 ? 1 : 0);
+    });
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max, 0, 1) : 0) + ')';
+    var scrolled = y > vh * 0.6;
+    if (nav && scrolled !== isScrolled) { isScrolled = scrolled; nav.classList.toggle('scrolled', scrolled); }
+    if (active && active !== activeAccent) {
+      activeAccent = active;
+      if (nav) nav.style.setProperty('--nav-accent', active.dataset.accent);
+      navLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + active.id); });
+    }
   }
 
-  /* Per-element progress. Runs every frame because a pinned track keeps
-     gliding (eased) after the scroll event that moved it. */
+  /* Per-element progress. Runs while anything is moving, because a pinned track
+     keeps gliding (eased) after the scroll event that moved it. */
   function readLocals() {
-    locals.forEach(function (el) {
-      var r = el.getBoundingClientRect(), lp;
-      if (el.closest('.track') && !narrow.matches && !reduced) {
-        lp = clamp((vw - r.left) / (Math.min(r.width, vw) * 0.8), 0, 1);
-      } else {
-        var span = el.dataset.range ? vh * parseFloat(el.dataset.range) : Math.min(r.height, vh) * 0.9;
-        lp = clamp((vh - r.top) / span, 0, 1);
-      }
-      var v = lp.toFixed(3);
+    var sideways = !narrow.matches && !reduced;
+    var vals = locals.map(function (el) {
+      var r = el.getBoundingClientRect();
+      if (sideways && el._inTrack) return clamp((vw - r.left) / (Math.min(r.width, vw) * 0.8), 0, 1);
+      var span = el.dataset.range ? vh * parseFloat(el.dataset.range) : Math.min(r.height, vh) * 0.9;
+      return clamp((vh - r.top) / span, 0, 1);
+    });
+    vals.forEach(function (lp, i) {
+      var v = lp.toFixed(3), el = locals[i];
       if (el._lp !== v) { el._lp = v; el.style.setProperty('--lp', v); }
     });
   }
+  locals.forEach(function (el) { el._inTrack = !!el.closest('.track'); });
 
-  function frame() {
-    var ease = reduced ? 1 : 0.12;
-    scenes.forEach(function (s, i) {
-      var st = state[i];
-      var d = st.target - st.cur;
-      if (Math.abs(d) > 0.0002) {
-        st.cur += d * ease;
-        s.style.setProperty('--p', st.cur.toFixed(4));
-      }
-    });
-    cmx += (mx - cmx) * 0.06;
-    cmy += (my - cmy) * 0.06;
-    root.style.setProperty('--mx', cmx.toFixed(4));
-    root.style.setProperty('--my', cmy.toFixed(4));
-    readLocals();
+  /* The loop sleeps once everything has settled; scrolling wakes it. */
+  var running = false, lastT = 0;
+  function wake() {
+    if (running) return;
+    running = true; lastT = 0;
     requestAnimationFrame(frame);
   }
+  function frame(t) {
+    /* ease by elapsed time, so a slow frame doesn't make the page feel laggy */
+    var dt = lastT ? Math.min(t - lastT, 100) : 16.7;
+    lastT = t;
+    var ease = reduced ? 1 : 1 - Math.pow(touch ? 0.78 : 0.88, dt / 16.7);
+    var moving = false;
+    scenes.forEach(function (s, i) {
+      var st = state[i], d = st.target - st.cur;
+      if (d === 0) return;
+      if (Math.abs(d) > 0.0005) { st.cur += d * ease; moving = true; } else st.cur = st.target;
+      s.style.setProperty('--p', st.cur.toFixed(4));
+    });
+    if (Math.abs(mx - cmx) + Math.abs(my - cmy) > 0.001) {
+      var k = 1 - Math.pow(0.94, dt / 16.7);
+      cmx += (mx - cmx) * k;
+      cmy += (my - cmy) * k;
+      root.style.setProperty('--mx', cmx.toFixed(4));
+      root.style.setProperty('--my', cmy.toFixed(4));
+      moving = true;
+    }
+    readLocals();
+    if (moving) requestAnimationFrame(frame); else running = false;
+  }
 
-  window.addEventListener('scroll', read, { passive: true });
-  window.addEventListener('resize', measure);
+  window.addEventListener('scroll', function () { read(); wake(); }, { passive: true });
+  window.addEventListener('resize', onResize);
   narrow.addEventListener && narrow.addEventListener('change', measure);
   window.addEventListener('load', measure);
-  if (!reduced) {
+  /* late images and fonts can shift the page without a scroll */
+  if ('ResizeObserver' in window) new ResizeObserver(function () { read(); wake(); }).observe(document.body);
+  if (!reduced && !touch) {
     window.addEventListener('pointermove', function (e) {
       mx = e.clientX / vw - 0.5;
       my = e.clientY / vh - 0.5;
+      wake();
     }, { passive: true });
+  }
+
+  /* Sections well off screen pause their looping animations and give back their layers */
+  if ('IntersectionObserver' in window) {
+    var stage = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('offstage', !e.isIntersecting); });
+    }, { rootMargin: '40% 0px' });
+    document.querySelectorAll('.scene, .chapter').forEach(function (el) { stage.observe(el); });
   }
 
   /* One-shot reveals */
@@ -137,7 +171,7 @@
   /* Particles: twinkling stars and drifting fireflies / embers */
   function particles(canvas, opts) {
     var ctx = canvas.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
     var pts = [], w, h;
     function size() {
       w = canvas.clientWidth; h = canvas.clientHeight;
@@ -158,19 +192,24 @@
         vy: -opts.rise * (0.4 + Math.random())
       };
     }
-    var visible = true;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);
+    /* draw only while on screen, and at about 30fps on phones */
+    var visible = !('IntersectionObserver' in window), looping = false, last = 0, gap = touch ? 30 : 0;
+    function loop() { if (!looping && visible && !reduced) { looping = true; requestAnimationFrame(tick); } }
+    if (!visible) {
+      new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; loop(); }).observe(canvas);
     }
     function tick(t) {
-      if (visible) {
+      if (!visible && !reduced) { looping = false; return; }
+      if (reduced || t - last >= gap) {
+        var step = last ? Math.min((t - last) / 16.7, 4) : 1;
+        last = t;
         ctx.clearRect(0, 0, w, h);
         for (var i = 0; i < pts.length; i++) {
           var p = pts[i];
           var a = 0.35 + 0.65 * Math.abs(Math.sin(t / 1000 * p.sp + p.ph));
           if (opts.rise) {
-            p.x += p.vx + Math.sin(t / 1400 + p.ph) * 0.25;
-            p.y += p.vy;
+            p.x += (p.vx + Math.sin(t / 1400 + p.ph) * 0.25) * step;
+            p.y += p.vy * step;
             if (p.y < -10) pts[i] = spawn(false);
           }
           ctx.beginPath();
@@ -180,12 +219,15 @@
           ctx.fill();
         }
       }
-      requestAnimationFrame(tick);
+      if (!reduced) requestAnimationFrame(tick);
     }
     size();
-    window.addEventListener('resize', size);
-    if (reduced) { tick(0); return; }
-    requestAnimationFrame(tick);
+    window.addEventListener('resize', function () {
+      if (touch ? canvas.clientWidth === w : canvas.clientWidth === w && canvas.clientHeight === h) return;
+      size();
+      if (reduced) tick(0);
+    });
+    if (reduced) tick(0); else loop();
   }
 
   document.querySelectorAll('canvas[data-particles]').forEach(function (c) {
@@ -196,5 +238,4 @@
   });
 
   measure();
-  requestAnimationFrame(frame);
 })();

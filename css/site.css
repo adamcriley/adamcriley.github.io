@@ -22,7 +22,6 @@
   --shadow-1: 0 1px 0 rgba(0, 0, 0, .18), 0 6px 14px -6px rgba(0, 0, 0, .55);
   --shadow-2: 0 2px 0 rgba(0, 0, 0, .2), 0 18px 34px -12px rgba(0, 0, 0, .65);
   --mx: 0; --my: 0;
-  transition: --nav-accent 1s ease;
 }
 
 /* Section palettes: navy paper tinted toward each section's accent */
@@ -87,7 +86,7 @@ strong { color: var(--accent); font-weight: 600; }
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
   padding: 1.1rem clamp(1rem, 4vw, 3rem);
-  transition: background .4s, padding .4s, box-shadow .4s;
+  transition: --nav-accent 1s ease, background .4s, padding .4s, box-shadow .4s;
 }
 .nav.scrolled { background: var(--night); padding-block: .7rem; box-shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 20px -12px rgba(0, 0, 0, .7); }
 .brand { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; text-shadow: 2px 2px 0 rgba(0, 0, 0, .3); }
@@ -106,9 +105,11 @@ strong { color: var(--accent); font-weight: 600; }
 .scene { position: relative; }
 .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .layer { position: absolute; inset: 0; will-change: transform; pointer-events: none; }
+/* a canvas ignores inset:0 and sizes from its own pixels; without this it doubles on every resize */
+canvas.layer { width: 100%; height: 100%; }
 
 /* ------------------------------------------------------------------ hero */
-.hero { height: 290vh; }
+.hero { height: 210vh; }
 .hero .pin { background: var(--night); }
 
 .hero .sky {
@@ -161,7 +162,7 @@ strong { color: var(--accent); font-weight: 600; }
   animation: breathe 5s ease-in-out infinite;
 }
 .hero .fireflies { transform: translate3d(calc(var(--mx) * -60px), calc(var(--p, 0) * 18vh), 0); }
-.fern { width: auto; transform-origin: 50% 100%; filter: brightness(.7) drop-shadow(3px 5px 4px rgba(0, 0, 0, .4)); }
+.fern { width: auto; transform-origin: 50% 100%; filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .4)); }
 .fern.f1 { left: -3vw; bottom: -4vh; height: 34vh; }
 .fern.f2 { left: 16vw; bottom: -3vh; height: 16vh; }
 .fern.f3 { right: 17vw; bottom: -3vh; height: 14vh; scale: -1 1; }
@@ -512,7 +513,7 @@ strong { color: var(--accent); font-weight: 600; }
   .two-col, .two-col.center { grid-template-columns: 1fr; }
   .col-side { position: static; }
   .path { grid-template-columns: repeat(2, 1fr); }
-  .hero { height: 220vh; }
+  .hero { height: 150vh; }
   .moon { right: 6vw; top: 12vh; height: 13vh; }
   .cloud.c1 { height: 8vh; top: 16vh; } .cloud.c2 { height: 7vh; top: 27vh; } .cloud.c3 { display: none; }
   .mountains { height: 28vh; bottom: 14vh; left: -12vw; }
@@ -535,6 +536,27 @@ strong { color: var(--accent); font-weight: 600; }
   .grid, .grid.two { grid-template-columns: 1fr; }
   .campfire { height: 130vh; }
   .camp-ground { height: 30vh; background-position: 46% 100%; }
+}
+
+/* ------------------------------------------------------------------ performance */
+/* toggled by scroll.js for sections well off screen */
+.offstage *, .offstage *::before, .offstage *::after { animation-play-state: paused !important; }
+.offstage .d, .offstage .layer, .offstage .track { will-change: auto; }
+
+/* Phones and tablets: same scene without the per-frame filters and blending,
+   which are what make a phone GPU stutter and run out of memory */
+@media (max-width: 820px), (pointer: coarse) {
+  /* no full-screen grain blend: the colours are deepened directly to match */
+  body::after { display: none; }
+  :root { --night: #0e1721; }
+  .panel.suitless { background-color: #174044; }
+  .d, .moon, .mountains, .hero .sky, .hero .hiker, .bridge > img:first-child,
+  .paper-edge path, .phone.back, .panel.intro .fan, .pipe-icon { filter: none; }
+  .fern { filter: none; }
+  .water { animation: none; }
+  .hero .sky { background-image: url('../assets/art/sky-sm.webp'); }
+  .hill { background-image: url('../assets/art/hill-sm.webp'); }
+  .camp-ground { background-image: url('../assets/art/campfire-sm.webp'); }
 }
 
 /* ------------------------------------------------------------------ reduced motion */
