@@ -328,6 +328,32 @@ strong { color: var(--accent); font-weight: 600; }
 .btn.ghost { background: transparent; color: var(--text); border: 1.5px dashed rgba(236, 228, 209, .55); box-shadow: none; }
 .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
 
+/* Westlaw: two browser windows, Deep Research behind and Verify in front */
+.windows { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); aspect-ratio: 1100 / 640; }
+.window {
+  position: absolute; margin: 0; width: 70%; padding-top: 26px; border-radius: 10px;
+  background: radial-gradient(circle at 16px 13px, #d9694f 4px, transparent 4.6px), radial-gradient(circle at 31px 13px, #e6ab5c 4px, transparent 4.6px), radial-gradient(circle at 46px 13px, #8fae7c 4px, transparent 4.6px), var(--cream);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .25), 0 26px 50px -18px rgba(0, 0, 0, .75);
+  opacity: var(--u); transition: scale .35s ease;
+  animation: phone-float 8s ease-in-out infinite;
+}
+.window img { display: block; width: 100%; height: auto; border-radius: 0 0 10px 10px; }
+.window figcaption {
+  position: absolute; top: -14px; right: 22px; padding: .3rem .8rem; border-radius: 3px; font-size: .8rem;
+  background: color-mix(in srgb, var(--accent) 60%, var(--cream)); color: var(--ink);
+  box-shadow: 0 3px 6px -3px rgba(0, 0, 0, .5); transform: rotate(1.5deg);
+}
+.window.back {
+  left: 0; top: 0; --u: clamp(0, calc((var(--lp, 0) - .08) * 4), 1);
+  transform: translateY(calc((1 - var(--u)) * 60px)) rotate(-1.2deg);
+}
+.window.front {
+  right: 0; bottom: 0; z-index: 2; --u: clamp(0, calc((var(--lp, 0) - .2) * 4), 1);
+  transform: translateY(calc((1 - var(--u)) * 80px)) rotate(.8deg);
+  animation-duration: 9s; animation-delay: -3s;
+}
+.window:hover { z-index: 3; scale: 1.02; animation-play-state: paused; }
+
 /* ------------------------------------------------------------------ games */
 .games { min-height: 100vh; }
 .games .pin { display: flex; align-items: center; padding-top: 64px; box-sizing: border-box; }
@@ -503,6 +529,9 @@ strong { color: var(--accent); font-weight: 600; }
   .phones { height: 560px; aspect-ratio: auto; }
   .phone.back { right: auto; left: 0; }
   .phone.front { right: 0; }
+  .windows { aspect-ratio: auto; display: grid; gap: 2.2rem; }
+  .window, .window.back, .window.front { position: relative; inset: auto; width: 100%; }
+  .window img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
   .grid, .grid.two { grid-template-columns: 1fr; }
   .campfire { height: 130vh; }
   .camp-ground { height: 30vh; background-position: 46% 100%; }
