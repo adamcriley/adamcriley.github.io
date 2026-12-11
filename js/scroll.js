@@ -27,6 +27,11 @@
   var state = scenes.map(function () { return { cur: 0, target: 0 }; });
   var vh = window.innerHeight, vw = window.innerWidth;
   var mx = 0, my = 0, cmx = 0, cmy = 0;
+  /* Only these follow the pointer. Setting --mx on :root instead would restyle
+     every element on the page for every mouse move. */
+  var pointerHosts = [].slice.call(document.querySelectorAll('.hero .pin, .campfire .pin, .fan')).map(function (el) {
+    return { el: el, scene: el.closest('.scene') };
+  });
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
@@ -103,6 +108,16 @@
   }
   locals.forEach(function (el) { el._inTrack = !!el.closest('.track'); });
 
+  /* Scenes off screen are skipped; they are brought up to date as they return. */
+  function applyPointer() {
+    var px = cmx.toFixed(4), py = cmy.toFixed(4);
+    pointerHosts.forEach(function (h) {
+      if (h.scene.classList.contains('offstage')) return;
+      h.el.style.setProperty('--mx', px);
+      h.el.style.setProperty('--my', py);
+    });
+  }
+
   /* The loop sleeps once everything has settled; scrolling wakes it. */
   var running = false, lastT = 0;
   function wake() {
@@ -123,11 +138,10 @@
       s.style.setProperty('--p', st.cur.toFixed(4));
     });
     if (Math.abs(mx - cmx) + Math.abs(my - cmy) > 0.001) {
-      var k = 1 - Math.pow(0.94, dt / 16.7);
+      var k = 1 - Math.pow(0.85, dt / 16.7);
       cmx += (mx - cmx) * k;
       cmy += (my - cmy) * k;
-      root.style.setProperty('--mx', cmx.toFixed(4));
-      root.style.setProperty('--my', cmy.toFixed(4));
+      applyPointer();
       moving = true;
     }
     readLocals();
@@ -152,6 +166,7 @@
   if ('IntersectionObserver' in window) {
     var stage = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { e.target.classList.toggle('offstage', !e.isIntersecting); });
+      if (!touch) applyPointer();
     }, { rootMargin: '40% 0px' });
     document.querySelectorAll('.scene, .chapter').forEach(function (el) { stage.observe(el); });
   }

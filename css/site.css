@@ -1,7 +1,8 @@
 /* ==========================================================================
    adamcriley.github.io: cut-paper diorama
    Scroll progress arrives as --p (per scene, 0..1, eased) and --lp (per
-   element). Pointer position arrives as --mx / --my (-0.5..0.5) on :root.
+   element). Pointer position arrives as --mx / --my (-0.5..0.5) on the
+   elements scroll.js lists in pointerHosts.
    Each section sets its own paper accent (--accent) and background (--bg).
    ========================================================================== */
 
