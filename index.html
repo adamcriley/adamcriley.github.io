@@ -43,12 +43,11 @@
       <img class="d moon" src="assets/art/moon.webp" alt="" style="--dx:-10px; --dy:12vh; --ds:.04; --px:3">
       <img class="d cloud c1" src="assets/art/cloud-a.webp" alt="" style="--dx:-16px; --dy:-8vh; --ds:.1; --px:-6">
       <img class="d cloud c2" src="assets/art/cloud-a.webp" alt="" style="--dx:-22px; --dy:-6vh; --ds:.12; --px:6">
-      <img class="d cloud c3" src="assets/art/cloud-a.webp" alt="" style="--dx:-12px; --dy:-10vh; --ds:.08; --px:-2">
       <img class="d mountains" src="assets/art/mountains.webp" alt="" style="--dx:-18px; --dy:-3vh; --ds:.14; --px:-6">
       <div class="d hill" style="--dx:-28px; --dy:3vh; --ds:.25; --px:0"></div>
       <img class="d pines p1" src="assets/art/pines-a.webp" alt="" style="--dx:-34px; --dy:6vh; --ds:.4; --px:-9">
       <img class="d pines p2" src="assets/art/pines-b.webp" alt="" style="--dx:-34px; --dy:6vh; --ds:.4; --px:9">
-      <div class="d water" style="--dx:-40px; --dy:14vh; --ds:.5; --px:0"></div>
+      <div class="d wave w1" style="--dx:-30px; --dy:6vh; --ds:.2; --px:0"><i></i></div>
     </div>
 
     <div class="hero-title">
@@ -60,16 +59,13 @@
     </div>
 
     <div class="scenery front" aria-hidden="true">
-      <div class="d bridge" style="--dx:-52px; --dy:20vh; --ds:.9; --px:0">
-        <img src="assets/art/bridge.webp" alt="">
-        <img class="hiker" src="assets/art/hiker.webp" alt="">
-      </div>
+      <div class="d kayak" style="--dx:-40px; --dy:4vh; --ds:.1"><i></i></div>
+      <div class="d wave w2" style="--dx:-48px; --dy:8vh; --ds:.3; --px:0"><i></i></div>
+      <div class="d wave w3" style="--dx:-64px; --dy:12vh; --ds:.4; --px:0"><i></i></div>
     </div>
     <canvas class="layer fireflies" data-particles="fireflies" aria-hidden="true"></canvas>
     <div class="scenery front" aria-hidden="true">
       <img class="d fern f1" src="assets/art/fern-a.webp" alt="" style="--dx:-90px; --dy:30vh; --ds:1.4; --px:-22">
-      <img class="d fern f2" src="assets/art/fern-c.webp" alt="" style="--dx:-80px; --dy:30vh; --ds:1.2; --px:-12">
-      <img class="d fern f3" src="assets/art/fern-c.webp" alt="" style="--dx:-80px; --dy:30vh; --ds:1.2; --px:12">
       <img class="d fern f4" src="assets/art/fern-b.webp" alt="" style="--dx:-90px; --dy:30vh; --ds:1.4; --px:22">
     </div>
     <div class="hero-fade" aria-hidden="true"></div>
@@ -250,8 +246,22 @@
   <div class="wrap">
     <p class="eyebrow mono reveal">05 / side builds</p>
     <h2 class="reveal">Things I've <em>built</em></h2>
-    <p class="lead reveal">Small tools, built for real people (usually me), shipped as plain static pages.</p>
+    <p class="lead reveal">Small projects, built for real people (usually me).</p>
     <div class="grid two">
+      <a class="sheet build reveal" href="https://adamcriley.github.io/star-mission/" target="_blank" rel="noopener">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/art/rocket.webp" alt="">
+        <h3>Star Mission</h3>
+        <p>A scrolling space adventure for kids, from the Big Bang to the end of time. Tap to light the first stars, find hidden astronauts, and see real telescope photos. It can read itself aloud, too.</p>
+        <span class="go">launch <i>›</i><i>›</i><i>›</i></span>
+      </a>
+      <a class="sheet build reveal" href="https://github.com/adamcriley/edx_coursework/blob/HEAD/PH125.9_CarpManning.pdf" target="_blank" rel="noopener">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/art/scales.webp" alt="">
+        <h3>Predicting court outcomes</h3>
+        <p>My 2020 data science capstone, in R: machine learning models trained on decades of coded federal district court opinions. The best one called about 65% of rulings correctly, and the paper is candid about the limits.</p>
+        <span class="go">read the paper <i>›</i><i>›</i><i>›</i></span>
+      </a>
       <a class="sheet build reveal" href="https://adamcriley.github.io/lionstone/" target="_blank" rel="noopener">
         <span class="tape" aria-hidden="true"></span>
         <img class="badge" src="assets/lionstone-logo.webp" alt="Lionstone Gym badge">
@@ -259,9 +269,16 @@
         <p>A lifting tracker for a gym iPad that runs iOS 12. It works offline, syncs workouts to GitHub, and charts runs, lifts and kayaking.</p>
         <span class="go">open <i>›</i><i>›</i><i>›</i></span>
       </a>
-      <a class="sheet build reveal" href="https://github.com/adamcriley/adamcriley.github.io" target="_blank" rel="noopener">
+      <div class="sheet build reveal">
         <span class="tape" aria-hidden="true"></span>
-        <img src="assets/art/scales.webp" alt="">
+        <img src="assets/art/shoe.webp" alt="">
+        <h3>Training model</h3>
+        <p>The data side of Lionstone. It turns my runs, lifts and paddles into one training load, suggests each week's runs, and forecasts my half and full marathon times.</p>
+        <span class="go">private repo</span>
+      </div>
+      <a class="sheet build wide reveal" href="https://github.com/adamcriley/adamcriley.github.io" target="_blank" rel="noopener">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/art/paper-stack.webp" alt="">
         <h3>This site</h3>
         <p>A hand-rolled scroll engine with no frameworks. The cut-paper scenery was generated with AI, then layered and tuned by hand.</p>
         <span class="go">source <i>›</i><i>›</i><i>›</i></span>
