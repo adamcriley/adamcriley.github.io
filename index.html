@@ -3,9 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{"id":"adam", "role":"legal product innovator"}</title>
+  <title>Adam Riley · Lawyer and AI product manager</title>
   <meta name="description" content="Adam Riley: a lawyer using AI to explore what's possible.">
   <meta name="theme-color" content="#16212d">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adamcriley.github.io/">
+  <meta property="og:title" content="Adam Riley · Lawyer and AI product manager">
+  <meta property="og:description" content="I'm a lawyer using AI to explore what's possible: legal research, games and side projects.">
+  <meta property="og:image" content="https://adamcriley.github.io/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A cut-paper night scene: Adam paddles an orange kayak across a lake below mountains and a crescent moon">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23e6ab5c'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,13 +29,18 @@
 <nav class="nav" aria-label="Main">
   <a class="brand" href="#top"><span class="mono">{</span>adam<span class="mono">}</span></a>
   <div class="nav-links">
-    <a href="#about">about</a>
-    <a href="#ai">ai</a>
-    <a href="#work">work</a>
-    <a href="#games">games</a>
-    <a href="#builds">builds</a>
-    <a href="#learning">learning</a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="#about">about</a>
+      <a href="#ai">ai</a>
+      <a href="#work">work</a>
+      <a href="#games">games</a>
+      <a href="#builds">builds</a>
+      <a href="#learning">learning</a>
+    </div>
     <a href="#say-hi" class="nav-cta">say hi</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="t1" d="M3 7h18"/><path class="t2" d="M3 12h18"/><path class="t3" d="M3 17h18"/></svg>
+    </button>
   </div>
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
@@ -81,7 +95,6 @@
   <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
   <div class="wrap two-col">
     <div class="col-side reveal">
-      <p class="eyebrow mono">01 / about</p>
       <h2>About <em>me</em></h2>
       <figure class="portrait">
         <img src="css/me.webp" alt="Portrait of Adam Riley" width="216" height="216">
@@ -109,7 +122,6 @@
   <div class="pin">
     <div class="wrap two-col center">
       <div class="col-main">
-        <p class="eyebrow mono">02 / ai workflows</p>
         <h2><em>AI</em> Workflows</h2>
         <p class="lead">Most AI product work stalls in the gap between "the model can do this" and "a user can trust this." That's where I focus: designing the workflows, verification layers, and evaluation strategies that make AI outputs reliable enough to act on.</p>
         <p>I prototype end-to-end AI experiences, define system architectures that pair model capabilities with human judgment, and build the rubrics and pipelines that measure whether the system is actually working. I've spent the last few years doing this in legal research, where the stakes for accuracy are high and the tolerance for hallucination is zero.</p>
@@ -120,12 +132,12 @@
           <path class="pipe-path" pathLength="1" d="M60 40 C 340 40, 340 140, 200 150 S 60 250, 200 260 S 340 360, 200 370 S 60 470, 340 480"/>
         </svg>
         <ol class="pipe-steps">
-          <li style="--t:.08"><b>Model output</b><span>what the model can do</span></li>
-          <li style="--t:.24"><b>Workflow design</b><span>where it fits the task</span></li>
-          <li style="--t:.40"><b>Verification</b><span>sources, citations, checks</span></li>
-          <li style="--t:.56"><b>Evaluation</b><span>rubrics that measure it</span></li>
-          <li style="--t:.72"><b>Human judgment</b><span>attorney in the loop</span></li>
-          <li style="--t:.88" class="final"><b>Trust</b><span>reliable enough to act on</span></li>
+          <li style="--t:-.15"><b>Model output</b><span>what the model can do</span></li>
+          <li style="--t:.02"><b>Workflow design</b><span>where it fits the task</span></li>
+          <li style="--t:.18"><b>Verification</b><span>sources, citations, checks</span></li>
+          <li style="--t:.34"><b>Evaluation</b><span>rubrics that measure it</span></li>
+          <li style="--t:.50"><b>Human judgment</b><span>attorney in the loop</span></li>
+          <li style="--t:.66" class="final"><b>Trust</b><span>reliable enough to act on</span></li>
         </ol>
       </div>
     </div>
@@ -137,7 +149,7 @@
     <a class="sheet reveal" href="mailto:adam.christopher.riley@gmail.com">
       <span class="tape" aria-hidden="true"></span>
       <h3>Let's build something together</h3>
-      <p>I'm always up for a conversation about designing AI into real workflows. If any of this resonates, please reach out. I'd rather have a conversation than miss it. A few ideas I love talking about:</p>
+      <p>I'm always up for a conversation about designing AI into real workflows. If any of this resonates, please reach out. A few ideas I love talking about:</p>
       <ul class="chips">
         <li>Verification &amp; trust in AI-generated outputs</li>
         <li>AI &amp; the law and the future of legal workflows</li>
@@ -152,7 +164,6 @@
 <section class="chapter work" id="work" data-accent="#a3c48f">
   <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
   <div class="wrap">
-    <p class="eyebrow mono reveal">03 / work</p>
     <h2 class="reveal"><em>My</em> Projects</h2>
     <p class="lead reveal">My background in chemical engineering, law, and product management gives me a different lens on how to break down complex problems. Each step in my career has added tools that help me see what others miss. <strong>I am passionate about building great products.</strong></p>
     <a class="sheet feature reveal" href="mailto:adam.christopher.riley@gmail.com">
@@ -184,7 +195,6 @@
 
       <article class="panel intro" data-local>
         <div class="intro-copy">
-        <p class="eyebrow mono">04 / games &amp; game design</p>
         <h2>Games &amp; <em>Game Design</em></h2>
         <p class="lead">I also build games: turn-based rpgs, puzzle games, the little systems that make people lean in. It's the same muscles that I use in my day job. Tuning incentives, design feedback loops, and earning player's trust, just with more dragons.</p>
         <p class="hint mono">keep scrolling <i>→</i></p>
@@ -244,7 +254,6 @@
 <section class="chapter builds" id="builds" data-accent="#8fc1bb">
   <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
   <div class="wrap">
-    <p class="eyebrow mono reveal">05 / side builds</p>
     <h2 class="reveal">Things I've <em>built</em></h2>
     <p class="lead reveal">Small projects, built for real people (usually me).</p>
     <div class="grid two">
@@ -259,7 +268,7 @@
         <span class="tape" aria-hidden="true"></span>
         <img src="assets/art/scales.webp" alt="">
         <h3>Predicting court outcomes</h3>
-        <p>My 2020 data science capstone, in R: machine learning models trained on decades of coded federal district court opinions. The best one called about 65% of rulings correctly, and the paper is candid about the limits.</p>
+        <p>My 2020 HarvardX Data Science capstone, in R: machine learning models trained on decades of coded federal district court opinions. The best one called about 65% of rulings correctly, and the paper is candid about the limits.</p>
         <span class="go">read the paper <i>›</i><i>›</i><i>›</i></span>
       </a>
       <a class="sheet build reveal" href="https://adamcriley.github.io/lionstone/" target="_blank" rel="noopener">
@@ -291,16 +300,9 @@
 <section class="chapter learning" id="learning" data-accent="#e2c36c">
   <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
   <div class="wrap">
-    <p class="eyebrow mono reveal">06 / learning</p>
     <h2 class="reveal"><em>My</em> Learning</h2>
     <p class="lead reveal"><strong>I am always learning.</strong> A chemical engineering degree taught me to model systems. Law school taught me to argue with evidence. Everything since has been about combining those instincts with new tools and exploring how to grow.</p>
     <div class="stack">
-      <a class="sheet reveal" href="https://github.com/adamcriley/edx_coursework" target="_blank" rel="noopener">
-        <span class="tape" aria-hidden="true"></span>
-        <h3>HarvardX Data Science</h3>
-        <p>Organizations that lead with data-driven business decisions are an estimated 5% more productive and 6% more profitable than their competitors (HBR 2012). Product leaders must develop quantitative skills to drive data-informed strategies. My project for this course was a deep dive into bias within the Carp-Manning US District Court Case Database, investigating different machine learning models and data storytelling approaches for legal content. Source code, details, and the final report are in my GitHub repository.</p>
-        <span class="go">learn more <i>›</i><i>›</i><i>›</i></span>
-      </a>
       <a class="sheet reveal" href="https://www.law.northwestern.edu/student-life/events/innovation-lab/" target="_blank" rel="noopener">
         <span class="tape" aria-hidden="true"></span>
         <h3>Northwestern Innovation Lab: Law and Technology</h3>
@@ -321,10 +323,10 @@
 <section class="scene campfire" id="contact" data-scene data-accent="#e48f58">
   <span id="say-hi" class="anchor-end" aria-hidden="true"></span>
   <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
-  <div class="pin">
+  <div class="pin" data-local>
     <canvas class="layer stars" data-particles="stars" aria-hidden="true"></canvas>
     <div class="camp-copy">
-      <p class="eyebrow mono">07 / pull up a log</p>
+      <p class="eyebrow mono">pull up a log</p>
       <h2>Let's <em>talk</em> by the fire</h2>
       <p class="lead">AI and the law, a card game that needs playtesters, or a book I should read next. I'd rather have the conversation than miss it.</p>
       <div class="cta-row">

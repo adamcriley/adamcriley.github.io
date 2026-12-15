@@ -13,6 +13,8 @@
   'use strict';
 
   var root = document.documentElement;
+  /* content is only hidden for its entrance once this script is here to reveal it */
+  root.classList.add('js');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrow = window.matchMedia('(max-width: 820px)');
   var touch = window.matchMedia('(pointer: coarse)').matches || (narrow.matches && navigator.maxTouchPoints > 0);
@@ -169,6 +171,23 @@
       if (!touch) applyPointer();
     }, { rootMargin: '40% 0px' });
     document.querySelectorAll('.scene, .chapter').forEach(function (el) { stage.observe(el); });
+  }
+
+  /* Phone menu */
+  var toggle = document.querySelector('.nav-toggle');
+  function setMenu(open) {
+    if (!toggle || nav.classList.contains('open') === open) return;
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  if (toggle) {
+    toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    document.addEventListener('click', function (e) {
+      if (!nav.contains(e.target) || e.target.closest('.nav a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
+    });
   }
 
   /* One-shot reveals */
