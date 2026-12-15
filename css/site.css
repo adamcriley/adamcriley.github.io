@@ -9,7 +9,7 @@
 @property --nav-accent { syntax: '<color>'; inherits: true; initial-value: #8fc1bb; }
 
 :root {
-  --night: #16212d;
+  --night: #0e1721;
   --cream: #efe6d2;
   --ink: #2b2a26;
   --ink-soft: #4a463d;
@@ -35,6 +35,10 @@
 #learning { --accent: #e2c36c; }
 #contact  { --accent: #e48f58; }
 .chapter, .scene { --bg: color-mix(in srgb, var(--accent) 7%, var(--night)); background-color: var(--bg); }
+/* Paper fibre is part of each section's own background. Don't lay it over the page as a
+   fixed layer: the GPU then blends the whole screen again for every animated frame. */
+:root { --fibre: url('../assets/art/paper-fibre.webp') 0 0 / 512px repeat; }
+.chapter, .scene { background: var(--fibre), var(--bg); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; }
@@ -45,12 +49,6 @@ body {
   font: 400 1.075rem/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-}
-/* Paper fibre over everything: one fixed layer, so the whole page reads as paper */
-body::after {
-  content: ''; position: fixed; inset: 0; z-index: 40; pointer-events: none;
-  background: url('../assets/art/paper-grain.webp') 0 0 / 512px repeat;
-  mix-blend-mode: soft-light; opacity: .55;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -120,8 +118,8 @@ canvas.layer { width: 100%; height: 100%; }
 .hero .sky {
   background: url('../assets/art/sky.webp') center 30% / cover no-repeat;
   transform: translate3d(calc(var(--mx) * -10px), calc(var(--p, 0) * 8vh), 0) scale(calc(1.08 + var(--p, 0) * .06));
-  filter: brightness(calc(1 - var(--p, 0) * .5));
 }
+.hero .sky::after { content: ''; position: absolute; inset: 0; background: #000; opacity: calc(var(--p, 0) * .5); will-change: opacity; }
 .hero .stars { opacity: calc(.35 + var(--p, 0) * .8); }
 
 /* Scenery pieces: each sets its own depth (--dx pointer, --dy travel, --ds zoom, --px outward drift in vw) */
@@ -131,23 +129,27 @@ canvas.layer { width: 100%; height: 100%; }
   transform:
     translate3d(calc(var(--mx) * var(--dx, 0px) + var(--p, 0) * var(--px, 0) * 1vw), calc(var(--p, 0) * var(--dy, 0vh)), 0)
     scale(calc(1 + var(--p, 0) * var(--ds, 0)));
-  filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .35));
 }
-.moon { right: 12vw; top: 11vh; height: 24vh; width: auto; filter: drop-shadow(0 0 30px rgba(239, 230, 210, .18)) drop-shadow(3px 5px 4px rgba(0, 0, 0, .35)); }
-.cloud { width: auto; animation: bob 14s ease-in-out infinite; }
+/* The shadow belongs to the picture inside, so it is drawn once into the moving
+   layer. On the layer itself it would be recalculated for every frame. */
+.d > img { height: 100%; width: auto; max-width: none; filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .35)); }
+.moon { right: 12vw; top: 11vh; height: 24vh; }
+.moon > img { filter: drop-shadow(0 0 30px rgba(239, 230, 210, .18)) drop-shadow(3px 5px 4px rgba(0, 0, 0, .35)); }
+/* Ambient motion moves in 24 steps a second, like film, so the GPU rests in between */
+.cloud { animation: bob 14s steps(168) infinite; }
 .cloud.c1 { left: 5vw; top: 13vh; height: 15vh; }
 .cloud.c2 { right: 7vw; top: 30vh; height: 12vh; animation-delay: -5s; scale: -1 1; }
-.mountains { left: -3vw; bottom: 22vh; height: 42vh; width: auto; transform-origin: 50% 100%; filter: brightness(calc(1 - var(--p, 0) * .3)) drop-shadow(3px 5px 4px rgba(0, 0, 0, .35)); }
+.mountains { left: -3vw; bottom: 22vh; height: 42vh; transform-origin: 50% 100%; }
 .hill {
   left: -6vw; right: -6vw; bottom: 18vh; height: 14vh; transform-origin: 50% 100%;
   background: url('../assets/art/hill.webp') 0 100% / auto 100% repeat-x;
 }
-.pines { width: auto; transform-origin: 50% 100%; }
+.pines { transform-origin: 50% 100%; }
 .pines.p1 { left: 3vw; bottom: 21vh; height: 24vh; }
 .pines.p2 { right: 4vw; bottom: 21vh; height: 19vh; }
 /* the lake: three strips of cut paper, each drifting at its own pace. The kayak sits behind the second */
-.wave { left: -5vw; right: -5vw; bottom: -14vh; transform-origin: 50% 100%; filter: none; }
-.wave i { position: absolute; inset: 0 -240px 0 0; background: 0 0 / 240px 400px repeat-x; animation: lap 16s linear infinite; }
+.wave { left: -5vw; right: -5vw; bottom: -14vh; transform-origin: 50% 100%; }
+.wave i { position: absolute; inset: 0 -240px 0 0; background: 0 0 / 240px 400px repeat-x; animation: lap 16s steps(384) infinite; }
 .wave.w1 { height: 38vh; background: linear-gradient(transparent 60px, #1d3a52 60px); }
 .wave.w1 i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='400' viewBox='0 0 240 400'%3E%3Cpath d='M-2 12Q60 -4 120 10T242 12V400H-2Z' fill='%231d3a52' stroke='%233d6178' stroke-width='2'/%3E%3C/svg%3E"); }
 /* stars are the only reflections */
@@ -161,23 +163,23 @@ canvas.layer { width: 100%; height: 100%; }
     radial-gradient(2px 2px at 76% 18%, rgba(239, 230, 210, .8), transparent 70%);
 }
 .wave.w2 { height: 26vh; background: linear-gradient(transparent 60px, #162e44 60px); }
-.wave.w2 i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='400' viewBox='0 0 240 400'%3E%3Cpath d='M-2 12Q60 -4 120 10T242 12V400H-2Z' fill='%23162e44' stroke='%2331536b' stroke-width='2'/%3E%3C/svg%3E"); animation-duration: 12s; animation-direction: reverse; }
+.wave.w2 i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='400' viewBox='0 0 240 400'%3E%3Cpath d='M-2 12Q60 -4 120 10T242 12V400H-2Z' fill='%23162e44' stroke='%2331536b' stroke-width='2'/%3E%3C/svg%3E"); animation-duration: 12s; animation-timing-function: steps(288); animation-direction: reverse; }
 .wave.w3 { height: 19vh; background: linear-gradient(transparent 60px, #102235 60px); }
-.wave.w3 i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='400' viewBox='0 0 240 400'%3E%3Cpath d='M-2 12Q60 -4 120 10T242 12V400H-2Z' fill='%23102235' stroke='%2327455c' stroke-width='2'/%3E%3C/svg%3E"); animation-duration: 9s; }
+.wave.w3 i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='400' viewBox='0 0 240 400'%3E%3Cpath d='M-2 12Q60 -4 120 10T242 12V400H-2Z' fill='%23102235' stroke='%2327455c' stroke-width='2'/%3E%3C/svg%3E"); animation-duration: 9s; animation-timing-function: steps(216); }
 /* paddles off to the right, gone before the next section rises over the lake */
 .kayak {
   --w: clamp(190px, 21vw, 330px);
-  left: 22vw; bottom: 8.7vh; width: var(--w); height: calc(var(--w) * .528); filter: none;
+  left: 22vw; bottom: 8.7vh; width: var(--w); height: calc(var(--w) * .528);
   transform: translate3d(calc(var(--mx) * var(--dx) + var(--p, 0) * var(--run, 125vw)), calc(var(--p, 0) * var(--dy)), 0);
 }
 .kayak i {
   position: absolute; inset: 0;
   /* 36 frames, 6 across and 6 down */
   background: url('../assets/art/kayak.webp') 0 0 / 600% 600% no-repeat;
-  animation: row-x .75s steps(6, jump-none) infinite, row-y 4.5s steps(6, jump-none) infinite, bob-boat 7s ease-in-out infinite;
+  animation: row-x .75s steps(6, jump-none) infinite, row-y 4.5s steps(6, jump-none) infinite, bob-boat 7s steps(84) infinite;
 }
 .hero .fireflies { transform: translate3d(calc(var(--mx) * -60px), calc(var(--p, 0) * 18vh), 0); }
-.fern { width: auto; transform-origin: 50% 100%; filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .4)); }
+.fern { transform-origin: 50% 100%; }
 .fern.f1 { left: -3vw; bottom: -5vh; height: 26vh; }
 .fern.f4 { right: -3vw; bottom: -5vh; height: 28vh; }
 
@@ -223,7 +225,7 @@ canvas.layer { width: 100%; height: 100%; }
   font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cream);
   opacity: calc(1 - var(--p, 0) * 6); z-index: 5; text-shadow: 1px 1px 0 rgba(0, 0, 0, .6);
 }
-.scroll-cue i { width: 2px; height: 26px; background: linear-gradient(var(--cream), transparent); animation: drip 2s ease-in-out infinite; transform-origin: top; }
+.scroll-cue i { width: 2px; height: 26px; background: linear-gradient(var(--cream), transparent); animation: drip 2s steps(24) infinite; transform-origin: top; }
 
 /* ------------------------------------------------------------------ about */
 .about { margin-top: -30vh; padding-top: 4rem; }
@@ -403,7 +405,7 @@ canvas.layer { width: 100%; height: 100%; }
 /* Suitless: its own deep-teal paper panel (Chapter 1 is the Hearts coast) with two phones */
 .panel.suitless {
   padding: clamp(2rem, 4vw, 3.4rem); border-radius: 4px;
-  background: #2f6266 url('../assets/art/paper-grain.webp') 0 0 / 512px;
+  background: #174044 url('../assets/art/paper-grain.webp') 0 0 / 512px;
   background-blend-mode: soft-light;
   box-shadow: var(--shadow-2);
   transform: rotate(-.4deg);
@@ -497,7 +499,7 @@ div.build:hover img { transform: none; }
 .campfire { height: 125vh; position: relative; }
 /* "say hi" lands at the end of the pinned scene, where the log and contact links are fully revealed */
 .anchor-end { position: absolute; left: 0; top: calc(100% - 100vh); width: 1px; height: 1px; pointer-events: none; }
-.campfire .pin { background: radial-gradient(70vw 45vh at 45% 100%, rgba(228, 143, 88, .22), transparent 70%), linear-gradient(to bottom, var(--bg), #1a1a22 70%, #201a1a); }
+.campfire .pin { background: var(--fibre), radial-gradient(70vw 45vh at 45% 100%, rgba(228, 143, 88, .22), transparent 70%), linear-gradient(to bottom, var(--bg), #1a1a22 70%, #201a1a); }
 .camp-copy {
   position: absolute; left: 50%; top: 12vh; width: min(760px, 90vw); text-align: center; z-index: 3;
   /* --lp: the camp sets itself up while the section is still scrolling in */
@@ -507,9 +509,11 @@ div.build:hover img { transform: none; }
 .cta-row { display: flex; justify-content: center; flex-wrap: wrap; }
 .camp-ground {
   inset: auto -4vw 0 -4vw; height: 54vh;
-  background: url('../assets/art/campfire.webp') 50% 100% / auto 100% no-repeat;
-  transform: translate3d(calc(var(--mx) * -30px), calc((1 - var(--lp, 0)) * 16vh), 0);
+  transform: translate3d(0, calc((1 - var(--lp, 0)) * 16vh), 0);
 }
+/* An <img> so the browser can pick a size that fits the screen and unpack it without
+   holding up the text; as a background the whole section stays blank until it is ready */
+.camp-ground img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
 .campfire .stars { opacity: .7; }
 .embers { z-index: 2; }
 .footnote { position: absolute; bottom: 0; padding: 2.2rem 0 .8rem; background: linear-gradient(transparent, rgba(10, 12, 16, .8)); width: 100%; text-align: center; font-size: .72rem; color: rgba(255, 255, 255, .6); z-index: 4; margin: 0; }
@@ -596,7 +600,8 @@ div.build:hover img { transform: none; }
   .build.wide img { margin-bottom: 1rem; }
   .build.wide .go { float: right; margin-top: 1rem; }
   .campfire { height: 112vh; }
-  .camp-ground { height: 30vh; background-position: 46% 100%; }
+  .camp-ground { height: 30vh; }
+  .camp-ground img { left: 46%; transform: translateX(-46%); }
 }
 
 /* ------------------------------------------------------------------ performance */
@@ -607,16 +612,10 @@ div.build:hover img { transform: none; }
 /* Phones and tablets: same scene without the per-frame filters and blending,
    which are what make a phone GPU stutter and run out of memory */
 @media (max-width: 820px), (pointer: coarse) {
-  /* no full-screen grain blend: the colours are deepened directly to match */
-  body::after { display: none; }
-  :root { --night: #0e1721; }
-  .panel.suitless { background-color: #174044; }
-  .d, .moon, .mountains, .hero .sky,
+  .d > img,
   .paper-edge path, .phone.back, .panel.intro .fan, .pipe-icon { filter: none; }
-  .fern { filter: none; }
   .hero .sky { background-image: url('../assets/art/sky-sm.webp'); }
   .hill { background-image: url('../assets/art/hill-sm.webp'); }
-  .camp-ground { background-image: url('../assets/art/campfire-sm.webp'); }
 }
 
 /* ------------------------------------------------------------------ no script: everything laid out and visible */

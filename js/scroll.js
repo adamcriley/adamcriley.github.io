@@ -31,7 +31,7 @@
   var mx = 0, my = 0, cmx = 0, cmy = 0;
   /* Only these follow the pointer. Setting --mx on :root instead would restyle
      every element on the page for every mouse move. */
-  var pointerHosts = [].slice.call(document.querySelectorAll('.hero .pin, .campfire .pin, .fan')).map(function (el) {
+  var pointerHosts = [].slice.call(document.querySelectorAll('.hero .pin, .fan')).map(function (el) {
     return { el: el, scene: el.closest('.scene') };
   });
 
@@ -173,6 +173,17 @@
     document.querySelectorAll('.scene, .chapter').forEach(function (el) { stage.observe(el); });
   }
 
+  /* Unpack the campfire picture a couple of screens before it is needed */
+  var ground = document.querySelector('.camp-ground img');
+  if (ground && ground.decode && 'IntersectionObserver' in window) {
+    var ahead = new IntersectionObserver(function (e) {
+      if (!e[e.length - 1].isIntersecting) return;
+      ahead.disconnect();
+      ground.decode().catch(function () {});
+    }, { rootMargin: '250% 0px' });
+    ahead.observe(ground.closest('.scene'));
+  }
+
   /* Phone menu */
   var toggle = document.querySelector('.nav-toggle');
   function setMenu(open) {
@@ -205,7 +216,7 @@
   /* Particles: twinkling stars and drifting fireflies / embers */
   function particles(canvas, opts) {
     var ctx = canvas.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var pts = [], w, h;
     function size() {
       w = canvas.clientWidth; h = canvas.clientHeight;
@@ -226,8 +237,9 @@
         vy: -opts.rise * (0.4 + Math.random())
       };
     }
-    /* draw only while on screen, and at about 30fps on phones */
-    var visible = !('IntersectionObserver' in window), looping = false, last = 0, gap = touch ? 30 : 0;
+    /* Draw only while on screen, and only opts.fps times a second: every redraw makes
+       the GPU rebuild the whole screen, which a slow computer feels everywhere. */
+    var visible = !('IntersectionObserver' in window), looping = false, last = 0, gap = 1000 / opts.fps - 4;
     function loop() { if (!looping && visible && !reduced) { looping = true; requestAnimationFrame(tick); } }
     if (!visible) {
       new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; loop(); }).observe(canvas);
@@ -235,7 +247,7 @@
     function tick(t) {
       if (!visible && !reduced) { looping = false; return; }
       if (reduced || t - last >= gap) {
-        var step = last ? Math.min((t - last) / 16.7, 4) : 1;
+        var step = last ? Math.min((t - last) / 16.7, 8) : 1;
         last = t;
         ctx.clearRect(0, 0, w, h);
         for (var i = 0; i < pts.length; i++) {
@@ -266,9 +278,9 @@
 
   document.querySelectorAll('canvas[data-particles]').forEach(function (c) {
     var kind = c.dataset.particles;
-    if (kind === 'stars') particles(c, { density: 2600, band: 0.6, rMin: 0.3, rMax: 1.3, color: 'rgba(239,230,210,A)', alpha: 0.85, rise: 0, drift: 0 });
-    if (kind === 'fireflies') particles(c, { density: 26000, band: 1, rMin: 1, rMax: 2.4, color: 'rgba(239,199,122,A)', alpha: 0.75, rise: 0.25, drift: 0.4 });
-    if (kind === 'embers') particles(c, { density: 14000, band: 1, rMin: 0.8, rMax: 2, color: 'rgba(240,150,80,A)', alpha: 0.9, rise: 0.7, drift: 0.5 });
+    if (kind === 'stars') particles(c, { fps: 8, density: 2600, band: 0.6, rMin: 0.3, rMax: 1.3, color: 'rgba(239,230,210,A)', alpha: 0.85, rise: 0, drift: 0 });
+    if (kind === 'fireflies') particles(c, { fps: 24, density: 26000, band: 1, rMin: 1, rMax: 2.4, color: 'rgba(239,199,122,A)', alpha: 0.75, rise: 0.25, drift: 0.4 });
+    if (kind === 'embers') particles(c, { fps: 24, density: 14000, band: 1, rMin: 0.8, rMax: 2, color: 'rgba(240,150,80,A)', alpha: 0.9, rise: 0.7, drift: 0.5 });
   });
 
   measure();
