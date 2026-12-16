@@ -261,9 +261,12 @@
     skills.concat(projects).forEach(function (t) {
       t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !narrow.matches) show(t); });
       t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') show(locked); });
-      t.addEventListener('click', function () { if (narrow.matches) return; locked = locked === t ? null : t; show(locked); });
+      t.addEventListener('click', function () { locked = locked === t ? null : t; show(locked); });
     });
-    narrow.addEventListener && narrow.addEventListener('change', function () { locked = null; show(null); });
+    narrow.addEventListener && narrow.addEventListener('change', function () { start(); draw(); });
+    /* phones open with a project already lit, so it's clear what tapping does */
+    var start = function () { locked = narrow.matches ? projects[0] : null; show(locked); };
+    start();
     draw();
     if ('ResizeObserver' in window) new ResizeObserver(draw).observe(map);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

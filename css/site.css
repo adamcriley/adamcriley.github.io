@@ -555,6 +555,7 @@ div.build:hover img { transform: none; }
   .skill-group h4 small { display: block; margin: 0; }
   .project { font-size: .95rem; padding: .6rem .8rem; }
 }
+.narrow-only { display: none; }
 .made { margin: 2.6rem 0 0; color: var(--text); max-width: 62ch; }
 
 /* ------------------------------------------------------------------ campfire */
@@ -664,15 +665,23 @@ div.build:hover img { transform: none; }
   .flow li + li::before { right: auto; left: 50%; top: -1.35rem; margin: 0 0 0 -.75rem; transform: rotate(90deg); }
   .contract { grid-template-columns: 1fr; }
   /* no room for strings: each skill names its projects instead */
-  .skillmap { display: block; }
+  /* no room for strings: the projects become buttons on top, and the skills behind
+     the chosen one fill in with paper. Without script, each skill lists its projects */
+  .skillmap { display: flex; flex-direction: column; }
   .strings, .projects, .wide-only { display: none; }
-  .skills + .projects + .skills { margin-top: 1.5rem; }
-  .skill-group h4 small { display: inline; margin-left: .35rem; }
-  .skill-group + .skill-group { margin-top: 1.5rem; }
-  .skills .pin-tag { font-size: .93rem; padding: .42rem .9rem; }
-  .skills li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .7rem; margin-bottom: .6rem; }
-  .skills .pin-tag { cursor: default; }
-  .js .uses { position: static; width: auto; height: auto; clip-path: none; font-size: .85rem; line-height: 1.4; color: var(--muted); }
+  .skill-group h4 { font-size: 1rem; }
+  .skill-group h4 small { display: inline; margin-left: .25rem; font-size: .78rem; }
+  .projects + .skills, .skill-group + .skill-group { margin-top: .95rem; }
+  .js .narrow-only { display: inline; }
+  .js .skillmap .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; order: -1; margin-bottom: .5rem; padding: .6rem 0; position: sticky; top: 64px; z-index: 2; background: var(--bg); }
+  .project { display: grid; place-items: center; height: 100%; min-height: 48px; padding: .3rem .4rem; font-size: .95rem; line-height: 1.15; }
+  .js .skills ul { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .js .skills li { margin: 0; }
+  .js .skills .pin-tag { font-size: .82rem; padding: .42rem .58rem; transition: background-color .25s, color .25s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .js .skillmap.picked .pin-tag:not(.on) { opacity: 1; background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--cream)) 38%, transparent); }
+  .js .skillmap.picked .project:not(.on) { color: var(--text); }
+  .js .skillmap.picked .skills .on { transform: rotate(-1.2deg); }
+  .js .skillmap.picked .skills li:nth-child(even) .on { transform: rotate(1deg); }
   .campfire { height: 112vh; }
   .camp-ground { height: 30vh; }
   .camp-ground img { left: 46%; transform: translateX(-46%); }
