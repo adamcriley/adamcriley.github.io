@@ -32,6 +32,7 @@
 #work     { --accent: #a3c48f; }
 #games    { --accent: #e6ab5c; }
 #builds   { --accent: #8fc1bb; }
+#stack    { --accent: #d99a94; }
 #learning { --accent: #e2c36c; }
 #contact  { --accent: #e48f58; }
 .chapter, .scene { --bg: color-mix(in srgb, var(--accent) 7%, var(--night)); background-color: var(--bg); }
@@ -264,13 +265,13 @@ canvas.layer { width: 100%; height: 100%; }
   padding: .55rem .9rem .55rem 1.7rem; border-radius: 3px;
   background: var(--cream); color: var(--ink); box-shadow: var(--shadow-1);
   --on: clamp(0, calc((var(--p, 0) - var(--t)) * 9), 1);
-  opacity: var(--on);
+  line-height: 1.3; opacity: var(--on);
   transform: translateY(calc((1 - var(--on)) * 18px)) rotate(calc((1 - var(--on)) * -6deg + var(--r, 0deg)));
 }
 /* punched tag hole */
 .pipe-steps li::before { content: ''; position: absolute; left: .6rem; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--bg); box-shadow: inset 1px 1px 1px rgba(0, 0, 0, .4); }
-.pipe-steps li b { display: block; font-family: var(--serif); font-size: 1.05rem; }
-.pipe-steps li span { font-size: .78rem; color: var(--ink-soft); }
+.pipe-steps li b { display: block; margin-bottom: .15rem; font-family: var(--serif); font-size: 1.05rem; }
+.pipe-steps li span { display: block; line-height: 1.3; font-size: .78rem; color: var(--ink-soft); }
 .pipe-steps li:nth-child(1) { top: 0; left: 0; --r: -1.5deg; }
 .pipe-steps li:nth-child(2) { top: 18%; right: -6%; --r: 1deg; }
 .pipe-steps li:nth-child(3) { top: 39%; left: -6%; --r: -.8deg; }
@@ -324,7 +325,7 @@ canvas.layer { width: 100%; height: 100%; }
 /* paper tags */
 .chips { list-style: none; padding: 0; margin: 1rem 0 1.2rem; display: flex; flex-wrap: wrap; gap: .55rem; }
 .chips li {
-  position: relative; font-size: .8rem; padding: .3rem .75rem .3rem 1.35rem; border-radius: 3px;
+  position: relative; font-size: .8rem; line-height: 1.35; padding: .42rem .75rem .42rem 1.35rem; border-radius: 3px;
   background: color-mix(in srgb, var(--accent) 45%, var(--cream)); color: var(--ink);
   box-shadow: 0 1px 0 rgba(0, 0, 0, .15), 0 3px 6px -3px rgba(0, 0, 0, .4);
 }
@@ -479,12 +480,6 @@ canvas.layer { width: 100%; height: 100%; }
 /* ------------------------------------------------------------------ builds / learning */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
 .grid.two { grid-template-columns: repeat(2, 1fr); }
-/* an odd last card lies across both columns, picture beside the text */
-.build.wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; column-gap: 2rem; align-items: center; }
-.build.wide img { grid-row: 1 / 3; margin: 0; }
-.build.wide h3 { align-self: end; margin-bottom: .3em; }
-.build.wide p { grid-column: 2; margin: 0; align-self: start; }
-.build.wide .go { grid-column: 3; grid-row: 1 / 3; float: none; margin: 0; }
 /* a card that isn't a link stays put */
 html.js div.build.sheet.reveal.in:hover { transform: rotate(var(--rot)); box-shadow: var(--shadow-1); }
 div.build:hover h3 { color: var(--ink); }
@@ -494,6 +489,73 @@ div.build:hover img { transform: none; }
 .build img.badge { border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-1); filter: none; }
 .build p { font-size: .95rem; }
 .stack .sheet { margin-top: 2.2rem; }
+
+/* ------------------------------------------------------------------ stack: project diagrams and the skills map */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.systems { margin-top: 2.6rem; }
+.sys-tabs { display: none; }
+.js .sys-tabs { display: flex; gap: .4rem; padding-left: 1.2rem; }
+.sys-tab {
+  font: 600 .95rem var(--sans); color: var(--text); cursor: pointer; border: 0; border-radius: 5px 5px 0 0;
+  padding: .7rem 1.2rem .6rem; min-height: 44px; background: color-mix(in srgb, var(--accent) 24%, var(--bg));
+}
+.sys-tab:hover { background: color-mix(in srgb, var(--accent) 38%, var(--bg)); }
+.sys-tab[aria-selected="true"] { background: var(--cream); color: var(--ink); }
+.sys {
+  padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 3px; color: var(--ink-soft);
+  background: var(--cream) url('../assets/art/paper-cream.webp') 0 0 / 420px repeat; box-shadow: var(--shadow-1);
+}
+.sys + .sys { margin-top: 1.4rem; }
+.js .sys + .sys { margin-top: 0; }
+.js .sys[hidden] { display: none; }
+.sys h3 { color: var(--ink); font-size: clamp(1.35rem, 2.4vw, 1.8rem); max-width: 30ch; }
+.sys .tag { color: color-mix(in srgb, var(--accent) 45%, var(--ink)); }
+.flow { list-style: none; margin: 1.8rem 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4rem; }
+.flow li {
+  position: relative; padding: .8rem 1rem; border-radius: 3px; line-height: 1.35;
+  background: color-mix(in srgb, var(--accent) 34%, var(--cream)); box-shadow: 0 1px 0 rgba(0, 0, 0, .15), 0 4px 8px -4px rgba(0, 0, 0, .45);
+}
+.flow li:nth-child(odd) { transform: rotate(-.7deg); }
+.flow li:nth-child(even) { transform: rotate(.6deg); }
+.flow li + li::before {
+  content: ''; position: absolute; right: calc(100% + .45rem); top: 50%; width: 1.5rem; height: 14px; margin-top: -7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14' fill='none' stroke='%238a6f4a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h21M16 2l6 5-6 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.flow b { display: block; font-family: var(--serif); font-size: 1.08rem; color: var(--ink); }
+.flow span { font-size: .84rem; }
+.contract { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 1.2rem 2rem; margin: 0; padding-top: 1.3rem; border-top: 1.5px dashed rgba(43, 42, 38, .3); }
+.contract dt { font-weight: 600; color: var(--ink); }
+.contract dd { margin: .2rem 0 0; font-size: .95rem; line-height: 1.55; }
+
+.map-title { margin: 5rem 0 .4rem; font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+.map-title em { color: var(--accent); }
+.map-note { color: var(--muted); margin: 0 0 2rem; }
+/* projects in the middle, skills either side: short enough to see whole on a laptop */
+.skillmap { position: relative; display: grid; grid-template-columns: auto auto auto; justify-content: space-between; }
+.strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.strings path { fill: none; stroke: var(--c); stroke-width: 1.75; stroke-linecap: round; opacity: .5; transition: opacity .2s; }
+.skillmap.picked .strings path { opacity: .08; }
+.skillmap.picked .strings path.on { opacity: 1; stroke-width: 2.75; }
+.g1 { --c: #d99a94; } .g2 { --c: #8fc1bb; } .g3 { --c: #9ab6dc; } .g4 { --c: #e2c36c; } .g5 { --c: #b9a0cf; }
+.skill-group + .skill-group { margin-top: .75rem; }
+.skill-group h4 { margin: 0 0 .35rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; color: var(--c); }
+.skill-group h4 small { font: 400 .82rem var(--sans); color: var(--muted); margin-left: .35rem; }
+.skillmap ul { list-style: none; margin: 0; padding: 0; }
+.skills li { margin: 0 0 5px; line-height: 1; }
+.pin-tag {
+  position: relative; z-index: 1; font: 500 .88rem/1.2 var(--sans); text-align: left; cursor: pointer; border: 0; border-radius: 3px;
+  padding: .3rem .8rem; color: var(--ink); background: color-mix(in srgb, var(--c, var(--cream)) 45%, var(--cream)); box-shadow: var(--shadow-1); transition: opacity .2s;
+}
+.projects { display: flex; flex-direction: column; justify-content: space-around; }
+.project { font: 600 1.1rem/1.3 var(--serif); padding: .6rem 1.1rem; width: 100%; text-align: center; }
+.skillmap.picked .pin-tag:not(.on) { opacity: .4; }
+.js .uses { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* small windows: keep room for the strings */
+@media (max-width: 1100px) {
+  .skill-group h4 small { display: block; margin: 0; }
+  .project { font-size: .95rem; padding: .6rem .8rem; }
+}
+.made { margin: 2.6rem 0 0; color: var(--text); max-width: 62ch; }
 
 /* ------------------------------------------------------------------ campfire */
 .campfire { height: 125vh; position: relative; }
@@ -596,9 +658,21 @@ div.build:hover img { transform: none; }
   .window, .window.back, .window.front { position: relative; inset: auto; width: 100%; }
   .window img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
   .grid, .grid.two { grid-template-columns: 1fr; }
-  .build.wide { display: block; }
-  .build.wide img { margin-bottom: 1rem; }
-  .build.wide .go { float: right; margin-top: 1rem; }
+  .js .sys-tabs { padding: 0; gap: .25rem; }
+  .sys-tab { flex: 1; padding: .55rem .4rem; font-size: .85rem; line-height: 1.25; }
+  .flow { grid-template-columns: 1fr; gap: 2rem; }
+  .flow li + li::before { right: auto; left: 50%; top: -1.35rem; margin: 0 0 0 -.75rem; transform: rotate(90deg); }
+  .contract { grid-template-columns: 1fr; }
+  /* no room for strings: each skill names its projects instead */
+  .skillmap { display: block; }
+  .strings, .projects, .wide-only { display: none; }
+  .skills + .projects + .skills { margin-top: 1.5rem; }
+  .skill-group h4 small { display: inline; margin-left: .35rem; }
+  .skill-group + .skill-group { margin-top: 1.5rem; }
+  .skills .pin-tag { font-size: .93rem; padding: .42rem .9rem; }
+  .skills li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .7rem; margin-bottom: .6rem; }
+  .skills .pin-tag { cursor: default; }
+  .js .uses { position: static; width: auto; height: auto; clip-path: none; font-size: .85rem; line-height: 1.4; color: var(--muted); }
   .campfire { height: 112vh; }
   .camp-ground { height: 30vh; }
   .camp-ground img { left: 46%; transform: translateX(-46%); }

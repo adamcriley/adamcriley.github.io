@@ -201,6 +201,74 @@
     });
   }
 
+  /* Project diagrams: tabs, with arrow keys */
+  var tabs = [].slice.call(document.querySelectorAll('.sys-tab'));
+  function pickTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pickTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (step) { e.preventDefault(); pickTab(tabs[(i + step + tabs.length) % tabs.length], true); }
+    });
+  });
+  if (tabs.length) pickTab(tabs[0]);
+
+  /* Skills map: a string from each skill to every project that used it */
+  var map = document.querySelector('.skillmap');
+  if (map) {
+    var svg = map.querySelector('.strings'), links = [], locked = null;
+    var skills = [].slice.call(map.querySelectorAll('[data-uses]'));
+    var projects = [].slice.call(map.querySelectorAll('[data-project]'));
+    skills.forEach(function (s) {
+      s.dataset.uses.split(' ').forEach(function (key) {
+        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('class', s.closest('.skill-group').className);
+        svg.appendChild(path);
+        links.push({ s: s, p: map.querySelector('[data-project="' + key + '"]'), path: path });
+      });
+    });
+    /* offsets, not getBoundingClientRect: the map may be mid-reveal and shifted */
+    var place = function (el) {
+      var x = 0, y = el.offsetHeight / 2, w = el.offsetWidth;
+      while (el && el !== map) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+      return { l: x, r: x + w, y: y };
+    };
+    var draw = function () {
+      if (narrow.matches) return;
+      var ends = links.map(function (k) { return [place(k.s), place(k.p)]; });
+      ends.forEach(function (e, i) {
+        /* skills sit on both sides of the projects; bend is negative from the right */
+        var left = e[0].r < e[1].l, a = left ? e[0].r : e[0].l, b = left ? e[1].l : e[1].r, bend = (b - a) * 0.5;
+        links[i].path.setAttribute('d', 'M' + a + ' ' + e[0].y + 'C' + (a + bend) + ' ' + e[0].y + ' ' + (b - bend) + ' ' + e[1].y + ' ' + b + ' ' + e[1].y);
+      });
+    };
+    var show = function (el) {
+      map.classList.toggle('picked', !!el);
+      links.forEach(function (k) { k.path.classList.toggle('on', k.s === el || k.p === el); });
+      skills.concat(projects).forEach(function (t) {
+        t.classList.toggle('on', t === el || links.some(function (k) { return (k.s === el && k.p === t) || (k.p === el && k.s === t); }));
+        t.setAttribute('aria-pressed', String(t === locked));
+      });
+    };
+    skills.concat(projects).forEach(function (t) {
+      t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !narrow.matches) show(t); });
+      t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') show(locked); });
+      t.addEventListener('click', function () { if (narrow.matches) return; locked = locked === t ? null : t; show(locked); });
+    });
+    narrow.addEventListener && narrow.addEventListener('change', function () { locked = null; show(null); });
+    draw();
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(map);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  }
+
   /* One-shot reveals */
   if ('IntersectionObserver' in window && !reduced) {
     var io = new IntersectionObserver(function (entries) {

@@ -35,6 +35,7 @@
       <a href="#work">work</a>
       <a href="#games">games</a>
       <a href="#builds">builds</a>
+      <a href="#stack">stack</a>
       <a href="#learning">learning</a>
     </div>
     <a href="#say-hi" class="nav-cta">say hi</a>
@@ -285,14 +286,133 @@
         <p>The data side of Lionstone. It turns my runs, lifts and paddles into one training load, suggests each week's runs, and forecasts my half and full marathon times.</p>
         <span class="go">private repo</span>
       </div>
-      <a class="sheet build wide reveal" href="https://github.com/adamcriley/adamcriley.github.io" target="_blank" rel="noopener">
-        <span class="tape" aria-hidden="true"></span>
-        <img src="assets/art/paper-stack.webp" alt="">
-        <h3>This site</h3>
-        <p>A hand-rolled scroll engine with no frameworks. The cut-paper scenery was generated with AI, then layered and tuned by hand.</p>
-        <span class="go">source <i>›</i><i>›</i><i>›</i></span>
-      </a>
     </div>
+  </div>
+</section>
+
+<!-- ============ STACK: how the projects work, and the skills behind them ============ -->
+<section class="chapter stackmap" id="stack" data-accent="#d99a94">
+  <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
+  <div class="wrap">
+    <h2 class="reveal">Under the <em>hood</em></h2>
+    <p class="lead reveal">I start with the contract: what goes in, what has to come out, and every step between. Then I get a rough version working on a real example or two before anyone builds the whole thing.</p>
+
+    <div class="systems reveal">
+      <div class="sys-tabs" role="tablist" aria-label="Projects">
+        <button class="sys-tab" type="button" role="tab" id="tab-training" aria-controls="sys-training" aria-selected="true">Training model</button>
+        <button class="sys-tab" type="button" role="tab" id="tab-playtester" aria-controls="sys-playtester" aria-selected="false" tabindex="-1">Game playtester</button>
+        <button class="sys-tab" type="button" role="tab" id="tab-courts" aria-controls="sys-courts" aria-selected="false" tabindex="-1">Court outcomes</button>
+      </div>
+      <div class="sys" role="tabpanel" id="sys-training" aria-labelledby="tab-training">
+        <p class="mono tag">2026 · built with AI</p>
+        <h3>Plans my week of running, and moves with how I’m actually doing.</h3>
+        <ol class="flow">
+          <li><b>Garmin + gym iPad</b><span>runs, lifts, kayaking</span></li>
+          <li><b>GitHub Actions</b><span>every night, and after each lift</span></li>
+          <li><b>Python model</b><span>pandas, NumPy, SciPy</span></li>
+          <li><b>Lionstone app</b><span>back on the iPad</span></li>
+        </ol>
+        <dl class="contract">
+          <div><dt>Goes in</dt><dd>Runs from my watch and lifts from the gym iPad.</dd></div>
+          <div><dt>Comes out</dt><dd>The week’s runs, with the reason for each, and race forecasts with a range.</dd></div>
+          <div><dt>How I check it</dt><dd>I tested a version tuned to me on runs it hadn’t seen. It didn’t beat the standard formula, so the standard one stayed.</dd></div>
+        </dl>
+      </div>
+      <div class="sys" role="tabpanel" id="sys-playtester" aria-labelledby="tab-playtester">
+        <p class="mono tag">2026 · built with AI</p>
+        <h3>Finds the unfair fights in Suitless before my friends do.</h3>
+        <ol class="flow">
+          <li><b>Game data</b><span>cards, enemies, stages</span></li>
+          <li><b>Simulator</b><span>Node.js, no browser needed</span></li>
+          <li><b>Pretend players</b><span>casual, steady, careful</span></li>
+          <li><b>Report</b><span>what to fix first</span></li>
+        </ol>
+        <dl class="contract">
+          <div><dt>Goes in</dt><dd>The same cards and stages the real game uses.</dd></div>
+          <div><dt>Comes out</dt><dd>A list of fights that are too easy, too hard or too long.</dd></div>
+          <div><dt>How I check it</dt><dd>Any simulated fight can be replayed move by move, so I can see why it went wrong.</dd></div>
+        </dl>
+      </div>
+      <div class="sys" role="tabpanel" id="sys-courts" aria-labelledby="tab-courts">
+        <p class="mono tag">2020 · built by hand</p>
+        <h3>Asks how far case facts and a judge’s background can predict a ruling.</h3>
+        <ol class="flow">
+          <li><b>Case data</b><span>a database and a PDF codebook</span></li>
+          <li><b>Cleanup in R</b><span>text mining and joins</span></li>
+          <li><b>Models</b><span>naive Bayes, random forest, ensemble</span></li>
+          <li><b>Scored results</b><span>a paper with the limits</span></li>
+        </ol>
+        <dl class="contract">
+          <div><dt>Goes in</dt><dd>About 111,000 coded federal district court rulings.</dd></div>
+          <div><dt>Comes out</dt><dd>A call on whether each ruling leaned liberal or conservative.</dd></div>
+          <div><dt>How I check it</dt><dd>Scored on the 15% of rulings I held back. The best model got about 65% right.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="map-title reveal">What I bring, and where I’ve <em>used it</em></h3>
+    <p class="map-note reveal">No skill bars, just where each one was put to work. <span class="wide-only">Pick a skill or a project and follow the string.</span></p>
+    <div class="skillmap reveal">
+      <svg class="strings" aria-hidden="true"></svg>
+      <div class="skills">
+        <div class="skill-group g1">
+          <h4>What I do every day <small>at work, in legal AI</small></h4>
+          <ul>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw training suitless">Systems and data flow</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI, Training model, Suitless</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw suitless">Working prototypes</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI, Suitless</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">Prompt design</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">RAG and agentic workflows</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw training suitless courts">Evaluation and testing</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI, Training model, Suitless, Court outcomes</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">Gold data and grading rubrics</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">Dashboards</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">Customer research and UX</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">AI governance (ISO 42001)</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw courts">Legal research and practice</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI, Court outcomes</span></li>
+          </ul>
+        </div>
+      </div>
+      <ul class="projects" aria-label="Projects">
+        <li><button type="button" class="pin-tag project" aria-pressed="false" data-project="westlaw">Westlaw AI</button></li>
+        <li><button type="button" class="pin-tag project" aria-pressed="false" data-project="training">Training model</button></li>
+        <li><button type="button" class="pin-tag project" aria-pressed="false" data-project="suitless">Suitless</button></li>
+        <li><button type="button" class="pin-tag project" aria-pressed="false" data-project="courts">Court outcomes</button></li>
+        <li><button type="button" class="pin-tag project" aria-pressed="false" data-project="lionstone">Lionstone</button></li>
+        <li><button type="button" class="pin-tag project" aria-pressed="false" data-project="site">This site</button></li>
+      </ul>
+      <div class="skills">
+        <div class="skill-group g2">
+          <h4>What I’m comfortable in <small>solidly intermediate</small></h4>
+          <ul>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw site suitless lionstone">HTML and CSS</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI, This site, Suitless, Lionstone</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw training">Python</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI, Training model</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">SQL</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw training lionstone">APIs and JSON</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI, Training model, Lionstone</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="training suitless lionstone site">Git and GitHub</button><span class="uses"><span class="vh">Used in: </span>Training model, Suitless, Lionstone, This site</span></li>
+          </ul>
+        </div>
+        <div class="skill-group g3">
+          <h4>What I’ve designed and tested <small>not solo at scale</small></h4>
+          <ul>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">Embeddings and vector search</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">Graph and relational databases</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="westlaw">Document system integrations</button><span class="uses"><span class="vh">Used in: </span>Westlaw AI</span></li>
+          </ul>
+        </div>
+        <div class="skill-group g4">
+          <h4>What I’ve trained in <small>a little rusty</small></h4>
+          <ul>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="courts">R and machine learning</button><span class="uses"><span class="vh">Used in: </span>Court outcomes</span></li>
+          </ul>
+        </div>
+        <div class="skill-group g5">
+          <h4>What I read and adapt <small>AI writes most of it</small></h4>
+          <ul>
+            <li><button type="button" class="pin-tag" aria-pressed="false" data-uses="site suitless lionstone">JavaScript</button><span class="uses"><span class="vh">Used in: </span>This site, Suitless, Lionstone</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="made reveal">I built my earlier projects by hand. For the 2026 ones, I design, direct and test, and partner with AI to write the underlying code.</p>
   </div>
 </section>
 
