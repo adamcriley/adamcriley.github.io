@@ -114,6 +114,11 @@
 /* ------------------------------------------------------------------ end of a post */
 .post-end { margin-top: 3.2rem; padding-top: 2rem; border-top: 1.5px dashed rgba(236, 228, 209, .22); }
 .post-end .btn { margin-top: .6rem; }
+/* buttons keep their own colours: the amber link style above would hide the text */
+.post .btn { color: var(--ink); text-decoration: none; }
+.post .btn.ghost { color: var(--text); }
+.post .btn.ghost:hover { color: var(--accent); }
+.post .pager a { text-decoration: none; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
 .pager a { display: block; padding: .9rem 1.1rem; border-radius: 4px; background: rgba(0, 0, 0, .2); transition: background .3s; }
 .pager a:hover { background: rgba(0, 0, 0, .34); }
@@ -129,7 +134,6 @@
   .posts { grid-template-columns: 1fr; }
   .intro-grid { grid-template-columns: 1fr; }
   .intro-grid .shot { margin: 0 auto; }
-  .dl-links .hide-sm { display: none; }
   .pager { grid-template-columns: 1fr; }
   .pager .next { grid-column: 1; }
   .note { padding-inline: 1.1rem; }
