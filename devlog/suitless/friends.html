@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping a game to four friends · Suitless devlog</title>
+  <meta name="description" content="Four friends, four different devices. What it took to ship Suitless as a beta people could actually play: phones first, offline play, cloud saves, a crash log, and never breaking a save.">
+  <meta name="theme-color" content="#16212d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shipping a game to four friends">
+  <meta property="og:description" content="Four friends, four devices, and the rule I never broke: don't lose anyone's save.">
+  <meta property="og:image" content="https://adamcriley.github.io/assets/suitless/devlog/road.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23e6ab5c'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../../css/devlog.css">
+</head>
+<body class="devlog">
+
+<nav class="dl-nav" aria-label="Main">
+  <a class="brand" href="../../"><span class="mono">{</span>adam<span class="mono">}</span></a>
+  <div class="dl-links">
+    <a class="hide-sm" href="../../#games">games</a>
+    <a href="./">devlog</a>
+    <a class="play" href="https://adamcriley.github.io/suitless/" target="_blank" rel="noopener">play ↗</a>
+  </div>
+</nav>
+
+<main class="dl-main">
+  <article class="post">
+    <header class="dl-head">
+      <p class="crumbs"><a href="./">Suitless devlog</a> · post 4 of 4</p>
+      <h1>Shipping a game <em>to four friends</em></h1>
+      <p class="dek">Four friends, four different devices, and one rule I never broke: don't lose anyone's save.</p>
+      <p class="meta"><span>21 December 2026</span><span>4 minute read</span><span>shipping · product</span></p>
+    </header>
+
+    <p>Suitless isn't for sale. I made it to share with friends. That sounds like it should make shipping easy. It doesn't. Friends are the hardest audience there is: they'll tell you exactly what's wrong, and if it's annoying they'll just stop playing and not say why.</p>
+
+    <h2>Four people, four screens</h2>
+    <p>My first beta group was four people: me on an iPhone, one friend on an iPad in Safari, one on an Android phone, one on a laptop. So the game is <strong>built for phones first</strong>. Every screen is checked at phone width and at laptop width. Every button is big enough for a thumb. The battle screen fills a phone exactly, with the fight in the middle and your hand at the bottom where your thumbs already are.</p>
+
+    <div class="shots">
+      <figure class="shot"><div class="frame"><img src="../../assets/suitless/devlog/realm.webp" width="780" height="1688" alt="The world map on a phone: four courts, the Joker's tent in the middle, the Discard and a daily challenge board at the bottom" loading="lazy"></div><figcaption>The world map. Your progress is written under each place.</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="../../assets/suitless/devlog/road.webp" width="780" height="1688" alt="A court road on a phone: a winding painted path through a dark city, with a wax seal for each stage" loading="lazy"></div><figcaption>A court road. Tap a seal and your party walks there.</figcaption></figure>
+    </div>
+
+    <h2>Things friends asked for without asking</h2>
+    <p>Most of the shipping work was stuff nobody would ever notice unless it was missing:</p>
+    <ul>
+      <li><strong>Offline play.</strong> One tap saves the whole game to the phone, so it works on a plane or underground.</li>
+      <li><strong>Cloud saves.</strong> People play on whatever's nearby, and a save stuck on one device gets left behind. Now you pick a save name and a 4-digit PIN, and your characters follow you to any device. The PIN itself is never stored, only a scrambled version of it.</li>
+      <li><strong>More than one character.</strong> Start a new one without losing the old one, and switch between them from the home screen.</li>
+      <li><strong>A speed setting.</strong> Enemy turns play slowly by default so you can follow them. A tap skips the wait.</li>
+      <li><strong>Tap twice to buy.</strong> Every buy in the market asks for a second tap, so a stray thumb can't spend your shards.</li>
+    </ul>
+
+    <h2>Never lose anyone's save</h2>
+    <p>This was the rule I cared about most. Someone who's played for a week and opens the game to find their progress gone isn't coming back.</p>
+    <p>So every update has to work with every older save. When I added something new, old saves got it filled in quietly. When I changed something that took away from players, I paid them back.</p>
+
+    <div class="note">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="mono tag">a real example</p>
+      <h3>The free card problem</h3>
+      <p>Early on, free (0-energy) cards dropped as rewards, and some early players piled them up. Those cards were too strong in bulk, so I made them rare. But I didn't want to quietly delete cards people had earned.</p>
+      <p>So the update counts each player's extra copies, takes them out, <strong>pays each one back in shards</strong> (the game's currency), puts a sensible card in its place in their deck, and tells them once what happened and why.</p>
+    </div>
+
+    <h2>Knowing when it breaks</h2>
+    <p>Friends rarely report bugs. They just say "it got weird". So the game keeps a <strong>crash log</strong>: if something goes wrong on a friend's phone, a short note goes to a private sheet I check: what broke, on which page, on what kind of device. No names. It uses the same opt-out as the fight results. Alongside that, every bug I hear about goes into a numbered log with a screenshot.</p>
+    <p>When a new version goes up, players who already have a save see a short "What's new" note once. The old link still works too, so nobody has to dig up a new address.</p>
+
+    <h2>Two friends first</h2>
+    <p>For the beta, I sent it to two friends first instead of everyone at once. Two people find the worst problems just as well as ten, and it's much easier to fix things for two people who are still enjoying it than for ten who've given up.</p>
+
+    <blockquote><p>Ship small, watch closely, and treat every save like it matters. To the person playing, it does.</p></blockquote>
+
+    <h2>What's next</h2>
+    <p>Suitless 1.0 needs <strong>sound and music</strong>, with a volume setting. Then I'm aiming to launch it at itch.io's "New games, demos and more" festival in February 2027. I'll write about both here.</p>
+
+    <footer class="post-end">
+      <a class="btn" href="https://adamcriley.github.io/suitless/" target="_blank" rel="noopener">Play Suitless <i>↗</i></a>
+      <a class="btn ghost" href="./">All posts</a>
+      <nav class="pager" aria-label="More posts">
+        <a class="prev" href="ai.html"><small>← Previous</small><span>A lawyer, an AI and a card game</span></a>
+      </nav>
+    </footer>
+  </article>
+</main>
+
+<footer class="dl-foot">Suitless is a free game I made for friends. <a href="../../">Back to adamcriley.github.io</a></footer>
+
+</body>
+</html>

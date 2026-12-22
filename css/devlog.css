@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Devlog pages (devlog/suitless/). Loaded after site.css, which gives the
+   colours, fonts, buttons, chips and tape. These pages don't use the
+   scroll scenes, so they have their own simple top bar.
+   ========================================================================== */
+
+.devlog { --accent: #e6ab5c; --bg: color-mix(in srgb, var(--accent) 7%, var(--night)); background: var(--fibre), var(--bg); min-height: 100vh; }
+
+/* ------------------------------------------------------------------ top bar */
+.dl-nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .7rem clamp(1rem, 4vw, 3rem);
+  background: var(--night); box-shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 20px -12px rgba(0, 0, 0, .7);
+}
+.dl-nav .brand { display: inline-flex; align-items: center; min-height: 44px; }
+.dl-nav .brand .mono { color: var(--accent); font-weight: 400; }
+.dl-links { display: flex; align-items: center; gap: clamp(.6rem, 2vw, 1.6rem); font-size: .92rem; }
+.dl-links a { display: inline-flex; align-items: center; min-height: 44px; color: #c3c9c6; transition: color .3s; }
+.dl-links a:hover, .dl-links a[aria-current] { color: var(--text); }
+.dl-links a[aria-current] { box-shadow: inset 0 -2px 0 var(--accent); }
+.dl-links .play { color: var(--ink); background: var(--accent); padding: 0 .85rem; min-height: 36px; border-radius: 4px; font-weight: 600; box-shadow: var(--shadow-1); }
+.dl-links .play:hover { color: var(--ink); filter: brightness(1.08); }
+
+/* ------------------------------------------------------------------ page */
+.dl-main { width: min(760px, 90vw); margin: 0 auto; padding: clamp(2.5rem, 7vh, 5rem) 0 4rem; }
+.dl-main.wide { width: min(1040px, 90vw); }
+.crumbs { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; color: var(--muted); margin-bottom: 1.4rem; }
+.crumbs a { color: var(--accent); }
+.crumbs a:hover { text-decoration: underline; }
+
+.dl-head h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); font-variation-settings: 'opsz' 144; text-shadow: 2px 2px 0 rgba(0, 0, 0, .28); }
+.dl-head h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.dek { font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.45; color: #f3ecdb; margin-bottom: 1rem; }
+.meta { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
+.meta span + span::before { content: '·'; margin: 0 .55em; color: var(--accent); }
+.dl-head { margin-bottom: 2.6rem; padding-bottom: 2rem; border-bottom: 1.5px dashed rgba(236, 228, 209, .22); }
+
+/* ------------------------------------------------------------------ article text */
+.post h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin-top: 2.4rem; text-shadow: none; }
+.post p, .post li { color: #e4dccb; }
+.post a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.post ul, .post ol { padding-left: 1.3rem; margin: 0 0 1.2em; }
+.post li { margin-bottom: .45em; }
+.post li::marker { color: var(--accent); }
+.post strong { color: #f6d9a6; }
+.post blockquote {
+  margin: 1.8rem 0; padding: 1.1rem 1.4rem; border-left: 3px solid var(--accent);
+  background: rgba(0, 0, 0, .18); font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: #f3ecdb;
+}
+.post blockquote p { margin: 0; color: inherit; }
+.post code { font-family: var(--mono); font-size: .88em; background: rgba(0, 0, 0, .28); padding: .1em .35em; border-radius: 3px; }
+
+/* a cream "index card" for numbers and lists that are worth pausing on */
+.note {
+  position: relative; margin: 2rem 0; padding: 1.5rem 1.6rem 1.2rem; border-radius: 3px;
+  background: var(--cream) url('../assets/art/paper-cream.webp') 0 0 / 420px; color: var(--ink);
+  box-shadow: var(--shadow-2); transform: rotate(-.4deg);
+}
+.note .tape { top: -13px; }
+.note p, .note li, .post .note p, .post .note li { color: var(--ink); }
+.note h3 { font-size: 1.25rem; color: var(--ink); margin-bottom: .7rem; }
+.note .tag { color: color-mix(in srgb, var(--accent) 45%, var(--ink)); }
+.note strong, .post .note strong { color: var(--ink); }
+.note p:last-child { margin-bottom: 0; }
+.note table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.note th, .note td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid rgba(43, 42, 38, .18); vertical-align: top; }
+.note th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+.note td.n { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+
+/* phone screenshots, one or two side by side */
+.shots { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 4vw, 2.4rem); margin: 2.2rem 0; }
+.shot { margin: 0; width: min(270px, 78vw); }
+.shot .frame {
+  padding: 7px; border-radius: 26px; background: #11161c;
+  box-shadow: 0 0 0 2px #56606d, 0 0 0 4px #1b2129, 0 22px 44px -16px rgba(0, 0, 0, .75);
+}
+.shot img { width: 100%; height: auto; border-radius: 20px; }
+.shot figcaption { margin-top: .9rem; font-size: .85rem; line-height: 1.45; color: var(--muted); text-align: center; }
+.shot:nth-child(odd) { transform: rotate(-1deg); }
+.shot:nth-child(even) { transform: rotate(1deg); }
+
+/* card art laid out like a small hand */
+.hand { display: flex; justify-content: center; gap: .9rem; margin: 2.2rem 0 .6rem; }
+.hand img { width: min(150px, 27vw); height: auto; border-radius: 8px; box-shadow: var(--shadow-2); }
+.hand img:nth-child(1) { transform: rotate(-5deg) translateY(8px); }
+.hand img:nth-child(3) { transform: rotate(5deg) translateY(8px); }
+.hand-cap { text-align: center; font-size: .85rem; color: var(--muted); margin-bottom: 2rem; }
+
+/* ------------------------------------------------------------------ post list (index) */
+.posts { list-style: none; padding: 0; margin: 2.4rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.2rem); }
+.post-card {
+  position: relative; display: block; height: 100%; padding: 1.6rem 1.6rem 1.3rem; border-radius: 3px;
+  background: var(--cream) url('../assets/art/paper-cream.webp') 0 0 / 420px; color: var(--ink);
+  box-shadow: var(--shadow-1); transform: rotate(var(--rot, -.5deg)); transition: transform .35s, box-shadow .35s;
+}
+.posts li:nth-child(even) .post-card { --rot: .5deg; }
+.post-card:hover { transform: translateY(-4px) rotate(0deg); box-shadow: var(--shadow-2); }
+.post-card .tape { left: 22%; }
+.posts li:nth-child(even) .post-card .tape { left: 58%; transform: rotate(3deg); }
+.post-card .tag { color: color-mix(in srgb, var(--accent) 45%, var(--ink)); }
+.post-card h2 { font-size: clamp(1.35rem, 2.4vw, 1.65rem); color: var(--ink); text-shadow: none; margin-bottom: .55rem; }
+.post-card p { color: var(--ink-soft); font-size: .98rem; margin-bottom: .8rem; }
+.post-card .go { float: none; display: block; text-align: right; font-family: var(--mono); font-size: .82rem; color: var(--ink-soft); margin: 0; }
+
+.coming { margin-top: 3rem; padding: 1.4rem 1.6rem; border: 1.5px dashed rgba(236, 228, 209, .3); border-radius: 4px; }
+.coming h2 { font-size: 1.35rem; margin-bottom: .6rem; text-shadow: none; }
+.coming p { color: #d9d1c0; margin-bottom: .6rem; }
+.coming p:last-child { margin-bottom: 0; }
+
+.intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+.intro-grid .shot { width: min(230px, 60vw); }
+
+/* ------------------------------------------------------------------ end of a post */
+.post-end { margin-top: 3.2rem; padding-top: 2rem; border-top: 1.5px dashed rgba(236, 228, 209, .22); }
+.post-end .btn { margin-top: .6rem; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.pager a { display: block; padding: .9rem 1.1rem; border-radius: 4px; background: rgba(0, 0, 0, .2); transition: background .3s; }
+.pager a:hover { background: rgba(0, 0, 0, .34); }
+.pager small { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.pager span { font-family: var(--serif); font-size: 1.1rem; color: var(--text); }
+.pager .next { text-align: right; grid-column: 2; }
+
+.dl-foot { text-align: center; font-size: .85rem; color: var(--muted); padding: 2rem 1rem 3rem; }
+.dl-foot a { color: var(--accent); }
+
+/* ------------------------------------------------------------------ narrow screens */
+@media (max-width: 700px) {
+  .posts { grid-template-columns: 1fr; }
+  .intro-grid { grid-template-columns: 1fr; }
+  .intro-grid .shot { margin: 0 auto; }
+  .dl-links .hide-sm { display: none; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { grid-column: 1; }
+  .note { padding-inline: 1.1rem; }
+  .note table { font-size: .88rem; }
+  .note th, .note td { padding-inline: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-card, .post-card:hover { transition: none; transform: none; }
+}

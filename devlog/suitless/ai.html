@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A lawyer, an AI and a card game · Suitless devlog</title>
+  <meta name="description" content="I'm a lawyer, not a programmer. Here's how I built a full card RPG with an AI coding assistant: what it did, what I did, and what stayed my job.">
+  <meta name="theme-color" content="#16212d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A lawyer, an AI and a card game">
+  <meta property="og:description" content="Building a game with AI: what it did, what I did, and what stayed my job.">
+  <meta property="og:image" content="https://adamcriley.github.io/assets/suitless/devlog/realm.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23e6ab5c'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../../css/devlog.css">
+</head>
+<body class="devlog">
+
+<nav class="dl-nav" aria-label="Main">
+  <a class="brand" href="../../"><span class="mono">{</span>adam<span class="mono">}</span></a>
+  <div class="dl-links">
+    <a class="hide-sm" href="../../#games">games</a>
+    <a href="./">devlog</a>
+    <a class="play" href="https://adamcriley.github.io/suitless/" target="_blank" rel="noopener">play ↗</a>
+  </div>
+</nav>
+
+<main class="dl-main">
+  <article class="post">
+    <header class="dl-head">
+      <p class="crumbs"><a href="./">Suitless devlog</a> · post 3 of 4</p>
+      <h1>A lawyer, an AI <em>and a card game</em></h1>
+      <p class="dek">I'm not a programmer. Here's how I built a whole card RPG with an AI coding assistant: what it did, what I did, and the parts that stayed my job.</p>
+      <p class="meta"><span>21 December 2026</span><span>5 minute read</span><span>ai · process</span></p>
+    </header>
+
+    <p>My day job is law and AI products. Before Suitless, I'd never built anything bigger than a spreadsheet with ambitions. The first commit was on 28 November 2026. Less than four weeks later, friends were playing a beta with four courts, a hundred stages, eight dungeons, a finale with three endings, offline play and cloud saves.</p>
+    <p>I didn't write most of that code by hand. I built it with <strong>Claude Code</strong>, an AI coding assistant that works inside my editor. I want to be straight about that, and about what it means.</p>
+
+    <h2>Who did what</h2>
+    <div class="note">
+      <span class="tape" aria-hidden="true"></span>
+      <table>
+        <tr><th>The AI</th><th>Me</th></tr>
+        <tr><td>Wrote and changed the code</td><td>Decided what the game is and how it feels</td></tr>
+        <tr><td>Built the testing tools and ran them</td><td>Played every build, on my phone, constantly</td></tr>
+        <tr><td>Drafted scenes, cards and rules for me to react to</td><td>Chose, cut and rewrote: the story is mine</td></tr>
+        <tr><td>Laid out options with a recommendation</td><td>Made the call, every time</td></tr>
+      </table>
+    </div>
+
+    <h2>Advice, then a decision</h2>
+    <p>The working pattern that made this possible felt very familiar. When something needed deciding, the AI asked me <strong>one question at a time</strong>, gave me two to four options, explained what each would cost, and said which it would pick and why. Then I chose.</p>
+    <p>That's how I advise clients. This time I was the client. It kept me in charge of a project I couldn't have coded myself, and it meant every rule in the game is one I actually agreed to. Should a broken chain empty the ultimate meter? Should free cards be in packs? Should the finale be harder? Each of those was a short question with a recommendation, and my answer.</p>
+
+    <blockquote><p>The AI is the fastest junior I've ever worked with. It still needs someone to decide what good looks like.</p></blockquote>
+
+    <h2>Writing the rules like a contract</h2>
+    <p>Lawyers spend a lot of time making words mean one thing. That turned out to be the most useful skill I brought.</p>
+    <ul>
+      <li><strong>A brief for the project.</strong> One file holds the standing rules the AI reads before every session: never break an existing save, never send test data, explain changes in plain words. When I decide something, it gets written down there with the date and the reason.</li>
+      <li><strong>Defined terms on the cards.</strong> Harmful effects always say "Apply" (<em>Apply Burning.</em>). Helpful ones always say "gains" (<em>Every ally gains Inspired.</em>). A checker reads every card's text and flags it if the words and the actual effect disagree.</li>
+      <li><strong>A case file for bugs.</strong> Every bug gets a number, a screenshot, a priority and the change that fixed it. Seventy so far.</li>
+    </ul>
+
+    <h2>The art</h2>
+    <div class="hand" aria-hidden="true">
+      <img src="../../assets/suitless/devlog/card-kingssilence.webp" width="320" height="560" alt="" loading="lazy">
+      <img src="../../assets/suitless/devlog/card-masterpiece.webp" width="320" height="560" alt="" loading="lazy">
+      <img src="../../assets/suitless/devlog/card-lastlight.webp" width="320" height="560" alt="" loading="lazy">
+    </div>
+    <p class="hand-cap">Three card illustrations, framed with no text. The game prints the words on top.</p>
+    <p>The art is AI-generated too, with an image tool steered by a small set of style pictures so every card, enemy and map belongs to the same world. I reviewed every batch, picked which version of each picture to keep, and sent plenty back. When I share Suitless anywhere, I say so up front.</p>
+
+    <h2>What stayed my job</h2>
+    <p>My biggest worry was that people would see the game and think "AI slop". The answer wasn't hiding how it was made. It was <strong>care</strong>:</p>
+    <ul>
+      <li>Playing it myself, a lot, on a phone, the way friends would.</li>
+      <li>Reading every line of dialogue in one sitting and fixing what sounded off.</li>
+      <li>Getting real play data and trusting it over my guesses (and the robots' guesses).</li>
+      <li>Saying no. Plenty of good ideas didn't make it in.</li>
+    </ul>
+    <p>The AI can write a card. It can't tell you whether losing your chain to a Spades thief feels <em>good</em>. That one is still a human job, and it was the most fun part.</p>
+
+    <h2>What I learned</h2>
+    <p>I asked for every change to be explained in plain words, and over four weeks I got much better at reading changes and catching mistakes. I'm still not a programmer. But I know how my game works, why each piece is there, and I could explain any rule in it to you.</p>
+
+    <footer class="post-end">
+      <a class="btn" href="https://adamcriley.github.io/suitless/" target="_blank" rel="noopener">Play Suitless <i>↗</i></a>
+      <a class="btn ghost" href="./">All posts</a>
+      <nav class="pager" aria-label="More posts">
+        <a class="prev" href="story.html"><small>← Previous</small><span>A name that won't stay written</span></a>
+        <a class="next" href="friends.html"><small>Next →</small><span>Shipping a game to four friends</span></a>
+      </nav>
+    </footer>
+  </article>
+</main>
+
+<footer class="dl-foot">Suitless is a free game I made for friends. <a href="../../">Back to adamcriley.github.io</a></footer>
+
+</body>
+</html>
