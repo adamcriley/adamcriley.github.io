@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adamcriley.github.io/">
   <meta property="og:title" content="Adam Riley · Lawyer and AI product manager">
-  <meta property="og:description" content="I'm a lawyer using AI to explore what's possible: legal research, games and side projects.">
+  <meta property="og:description" content="I'm a lawyer using AI to explore what's possible, at work on Westlaw and in the side projects I build to learn.">
   <meta property="og:image" content="https://adamcriley.github.io/assets/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,12 +31,9 @@
   <div class="nav-links">
     <div class="nav-menu" id="nav-menu">
       <a href="#about">about</a>
-      <a href="#ai">ai</a>
       <a href="#work">work</a>
-      <a href="#games">games</a>
-      <a href="#builds">builds</a>
-      <a href="#stack">stack</a>
-      <a href="#learning">learning</a>
+      <a href="#stack">how I build</a>
+      <a href="#builds">projects</a>
     </div>
     <a href="#say-hi" class="nav-cta">say hi</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
@@ -49,7 +46,7 @@
 <main>
 
 <!-- ============ HERO: layered twilight scene, camera pushes in on scroll ============ -->
-<section class="scene hero" id="top" data-scene data-accent="#8fc1bb">
+<section class="scene hero" id="top" data-scene data-accent="#e6ab5c">
   <div class="pin">
     <div class="layer sky" aria-hidden="true"></div>
     <canvas class="layer stars" data-particles="stars" aria-hidden="true"></canvas>
@@ -92,8 +89,7 @@
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section class="chapter about" id="about" data-accent="#8fc1bb">
-  <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
+<section class="chapter about" id="about" data-accent="#e6ab5c">
   <div class="wrap two-col">
     <div class="col-side reveal">
       <h2>About <em>me</em></h2>
@@ -103,78 +99,24 @@
       </figure>
     </div>
     <div class="col-main">
-      <p class="lead reveal">I'm a lawyer and senior product manager at Thomson Reuters, where I lead AI product development for Westlaw. My work sits at the intersection of legal expertise and applied AI: designing systems that help attorneys research faster, draft with more confidence, and trust AI-generated analysis before acting on it.</p>
-      <p class="reveal">I came to product through chemical engineering and law school, which gave me a bias toward systems thinking and a low tolerance for hand-waving. I like building things that work and proving that they do.</p>
-      <p class="big-quote reveal">At the heart of everything, <strong>I am curious.</strong></p>
-      <p class="reveal">When I'm not behind my screens or collaborating with my team, you'll find me with my family, exploring the far corners of some far-off place, wishing every adventure was off-leash.</p>
-      <ul class="path reveal" aria-label="Career path">
-        <li><span>Chemical engineering</span><small>model the system</small></li>
-        <li><span>Law</span><small>argue from evidence</small></li>
-        <li><span>Product</span><small>ship what works</small></li>
-        <li><span>AI</span><small>prove that it does</small></li>
-      </ul>
+      <p class="lead reveal">I'm a lawyer and senior product manager at Thomson Reuters, where I shape the AI products behind Westlaw, including Deep Research and Verify. My work sits at the intersection of legal expertise and applied AI: designing systems that help attorneys research faster, draft with more confidence, and trust AI-generated analysis before acting on it.</p>
+      <p class="reveal">I came to product through chemical engineering and law school, which gave me a bias toward systems thinking and a low tolerance for hand-waving. At heart, I'm curious: I like building things that work and proving that they do.</p>
+      <p class="reveal">Outside work, I mentor law and computer science students at the <a class="inline" href="https://www.law.northwestern.edu/student-life/events/innovation-lab/" target="_blank" rel="noopener">Northwestern Innovation Lab</a>, I'm always after a <a class="inline" href="https://www.goodreads.com/adamriley" target="_blank" rel="noopener">book recommendation</a>, and you'll find me with my family exploring some far-off place.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ AI: the trust pipeline draws itself as you scroll ============ -->
-<section class="scene ai" id="ai" data-scene data-accent="#b9a0cf">
-  <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
-  <div class="pin">
-    <div class="wrap two-col center">
-      <div class="col-main">
-        <h2><em>AI</em> Workflows</h2>
-        <p class="lead">Most AI product work stalls in the gap between "the model can do this" and "a user can trust this." That's where I focus: designing the workflows, verification layers, and evaluation strategies that make AI outputs reliable enough to act on.</p>
-        <p>I prototype end-to-end AI experiences, define system architectures that pair model capabilities with human judgment, and build the rubrics and pipelines that measure whether the system is actually working. I've spent the last few years doing this in legal research, where the stakes for accuracy are high and the tolerance for hallucination is zero.</p>
-      </div>
-      <div class="pipeline" aria-label="From model output to trusted answer">
-        <img class="pipe-icon" src="assets/art/scales.webp" alt="">
-        <svg viewBox="0 0 400 520" class="pipe-svg" aria-hidden="true">
-          <path class="pipe-path" pathLength="1" d="M60 40 C 340 40, 340 140, 200 150 S 60 250, 200 260 S 340 360, 200 370 S 60 470, 340 480"/>
-        </svg>
-        <ol class="pipe-steps">
-          <li style="--t:-.15"><b>Model output</b><span>what the model can do</span></li>
-          <li style="--t:.02"><b>Workflow design</b><span>where it fits the task</span></li>
-          <li style="--t:.18"><b>Verification</b><span>sources, citations, checks</span></li>
-          <li style="--t:.34"><b>Evaluation</b><span>rubrics that measure it</span></li>
-          <li style="--t:.50"><b>Human judgment</b><span>attorney in the loop</span></li>
-          <li style="--t:.66" class="final"><b>Trust</b><span>reliable enough to act on</span></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="chapter ai-cta" data-accent="#b9a0cf">
-  <div class="wrap">
-    <a class="sheet reveal" href="mailto:adam.christopher.riley@gmail.com">
-      <span class="tape" aria-hidden="true"></span>
-      <h3>Let's build something together</h3>
-      <p>I'm always up for a conversation about designing AI into real workflows. If any of this resonates, please reach out. A few ideas I love talking about:</p>
-      <ul class="chips">
-        <li>Verification &amp; trust in AI-generated outputs</li>
-        <li>AI &amp; the law and the future of legal workflows</li>
-        <li>Human-in-the-loop design for high-stakes tools</li>
-      </ul>
-      <span class="go">let's connect <i>›</i><i>›</i><i>›</i></span>
-    </a>
   </div>
 </section>
 
 <!-- ============ WORK ============ -->
-<section class="chapter work" id="work" data-accent="#a3c48f">
-  <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
+<section class="chapter work" id="work" data-accent="#e6ab5c">
   <div class="wrap">
-    <h2 class="reveal"><em>My</em> Projects</h2>
-    <p class="lead reveal">My background in chemical engineering, law, and product management gives me a different lens on how to break down complex problems. Each step in my career has added tools that help me see what others miss. <strong>I am passionate about building great products.</strong></p>
-    <a class="sheet feature reveal" href="mailto:adam.christopher.riley@gmail.com">
+    <h2 class="reveal">Work at <em>Westlaw</em></h2>
+    <div class="sheet feature reveal">
       <span class="tape" aria-hidden="true"></span>
-      <p class="mono tag">Thomson Reuters · Westlaw</p>
-      <h3>Westlaw Advantage</h3>
-      <p>I am a leader on the team working on the newest AI innovations for Westlaw, including Westlaw Deep Research and Verify. We are moving legal research beyond keyword searching and citators to augmenting our customers' daily workflows with intelligent, context-aware analysis and source-level transparency that dramatically improves efficiency, confidence, and work product quality.</p>
-      <ul class="chips"><li>Deep Research</li><li>Verify</li><li>Source-level transparency</li></ul>
-      <span class="go">let's chat about this project <i>›</i><i>›</i><i>›</i></span>
-    </a>
+      <p class="mono tag">Thomson Reuters · Westlaw Advantage</p>
+      <h3>Deep Research and Verify</h3>
+      <p>I'm the senior product manager on the team behind Westlaw Deep Research and Verify. I bring the problem, the contract for what goes in and what comes out, and a working example. Then I build it with engineers, designers, data scientists and the editors who grade the output.</p>
+      <p>Together we're taking legal research past keyword search and citators: AI that does the research, shows its sources, and lets attorneys check its claims against the cases they cite.</p>
+    </div>
     <div class="windows" data-local>
       <figure class="window back">
         <img src="assets/westlaw/deep-research.webp" width="1231" height="583" alt="Westlaw Advantage Deep Research: a report answering a question about failure-to-hire discrimination, with a linked table of contents and cited statutes" loading="lazy">
@@ -188,115 +130,13 @@
   </div>
 </section>
 
-<!-- ============ GAMES: pinned horizontal gallery ============ -->
-<section class="scene games" id="games" data-scene data-accent="#e6ab5c">
-  <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
-  <div class="pin">
-    <div class="track">
-
-      <article class="panel intro" data-local>
-        <div class="intro-copy">
-        <h2>Games &amp; <em>Game Design</em></h2>
-        <p class="lead">I also build games: turn-based rpgs, puzzle games, the little systems that make people lean in. It's the same muscles that I use in my day job. Tuning incentives, design feedback loops, and earning player's trust, just with more dragons.</p>
-        <p class="hint mono">keep scrolling <i>→</i></p>
-        </div>
-        <img class="fan" src="assets/art/cards-fan.webp" alt="">
-      </article>
-
-      <article class="panel suitless" data-local>
-        <span class="tape" aria-hidden="true"></span>
-        <div class="panel-copy">
-          <p class="mono tag">deck-building card RPG · browser · v0.9 beta</p>
-          <h3>Suitless</h3>
-          <p class="quote">"The reshuffle is here. Are you ready?"</p>
-          <p>A story-driven deck-building RPG. You lead a party of three, each with their own deck, through the Shuffled Realm, where four Suit Courts each bound an element into the land and the Joker is reshuffling everything. You play as the Suitless, who belongs to no court. Four courts, a hundred stages, eight dungeons and three endings, built in under four weeks.</p>
-          <ul class="chips">
-            <li>Combo chains</li><li>Status conditions</li><li>Trap cards</li>
-          </ul>
-          <a class="btn" href="https://adamcriley.github.io/suitless/" target="_blank" rel="noopener">Play the beta <i>↗</i></a>
-          <a class="btn ghost" href="devlog/suitless/">Devlog</a>
-          <a class="btn ghost" href="https://github.com/adamcriley/suitless" target="_blank" rel="noopener">Source</a>
-        </div>
-        <div class="phones" data-local>
-          <figure class="phone back"><img src="assets/suitless/screen-battle.webp" alt="Suitless: a battle in the Tide Court against a Heartguard and two Tidecallers" loading="lazy"></figure>
-          <figure class="phone front"><img src="assets/suitless/screen-map.webp" alt="Suitless: the Night Court map, a winding road of wax seals through a dark city" loading="lazy"></figure>
-        </div>
-      </article>
-
-      <article class="panel cryptmas" data-local>
-        <div class="door-frame" aria-hidden="true">
-          <img src="assets/art/cryptmas.webp" alt="">
-          <div class="door"><span>24</span></div>
-        </div>
-        <div class="panel-copy">
-          <p class="mono tag">daily cryptic puzzles · Dec 1–24</p>
-          <h3>Cryptmas</h3>
-          <p>An advent calendar of cryptic puzzles, one door a day. Only today's door opens. The timer starts when you do, each hint costs you 30 seconds, and a leaderboard keeps my family chat honest (and spicy). You can share your result without spoilers.</p>
-          <ul class="chips"><li>Daily lock</li><li>Hint penalties</li><li>Streaks &amp; leaderboard</li></ul>
-          <a class="btn" href="https://adamcriley.github.io/merry/cryptmas.html" target="_blank" rel="noopener">Open today's door <i>↗</i></a>
-        </div>
-      </article>
-
-      <article class="panel collab" data-local>
-        <span class="tape" aria-hidden="true"></span>
-        <p class="mono tag">player two wanted</p>
-        <h3>Let's make a game <em>together</em></h3>
-        <p class="lead">I'm looking for people to build games with: artists, writers, designers, programmers, and playtesters who'll tell me what isn't fun.</p>
-        <p>Suitless is heading for 1.0 and still needs music and sound, and I always have more ideas than evenings. If you want to jam on a game, a puzzle, or something neither of us has thought of yet, let's talk.</p>
-        <ul class="chips"><li>Art &amp; illustration</li><li>Writing &amp; worldbuilding</li><li>Systems &amp; balance</li><li>Playtesting</li></ul>
-        <a class="btn" href="mailto:adam.christopher.riley@gmail.com?subject=Let's%20make%20a%20game">Deal me in <i>↗</i></a>
-        <a class="btn ghost" href="https://github.com/adamcriley" target="_blank" rel="noopener">See my repos</a>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ BUILDS ============ -->
-<section class="chapter builds" id="builds" data-accent="#8fc1bb">
-  <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
+<!-- ============ HOW I BUILD: approach, project diagrams and the skills behind them ============ -->
+<section class="chapter stackmap" id="stack" data-accent="#e6ab5c">
+  <span id="ai" class="anchor" aria-hidden="true"></span>
   <div class="wrap">
-    <h2 class="reveal">Things I've <em>built</em></h2>
-    <p class="lead reveal">Small projects, built for real people (usually me).</p>
-    <div class="grid two">
-      <a class="sheet build reveal" href="https://adamcriley.github.io/star-mission/" target="_blank" rel="noopener">
-        <span class="tape" aria-hidden="true"></span>
-        <img src="assets/art/rocket.webp" alt="">
-        <h3>Star Mission</h3>
-        <p>A scrolling space adventure for kids, from the Big Bang to the end of time. Tap to light the first stars, find hidden astronauts, and see real telescope photos. It can read itself aloud, too.</p>
-        <span class="go">launch <i>›</i><i>›</i><i>›</i></span>
-      </a>
-      <a class="sheet build reveal" href="https://github.com/adamcriley/edx_coursework/blob/HEAD/PH125.9_CarpManning.pdf" target="_blank" rel="noopener">
-        <span class="tape" aria-hidden="true"></span>
-        <img src="assets/art/scales.webp" alt="">
-        <h3>Predicting court outcomes</h3>
-        <p>My 2020 HarvardX Data Science capstone, in R: machine learning models trained on decades of coded federal district court opinions. The best one called about 65% of rulings correctly, and the paper is candid about the limits.</p>
-        <span class="go">read the paper <i>›</i><i>›</i><i>›</i></span>
-      </a>
-      <a class="sheet build reveal" href="https://adamcriley.github.io/lionstone/" target="_blank" rel="noopener">
-        <span class="tape" aria-hidden="true"></span>
-        <img class="badge" src="assets/lionstone-logo.webp" alt="Lionstone Gym badge">
-        <h3>Lionstone</h3>
-        <p>A lifting tracker for a gym iPad that runs iOS 12. It works offline, syncs workouts to GitHub, and charts runs, lifts and kayaking.</p>
-        <span class="go">open <i>›</i><i>›</i><i>›</i></span>
-      </a>
-      <div class="sheet build reveal">
-        <span class="tape" aria-hidden="true"></span>
-        <img src="assets/art/shoe.webp" alt="">
-        <h3>Training model</h3>
-        <p>The data side of Lionstone. It turns my runs, lifts and paddles into one training load, suggests each week's runs, and forecasts my half and full marathon times.</p>
-        <span class="go">private repo</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ STACK: how the projects work, and the skills behind them ============ -->
-<section class="chapter stackmap" id="stack" data-accent="#d99a94">
-  <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
-  <div class="wrap">
-    <h2 class="reveal">Under the <em>hood</em></h2>
-    <p class="lead reveal">I start with the contract: what goes in, what has to come out, and every step between. Then I get a rough version working on a real example or two before anyone builds the whole thing.</p>
+    <h2 class="reveal">How I <em>build</em></h2>
+    <p class="lead reveal">Most AI product work stalls in the gap between "the model can do this" and "a user can trust this." That's where I focus: the workflows, verification and evaluation that make AI output reliable enough to act on, in legal research, where the tolerance for hallucination is zero.</p>
+    <p class="reveal">I start with the contract: what goes in, what has to come out, and every step between. Then I get a rough version working on a real example or two before anyone builds the whole thing. Here's what that looks like on my own projects.</p>
 
     <div class="systems reveal">
       <div class="sys-tabs" role="tablist" aria-label="Projects">
@@ -417,31 +257,58 @@
   </div>
 </section>
 
-<!-- ============ LEARNING ============ -->
-<section class="chapter learning" id="learning" data-accent="#e2c36c">
-  <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
+<!-- ============ BUILDS ============ -->
+<section class="chapter builds" id="builds" data-accent="#e6ab5c">
   <div class="wrap">
-    <h2 class="reveal"><em>My</em> Learning</h2>
-    <p class="lead reveal"><strong>I am always learning.</strong> A chemical engineering degree taught me to model systems. Law school taught me to argue with evidence. Everything since has been about combining those instincts with new tools and exploring how to grow.</p>
-    <div class="stack">
-      <a class="sheet reveal" href="https://www.law.northwestern.edu/student-life/events/innovation-lab/" target="_blank" rel="noopener">
+    <h2 class="reveal">Things I've <em>built</em></h2>
+    <p class="lead reveal">Side projects, built for real people (usually me).</p>
+    <div class="sheet feature game reveal" id="games">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="game-copy">
+        <p class="mono tag">deck-building card RPG · browser · v0.9 beta</p>
+        <h3>Suitless</h3>
+        <p>A story-driven deck-building RPG: lead a party of three through four Suit Courts, a hundred stages, eight dungeons and three endings. Built in under four weeks, balanced with a simulator that plays out the fights, and still looking for someone to make its music and sound.</p>
+        <a class="btn" href="https://adamcriley.github.io/suitless/" target="_blank" rel="noopener">Play the beta <i>↗</i></a>
+        <a class="btn ghost" href="devlog/suitless/">Devlog</a>
+        <a class="btn ghost" href="https://github.com/adamcriley/suitless" target="_blank" rel="noopener">Source</a>
+      </div>
+      <figure class="shot"><img src="assets/suitless/screen-battle.webp" width="560" height="1212" alt="Suitless: a battle in the Tide Court against a Heartguard and two Tidecallers" loading="lazy"></figure>
+    </div>
+    <div class="grid two">
+      <a class="sheet build reveal" href="https://adamcriley.github.io/merry/cryptmas.html" target="_blank" rel="noopener">
         <span class="tape" aria-hidden="true"></span>
-        <h3>Northwestern Innovation Lab: Law and Technology</h3>
-        <p>I am volunteering as a subject matter expert and product owner mentor for the Northwestern Innovation Lab, helping a team of legal and computer science students develop a prototype technology solution to a legal-services problem.</p>
-        <span class="go">see my team's presentation <i>›</i><i>›</i><i>›</i></span>
+        <img class="pic" src="assets/art/cryptmas.webp" alt="">
+        <h3>Cryptmas</h3>
+        <p>An advent calendar of cryptic puzzles, one door a day. Hints cost time, and a leaderboard keeps my family chat honest.</p>
+        <span class="go">open today's door <i>›</i><i>›</i><i>›</i></span>
       </a>
-      <a class="sheet reveal" href="https://www.goodreads.com/adamriley" target="_blank" rel="noopener">
+      <a class="sheet build reveal" href="https://github.com/adamcriley/edx_coursework/blob/HEAD/PH125.9_CarpManning.pdf" target="_blank" rel="noopener">
         <span class="tape" aria-hidden="true"></span>
-        <h3>Books I'm Reading</h3>
-        <p>If you want to make me happy, recommend me a book. I'll start turning those pages and then we can connect to chat about it.</p>
-        <span class="go">my bookshelf <i>›</i><i>›</i><i>›</i></span>
+        <img src="assets/art/scales.webp" alt="">
+        <h3>Predicting court outcomes</h3>
+        <p>My 2020 HarvardX Data Science capstone, in R: machine learning models trained on decades of coded federal district court opinions. The best one called about 65% of rulings correctly, and the paper is candid about the limits.</p>
+        <span class="go">read the paper <i>›</i><i>›</i><i>›</i></span>
+      </a>
+      <a class="sheet build reveal" href="https://adamcriley.github.io/lionstone/" target="_blank" rel="noopener">
+        <span class="tape" aria-hidden="true"></span>
+        <img class="badge" src="assets/lionstone-logo.webp" alt="Lionstone Gym badge">
+        <h3>Lionstone and its training model</h3>
+        <p>A lifting tracker for a gym iPad that runs iOS 12. It works offline and syncs to GitHub, where a private model turns my runs, lifts and paddles into one training load and forecasts my race times.</p>
+        <span class="go">open <i>›</i><i>›</i><i>›</i></span>
+      </a>
+      <a class="sheet build reveal" href="https://adamcriley.github.io/star-mission/" target="_blank" rel="noopener">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/art/rocket.webp" alt="">
+        <h3>Star Mission</h3>
+        <p>A scrolling space adventure for kids, from the Big Bang to the end of time. Tap to light the first stars, find hidden astronauts, and see real telescope photos.</p>
+        <span class="go">launch <i>›</i><i>›</i><i>›</i></span>
       </a>
     </div>
   </div>
 </section>
 
 <!-- ============ CONTACT: campfire ============ -->
-<section class="scene campfire" id="contact" data-scene data-accent="#e48f58">
+<section class="scene campfire" id="contact" data-scene data-accent="#e6ab5c">
   <span id="say-hi" class="anchor-end" aria-hidden="true"></span>
   <div class="paper-edge" data-local data-range=".45" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="e1" d="M0 70 C 160 20 300 20 460 55 S 760 110 920 60 S 1240 10 1440 50 V120 H0Z"/><path class="e2" d="M0 85 C 200 45 360 50 540 80 S 860 115 1040 78 S 1300 45 1440 72 V120 H0Z"/><path class="e3" d="M0 100 C 240 78 420 82 620 98 S 980 118 1180 96 S 1360 84 1440 94 V120 H0Z"/></svg></div>
   <div class="pin" data-local>
@@ -449,7 +316,7 @@
     <div class="camp-copy">
       <p class="eyebrow mono">pull up a log</p>
       <h2>Let's <em>talk</em> by the fire</h2>
-      <p class="lead">AI and the law, a card game that needs playtesters, or a book I should read next. I'd rather have the conversation than miss it.</p>
+      <p class="lead">AI and the law, building legal tech, or a book I should read next. I'd rather have the conversation than miss it.</p>
       <div class="cta-row">
         <a class="btn" href="mailto:adam.christopher.riley@gmail.com">email me <i>↗</i></a>
         <a class="btn ghost" href="https://www.linkedin.com/in/adamcriley/" target="_blank" rel="noopener noreferrer">linkedin</a>
