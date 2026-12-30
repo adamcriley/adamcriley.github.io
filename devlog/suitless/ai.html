@@ -10,10 +10,7 @@
   <meta property="og:title" content="A lawyer, an AI and a card game">
   <meta property="og:description" content="Building a card RPG with an AI coding assistant, and which parts stayed my job.">
   <meta property="og:image" content="https://adamcriley.github.io/assets/suitless/devlog/realm.webp">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23e6ab5c'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23f58a2b'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../css/site.css">
   <link rel="stylesheet" href="../../css/devlog.css">
 </head>
@@ -31,17 +28,16 @@
   <article class="post">
     <header class="dl-head">
       <p class="crumbs"><a href="./">Suitless devlog</a> · post 3 of 6</p>
-      <h1>A lawyer, an AI <em>and a card game</em></h1>
+      <h1>A lawyer, an AI and a card game</h1>
       <p class="dek">I'm a casual programmer at best. Here's how I built a whole card RPG with an AI coding assistant, and which parts stayed my job.</p>
-      <p class="meta"><span>21 December 2026</span><span>5 minute read</span><span>ai · process</span></p>
+      <p class="meta"><span>December 21, 2026</span><span>5 minute read</span><span>ai · process</span></p>
     </header>
 
-    <p>My day job is law and AI products. Before Suitless, I'd played loads of games, but never tried my hand at creating one. The first commit was on 28 November 2026. Less than four weeks later, friends were playing a beta with four courts, a hundred stages, eight dungeons, a finale with three endings, offline play, and cloud saves.</p>
+    <p>My day job is law and AI products. Before Suitless, I'd played loads of games, but never tried my hand at creating one. The first commit was on November 28, 2026. Less than four weeks later, friends were playing a beta with four courts, a hundred stages, eight dungeons, a finale with three endings, offline play, and cloud saves.</p>
     <p>I didn't write most of that code by hand. I built it with Claude Code, an AI coding assistant that works inside my editor. I want to be straight about that.</p>
 
     <h2>Who did what</h2>
     <div class="note">
-      <span class="tape" aria-hidden="true"></span>
       <table>
         <tr><th>The AI</th><th>Me</th></tr>
         <tr><td>Wrote and changed the code</td><td>Decided what the game is and how it feels</td></tr>
@@ -55,7 +51,7 @@
     <p>The working pattern that made this possible felt very familiar. When something needed deciding, the AI asked me one question at a time, gave me two to four options, explained what each would cost, and said which it would pick and why. Then I chose.</p>
     <p>That's how I used to advise clients, and that's how I partner with cross-functional teams at my job every day. This time I was the client. It kept me in charge of a project I couldn't have coded myself, and it meant every rule in the game is one I intended. Should a broken chain empty the ultimate meter? Should free cards be in packs? Should the finale be harder? Each of those was a short question with a recommendation, and my answer.</p>
 
-    <blockquote><p>The AI is the fastest junior I've ever worked with. It still needs someone to decide what good looks like.</p></blockquote>
+    <blockquote><p>The AI is the fastest junior I've ever worked with.</p></blockquote>
 
     <h2>Writing the rules like a contract</h2>
     <p>Lawyers spend a lot of time making words mean one thing. That turned out to be the most useful skill I brought.</p>

@@ -1,10 +1,10 @@
 /* ==========================================================================
    Devlog pages (devlog/suitless/). Loaded after site.css, which gives the
-   colours, fonts, buttons, chips and tape. These pages don't use the
+   colours, fonts, buttons, and chips. These pages don't use the
    scroll scenes, so they have their own simple top bar.
    ========================================================================== */
 
-.devlog { --accent: #e6ab5c; --bg: color-mix(in srgb, var(--accent) 7%, var(--night)); background: var(--fibre), var(--bg); min-height: 100vh; }
+.devlog { --accent: #f58a2b; --bg: #12263a; background: var(--fibre), var(--bg); min-height: 100vh; }
 
 /* ------------------------------------------------------------------ top bar */
 .dl-nav {
@@ -25,28 +25,27 @@
 /* ------------------------------------------------------------------ page */
 .dl-main { width: min(760px, 90vw); margin: 0 auto; padding: clamp(2.5rem, 7vh, 5rem) 0 4rem; }
 .dl-main.wide { width: min(1040px, 90vw); }
-.crumbs { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; color: var(--muted); margin-bottom: 1.4rem; }
+.crumbs { font-size: .92rem; color: var(--muted); margin-bottom: 1.4rem; }
 .crumbs a { color: var(--accent); }
 .crumbs a:hover { text-decoration: underline; }
 
-.dl-head h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); font-variation-settings: 'opsz' 144; text-shadow: 2px 2px 0 rgba(0, 0, 0, .28); }
-.dl-head h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
-.dek { font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.45; color: #f3ecdb; margin-bottom: 1rem; }
-.meta { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
+.dl-head h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); text-shadow: 2px 2px 0 rgba(0, 0, 0, .28); }
+.dek { font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.45; color: #f0f4f1; margin-bottom: 1rem; }
+.meta { font-size: .92rem; color: var(--muted); }
 .meta span + span::before { content: '·'; margin: 0 .55em; color: var(--accent); }
 .dl-head { margin-bottom: 2.6rem; padding-bottom: 2rem; border-bottom: 1.5px dashed rgba(236, 228, 209, .22); }
 
 /* ------------------------------------------------------------------ article text */
 .post h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin-top: 2.4rem; text-shadow: none; }
-.post p, .post li { color: #e4dccb; }
+.post p, .post li { color: #dfe7e4; }
 .post a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .post ul, .post ol { padding-left: 1.3rem; margin: 0 0 1.2em; }
 .post li { margin-bottom: .45em; }
 .post li::marker { color: var(--accent); }
-.post strong { color: #f6d9a6; }
+.post strong { color: #ffc78f; }
 .post blockquote {
   margin: 1.8rem 0; padding: 1.1rem 1.4rem; border-left: 3px solid var(--accent);
-  background: rgba(0, 0, 0, .18); font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: #f3ecdb;
+  background: rgba(0, 0, 0, .18); font-family: var(--display); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: #f0f4f1;
 }
 .post blockquote p { margin: 0; color: inherit; }
 .post code { font-family: var(--mono); font-size: .88em; background: rgba(0, 0, 0, .28); padding: .1em .35em; border-radius: 3px; }
@@ -54,23 +53,23 @@
 /* a cream "index card" for numbers and lists that are worth pausing on */
 .note {
   position: relative; margin: 2rem 0; padding: 1.5rem 1.6rem 1.2rem; border-radius: 3px;
-  background: var(--cream) url('../assets/art/paper-cream.webp') 0 0 / 420px; color: var(--ink);
-  box-shadow: var(--shadow-2); transform: rotate(-.4deg);
+  background: var(--cream) url('../assets/art/paper-pale.webp') 0 0 / 420px; color: var(--ink);
+  box-shadow: var(--shadow-2);
 }
-.note .tape { top: -13px; }
 .note p, .note li, .post .note p, .post .note li { color: var(--ink); }
 .note h3 { font-size: 1.25rem; color: var(--ink); margin-bottom: .7rem; }
-.note .tag { color: color-mix(in srgb, var(--accent) 45%, var(--ink)); }
+.note .tag { color: #50605c; }
 .note strong, .post .note strong { color: var(--ink); }
 .note p:last-child { margin-bottom: 0; }
 .note table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .note th, .note td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid rgba(43, 42, 38, .18); vertical-align: top; }
-.note th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
-.note td.n { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+.note th { font-size: .9rem; color: var(--ink-soft); font-weight: 600; }
+.note td.n { font-weight: 700; white-space: nowrap; }
 
 /* phone screenshots, one or two side by side */
 .shots { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 4vw, 2.4rem); margin: 2.2rem 0; }
-.shot { margin: 0; width: min(270px, 78vw); }
+/* site.css draws its own phone frame on .shot; here the frame is the .frame inside it */
+.shot { margin: 0; width: min(270px, 78vw); padding: 0; background: none; box-shadow: none; border-radius: 0; }
 .shot .frame {
   padding: 7px; border-radius: 26px; background: #11161c;
   box-shadow: 0 0 0 2px #56606d, 0 0 0 4px #1b2129, 0 22px 44px -16px rgba(0, 0, 0, .75);
@@ -91,17 +90,14 @@
 .posts { list-style: none; padding: 0; margin: 2.4rem 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.2rem); }
 .post-card {
   position: relative; display: block; height: 100%; padding: 1.6rem 1.6rem 1.3rem; border-radius: 3px;
-  background: var(--cream) url('../assets/art/paper-cream.webp') 0 0 / 420px; color: var(--ink);
-  box-shadow: var(--shadow-1); transform: rotate(var(--rot, -.5deg)); transition: transform .35s, box-shadow .35s;
+  background: var(--cream) url('../assets/art/paper-pale.webp') 0 0 / 420px; color: var(--ink);
+  box-shadow: var(--shadow-1); transition: transform .35s, box-shadow .35s;
 }
-.posts li:nth-child(even) .post-card { --rot: .5deg; }
-.post-card:hover { transform: translateY(-4px) rotate(0deg); box-shadow: var(--shadow-2); }
-.post-card .tape { left: 22%; }
-.posts li:nth-child(even) .post-card .tape { left: 58%; transform: rotate(3deg); }
-.post-card .tag { color: color-mix(in srgb, var(--accent) 45%, var(--ink)); }
+.post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+.post-card .tag { color: #50605c; }
 .post-card h2 { font-size: clamp(1.35rem, 2.4vw, 1.65rem); color: var(--ink); text-shadow: none; margin-bottom: .55rem; }
 .post-card p { color: var(--ink-soft); font-size: .98rem; margin-bottom: .8rem; }
-.post-card .go { float: none; display: block; text-align: right; font-family: var(--mono); font-size: .82rem; color: var(--ink-soft); margin: 0; }
+.post-card .go { float: none; display: block; text-align: right; font-weight: 600; font-size: .95rem; color: var(--ink-soft); margin: 0; }
 
 .coming { margin-top: 3rem; padding: 1.4rem 1.6rem; border: 1.5px dashed rgba(236, 228, 209, .3); border-radius: 4px; }
 .coming h2 { font-size: 1.35rem; margin-bottom: .6rem; text-shadow: none; }
@@ -122,8 +118,8 @@
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
 .pager a { display: block; padding: .9rem 1.1rem; border-radius: 4px; background: rgba(0, 0, 0, .2); transition: background .3s; }
 .pager a:hover { background: rgba(0, 0, 0, .34); }
-.pager small { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.pager span { font-family: var(--serif); font-size: 1.1rem; color: var(--text); }
+.pager small { display: block; font-size: .9rem; color: var(--accent); }
+.pager span { font-family: var(--display); font-size: 1.1rem; color: var(--text); }
 .pager .next { text-align: right; grid-column: 2; }
 
 .dl-foot { text-align: center; font-size: .85rem; color: var(--muted); padding: 2rem 1rem 3rem; }

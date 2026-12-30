@@ -174,14 +174,14 @@
   }
 
   /* Unpack the campfire picture a couple of screens before it is needed */
-  var ground = document.querySelector('.camp-ground img');
-  if (ground && ground.decode && 'IntersectionObserver' in window) {
+  var ground = [].slice.call(document.querySelectorAll('.camp-ground img'));
+  if (ground.length && ground[0].decode && 'IntersectionObserver' in window) {
     var ahead = new IntersectionObserver(function (e) {
       if (!e[e.length - 1].isIntersecting) return;
       ahead.disconnect();
-      ground.decode().catch(function () {});
+      ground.forEach(function (img) { img.decode().catch(function () {}); });
     }, { rootMargin: '250% 0px' });
-    ahead.observe(ground.closest('.scene'));
+    ahead.observe(ground[0].closest('.scene'));
   }
 
   /* Phone menu */

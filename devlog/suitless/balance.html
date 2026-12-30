@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The bots said 23%. My friends won 67%. · Suitless devlog</title>
+  <title>The bots said 23%. We won 67%. · Suitless devlog</title>
   <meta name="description" content="How I balanced Suitless: a robot playtester that plays thousands of fights, and real play data from friends that kept proving the robots wrong.">
   <meta name="theme-color" content="#16212d">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="The bots said 23%. My friends won 67%.">
+  <meta property="og:title" content="The bots said 23%. We won 67%.">
   <meta property="og:description" content="Balancing a deck-building RPG with robot playtesters and real play data.">
   <meta property="og:image" content="https://adamcriley.github.io/assets/suitless/devlog/battle.webp">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23e6ab5c'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23f58a2b'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../css/site.css">
   <link rel="stylesheet" href="../../css/devlog.css">
 </head>
@@ -31,9 +28,9 @@
   <article class="post">
     <header class="dl-head">
       <p class="crumbs"><a href="./">Suitless devlog</a> · post 1 of 6</p>
-      <h1>The bots said 23%. <em>My friends won 67%.</em></h1>
+      <h1>The bots said 23%. We won 67%.</h1>
       <p class="dek">How I balanced a deck-building game with a robot playtester and real play data, and why the robots kept being wrong in useful ways.</p>
-      <p class="meta"><span>21 December 2026</span><span>4 minute read</span><span>design · balance</span></p>
+      <p class="meta"><span>December 21, 2026</span><span>4 minute read</span><span>design · balance</span></p>
     </header>
 
     <p>Suitless is a turn-based card game. You lead a party of up to three, each with their own deck, and you share one pool of energy each round. Every card you play in a row builds a chain that can make the next card hit harder. Break the chain and you lose the bonus. That one rule decides which cards are good and which fights feel fair.</p>
@@ -55,8 +52,7 @@
     <p>Every run writes a report: win rates for each stage and each starting suit, fights that got stuck, card text that doesn't match what the card actually does, and any card that makes another card pointless. If something looks wrong, the report gives me one command that replays that exact fight move by move.</p>
 
     <div class="note">
-      <span class="tape" aria-hidden="true"></span>
-      <p class="mono tag">the price list</p>
+      <p class="tag">the price list</p>
       <h3>What does one energy buy?</h3>
       <p>Each card should be worth what it costs, so I wrote a price list. Each extra energy buys more than the one before it:</p>
       <table>
@@ -70,12 +66,11 @@
     </div>
 
     <h2>Then real people played it</h2>
-    <p>The robots are great at catching crashes and silly numbers. They're bad at being people. So I added a fight summary and the game sends a short note to a private spreadsheet each time a fight finishes: the stage, the party, the result, how many rounds it took. It never sends personally identifiable information. Players are told before they start, and they can switch it off. A small script turns that spreadsheet into a report.</p>
+    <p>The robots are great at catching crashes and silly numbers. They don't play like people. So I added a fight summary and the game sends a short note to a private spreadsheet each time a fight finishes: the stage, the party, the result, how many rounds it took. It never sends personally identifiable information. Players are told before they start, and they can switch it off. A small script turns that spreadsheet into a report.</p>
     <p>Three friends and I have now played 271 fights. Three times, what we did proved the robots wrong:</p>
 
     <div class="note">
-      <span class="tape" aria-hidden="true"></span>
-      <p class="mono tag">evidence vs. assumption</p>
+      <p class="tag">evidence vs. assumption</p>
       <table>
         <tr><th>What the bots said</th><th>What players did</th><th>What I changed</th></tr>
         <tr><td>The Pale Deuce, the first big boss, is brutal: 23% win on the first try.</td><td class="n">67%</td><td>Nothing. The bots break the chain far more often than people do.</td></tr>
@@ -84,7 +79,7 @@
       </table>
     </div>
 
-    <p>The ultimate change was my favourite fix. My original idea was for ultimates to cost 8 energy and be devastating game changers. Nobody could afford one before round 5, but most fights were over by round 4. That means in practice they were just decoration. Now the whole party shares one ultimate meter, every link in the chain fills it, and whoever is up when it's full gets to use their ultimate for free (or you can hold onto it for the right character). The rule that was being ignored now makes the chain matter more and is more fun.</p>
+    <p>The ultimate change was my favorite fix. My original idea was for ultimates to cost 8 energy and be devastating game changers. Nobody could afford one before round 5, but most fights were over by round 4. That means in practice they were just decoration. Now the whole party shares one ultimate meter, every link in the chain fills it, and whoever is up when it's full gets to use their ultimate for free (or you can hold onto it for the right character). Now people use their ultimates, and the chain matters more.</p>
     <p>Stage 2 needed more than new numbers. Even after I made it easier, the next two players to try it still lost their first go. That told me new players didn't yet know what to do in it. So for 1.0 the first fights are guided. A gold ring shows what to tap and a one-line hint says why. Stage 1 covers playing a card and spending energy, stage 2 covers setting a block and finishing one enemy first, and stage 5, where your first ally joins, covers the chain. You can skip it, and anyone who already has a character never sees it.</p>
 
     <h2>Cheap decks kept winning</h2>

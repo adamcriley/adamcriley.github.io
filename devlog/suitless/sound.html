@@ -4,16 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>One tap for sound · Suitless devlog</title>
-  <meta name="description" content="Suitless was silent until 22 December. Adding music and effects to a browser game on phones, making hits land, and the other changes from the week after the beta.">
+  <meta name="description" content="Suitless was silent until December 22. Adding music and effects to a browser game on phones, making hits land, and the other changes from the week after the beta.">
   <meta name="theme-color" content="#16212d">
   <meta property="og:type" content="article">
   <meta property="og:title" content="One tap for sound">
   <meta property="og:description" content="Adding sound to a browser game on phones, and the other changes from the week after the beta.">
   <meta property="og:image" content="https://adamcriley.github.io/assets/suitless/devlog/sound.webp">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23e6ab5c'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23f58a2b'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../css/site.css">
   <link rel="stylesheet" href="../../css/devlog.css">
 </head>
@@ -31,12 +28,12 @@
   <article class="post">
     <header class="dl-head">
       <p class="crumbs"><a href="./">Suitless devlog</a> · post 5 of 6</p>
-      <h1>One tap <em>for sound</em></h1>
+      <h1>One tap for sound</h1>
       <p class="dek">Suitless was silent when friends started the beta. This is how it got music and sound effects, plus everything else that changed that week.</p>
-      <p class="meta"><span>29 December 2026</span><span>3 minute read</span><span>sound · game feel</span></p>
+      <p class="meta"><span>December 29, 2026</span><span>3 minute read</span><span>sound · game feel</span></p>
     </header>
 
-    <p>The beta went out on 21 December with no sound at all. The next day I added it: 13 pieces of music, 30 sound effects and three short stings for winning, losing and the big story reveals. Each court has its own theme. All of it was made with Ludo, the same AI tool I use for the art, and I chose which ones went in.</p>
+    <p>The beta went out on December 21 with no sound at all. The next day I added it: 13 pieces of music, 30 sound effects and three short stings for winning, losing and the big story reveals. Each court has its own theme. All of it was made with Ludo, the same AI tool I use for the art, and I chose which ones went in.</p>
 
     <h2>Phones don't want your game to make noise</h2>
     <p>Browsers won't play sound until you tap the page, which is fair. The trouble is that Suitless is several pages: the map, the battle, camp, the market, the endings. Every time you moved between them, the phone treated it as a new page and went quiet until you tapped again.</p>
@@ -52,7 +49,7 @@
     <p>My first version was too loud. Hits were harsh, and they played before the card had landed. So I turned them down, took the sharp top off them, and made each one wait for its card. Picking a card used a sound file too, until I swapped it for one soft knock made in code, with a small buzz on phones.</p>
 
     <h2>The rest of the week</h2>
-    <p>Between 22 and 24 December I also changed a lot of things around the fights:</p>
+    <p>Between December 22 and 24 I also changed a lot of things around the fights:</p>
     <ul>
       <li>After a win you choose one of two cards, or take shards instead.</li>
       <li>If you lose, the defeat screen shows what did the most damage to you and gives you one tip.</li>
@@ -63,10 +60,9 @@
     </ul>
 
     <div class="note">
-      <span class="tape" aria-hidden="true"></span>
-      <p class="mono tag">the same bug, twice</p>
+      <p class="tag">the same bug, twice</p>
       <h3>Foil cards stopped shining</h3>
-      <p>On 23 December foil cards lost their shine. I fixed it. That night they lost it again, for the same reason: a note in the code, added in the middle of a very long line, had switched off everything after it.</p>
+      <p>On December 23 foil cards lost their shine. I fixed it. That night they lost it again, for the same reason: a note in the code, added in the middle of a very long line, had switched off everything after it.</p>
       <p>It could have been worse. A new character who won a fight at S grade would have crashed on the reward screen. The test tool now loads an old save and checks for this, so a third time should get caught before anyone plays it.</p>
     </div>
 
