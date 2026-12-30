@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading every line again · Suitless devlog</title>
+  <meta name="description" content="I checked the whole Suitless script for the habits that make writing sound like AI, then decided every line myself.">
+  <meta name="theme-color" content="#16212d">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reading every line again">
+  <meta property="og:description" content="Checking a game script for the habits that make writing sound like AI, one line at a time.">
+  <meta property="og:image" content="https://adamcriley.github.io/assets/suitless/devlog/opening.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316212d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%23e6ab5c'%3E%7Ba%7D%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../../css/devlog.css">
+</head>
+<body class="devlog">
+
+<nav class="dl-nav" aria-label="Main">
+  <a class="brand" href="../../"><span class="mono">{</span>adam<span class="mono">}</span></a>
+  <div class="dl-links">
+    <a href="./">devlog</a>
+    <a class="play" href="https://adamcriley.github.io/suitless/" target="_blank" rel="noopener">play ↗</a>
+  </div>
+</nav>
+
+<main class="dl-main">
+  <article class="post">
+    <header class="dl-head">
+      <p class="crumbs"><a href="./">Suitless devlog</a> · post 6 of 6</p>
+      <h1>Reading <em>every line again</em></h1>
+      <p class="dek">I checked the whole script for the habits that make writing sound like AI, then went through the results one line at a time.</p>
+      <p class="meta"><span>29 December 2026</span><span>3 minute read</span><span>story · editing</span></p>
+    </header>
+
+    <p>In <a href="ai.html">an earlier post</a> I said my biggest worry was people seeing the game and thinking "AI slop". Some of the first drafts of the script came from the AI. I'd already edited them for the story, so this time I went after how they sounded.</p>
+
+    <h2>What I was looking for</h2>
+    <p>Wikipedia's editors keep a public list called <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" target="_blank" rel="noopener">Signs of AI writing</a>. I had Claude turn it into a checklist and run it over everything a player can read: scenes, journal entries, enemy descriptions, stage lines, card text and menus.</p>
+    <p>The card text and battle messages came back clean. Everything else gave me 66 things to look at, nearly all of them story lines, and most fell into a few habits:</p>
+    <ul>
+      <li>Knocking down an idea nobody had raised. Maren finds a coin with the face scratched off and says "That isn't robbery. That's hatred." Nobody had said robbery.</li>
+      <li>Threes, used for rhythm.</li>
+      <li>A short, clever last sentence. About half of the 163 stage descriptions ended on one.</li>
+      <li>The word "nobody", 81 times.</li>
+    </ul>
+
+    <h2>One question at a time</h2>
+    <p>We went through them the way we've made every other decision on this project: Claude showed me the line, said why it was flagged, and offered a rewrite. Then I chose. I changed 44 and kept 22.</p>
+
+    <div class="note">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="mono tag">before and after</p>
+      <table>
+        <tr><th>Before</th><th>After</th></tr>
+        <tr><td>Rain. Mud. A sword in your hand that you don't remember picking up.</td><td>You wake in the mud, in the rain, holding a sword you don't remember picking up.</td></tr>
+        <tr><td>It's too quiet. It's always too quiet here.</td><td>You can hear two people holding their breath.</td></tr>
+        <tr><td>Who scratches a face off a coin? That isn't robbery. That's hatred.</td><td>Who scratches a face off a coin?</td></tr>
+      </table>
+    </div>
+
+    <p>The first of those is the opening line of the game. The last one was my own cut: Claude suggested a replacement for the ending, and I thought the question was enough.</p>
+    <p>Plenty of lines broke a rule and stayed. Two hounds in the Briar Court are described like this: "They were trained to bring people back. Nobody trained them to stop." It has the clever last sentence and the "nobody", and I like it.</p>
+
+    <div class="shots">
+      <figure class="shot"><div class="frame"><img src="../../assets/suitless/devlog/opening.webp" width="780" height="1688" alt="The first scene of Suitless, over a battlefield: You wake in the mud, in the rain, holding a sword you don&#39;t remember picking up." loading="lazy"></div><figcaption>The new opening line.</figcaption></figure>
+    </div>
+
+    <h2>What else turned up</h2>
+    <p>Reading that closely also caught mistakes that had nothing to do with style. In one dungeon a crowd leaves through a door, and the journal said they'd used a window. Another entry gave a King credit for something a different character does hours earlier. Both were my doing: I'd been editing the script in pieces, and a change in one place had put it out of step with another.</p>
+    <p>After the 66 lines we went after the habits themselves and changed about 40 more, mostly stage descriptions and some of those "nobody"s.</p>
+
+    <h2>The hero lost their name</h2>
+    <p>One bigger story change came just before this. You used to type a name when you made a character, in a game about somebody whose name can't be written down or remembered. Now the game doesn't ask. You're the Suitless, and in scenes you're just "You". There is one place, very late, where you can choose a name.</p>
+    <p>If you'd already started, your hero lost their name in the update, and the game tells you why.</p>
+
+    <p>This post and the older ones went through the same checklist. If you spot a line in the game that still sounds off, tell me.</p>
+
+    <footer class="post-end">
+      <a class="btn" href="https://adamcriley.github.io/suitless/" target="_blank" rel="noopener">Play Suitless <i>↗</i></a>
+      <a class="btn ghost" href="./">All posts</a>
+      <nav class="pager" aria-label="More posts">
+        <a class="prev" href="sound.html"><small>← Previous</small><span>One tap for sound</span></a>
+      </nav>
+    </footer>
+  </article>
+</main>
+
+<footer class="dl-foot">Suitless is a free game I made for friends. If you enjoy it, you can <a href="https://buymeacoffee.com/adamcriley" target="_blank" rel="noopener">buy me a coffee</a>. <a href="../../">Back to adamcriley.github.io</a></footer>
+
+</body>
+</html>
