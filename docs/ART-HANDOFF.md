@@ -149,15 +149,15 @@ At the moment there is no scenery between the hero and the campfire, only the se
 
 ## Other jobs still open
 
-- [ ] Retake the Suitless screenshots that show the hero as "Wren". The hero has no name now. In `assets/suitless/`: `screen-battle`. In `assets/suitless/devlog/`: `battle`, `scene`.
-- [ ] In the Suitless repo, the journal shows two bullets on every line. Fix that, then retake `journal`.
+- [x] Retake the Suitless screenshots that show the hero as "Wren". The hero has no name now. In `assets/suitless/`: `screen-battle`. In `assets/suitless/devlog/`: `battle`, `scene`.
+- [x] (Already fixed in the game: the gold dot now shows only on new entries.) In the Suitless repo, the journal shows two bullets on every line. Fix that, then retake `journal`.
 - [ ] Swap `card-masterpiece` in "A lawyer, an AI and a card game". It looks glossy and 3D beside the other two cards.
-- [ ] Replace the Cryptmas picture (`cryptmas.webp`) with a real screenshot of a puzzle.
-- [ ] Clean the specks off the Lionstone badge and export it larger than 240 px.
-- [ ] Adam to confirm that the "ACR" tab and the "KM" icon in the Westlaw screenshots are fine to show publicly.
-- [ ] On phones, crop the Verify screenshot to the highlighted passage and its source so it can be read.
-- [ ] Remake `assets/share.jpg` (1200 x 630) from the finished hero, and update its alt text in `index.html`.
-- [ ] Delete unused files once Adam agrees: in `assets/art`, `cards-fan`, `shoe`, `paper-stack`, `paper-grain`, `paper-cream`; `assets/suitless/screen-map`; and the leftovers from the old home page in `css/` and the root.
+- [x] Replace the Cryptmas picture (`cryptmas.webp`) with a real screenshot of a puzzle.
+- [x] Clean the specks off the Lionstone badge and export it larger than 240 px.
+- [x] Adam confirmed (December 30, 2026) that the "ACR" tab and the "KM" icon in the Westlaw screenshots are fine to show publicly.
+- [x] On phones, crop the Verify screenshot to the highlighted passage and its source so it can be read.
+- [x] Remake `assets/share.jpg` (1200 x 630) from the finished hero, and update its alt text in `index.html`.
+- [x] Moved to `../site-archive/` (outside the repo), December 30, 2026. The Sweater Vest Forecast and Home Gardens of Stillwater pages and their files stayed. Delete unused files once Adam agrees: in `assets/art`, `cards-fan`, `shoe`, `paper-stack`, `paper-grain`, `paper-cream`; `assets/suitless/screen-map`; and the leftovers from the old home page in `css/` and the root.
 
 Not decided yet: Adam's own handwriting for a few labels, and an optional campfire sound that stays off until tapped. Ask before doing either.
 
