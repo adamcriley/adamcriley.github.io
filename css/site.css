@@ -130,12 +130,15 @@ canvas.layer { width: 100%; height: 100%; }
 /* The shadow belongs to the picture inside, so it is drawn once into the moving
    layer. On the layer itself it would be recalculated for every frame. */
 .d > img { height: 100%; width: auto; max-width: none; filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .35)); }
-.moon { right: 12vw; top: 11vh; height: 24vh; }
+/* the dark side of the moon is a navy paper disc, so stars never show through the crescent */
+.moon { right: 12vw; top: 11vh; height: 22vh; }
 .moon > img { filter: drop-shadow(0 0 30px rgba(239, 230, 210, .18)) drop-shadow(3px 5px 4px rgba(0, 0, 0, .35)); }
 /* Ambient motion moves in 24 steps a second, like film, so the GPU rests in between */
 .cloud { animation: bob 14s steps(168) infinite; }
 .cloud.c1 { left: 5vw; top: 13vh; height: 15vh; }
-.cloud.c2 { right: 7vw; top: 30vh; height: 12vh; animation-delay: -5s; scale: -1 1; }
+.cloud.c2 { right: 7vw; top: 31vh; height: 9.8vh; animation-delay: -5s; }
+/* keeps the title clear on small laptops */
+@media (min-width: 821px) and (max-width: 1180px) { .cloud.c2 { right: 1.5vw; } }
 /* Lake Pepin's bluffs, a 10:1 strip a little wider than the screen so the drift never shows its ends */
 .bluffs { left: -6vw; bottom: 24vh; height: 11.2vw; transform-origin: 50% 100%; }
 .hill {
@@ -738,8 +741,8 @@ a.inline:hover { text-decoration-thickness: 2px; }
   .two-col, .two-col.center { grid-template-columns: 1fr; }
   .col-side { position: static; }
   .hero { height: 130vh; }
-  .moon { right: 6vw; top: 12vh; height: 13vh; }
-  .cloud.c1 { height: 8vh; top: 16vh; } .cloud.c2 { height: 7vh; top: 27vh; }
+  .moon { right: 6vw; top: 12vh; height: 12vh; }
+  .cloud.c1 { height: 8vh; top: 16vh; } .cloud.c2 { height: 5.7vh; top: 25.5vh; }
   .bluffs { height: 12vh; left: calc(50vw - 60vh); bottom: 24vh; }
   .pines.p1 { height: 18vh; } .pines.p2 { height: 15vh; }
   .kayak { left: 10vw; bottom: 9.6vh; --run: 145vw; }
