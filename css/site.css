@@ -88,7 +88,8 @@ strong { color: var(--accent); font-weight: 600; }
   padding: 1.1rem clamp(1rem, 4vw, 3rem);
   transition: --nav-accent 1s ease, background .4s, padding .4s, box-shadow .4s;
 }
-.nav.scrolled { background: var(--night); padding-block: .7rem; box-shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 20px -12px rgba(0, 0, 0, .7); }
+/* without the script nothing marks the page as scrolled, so the bar is solid from the start */
+.nav.scrolled, html:not(.js) .nav { background: var(--night); padding-block: .7rem; box-shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 20px -12px rgba(0, 0, 0, .7); }
 .brand { font-family: var(--display); font-size: 1.35rem; font-weight: 600; text-shadow: 2px 2px 0 rgba(0, 0, 0, .3); }
 .brand .mono { color: var(--nav-accent); font-weight: 400; }
 .nav-links { display: flex; gap: clamp(.8rem, 2vw, 1.8rem); font-size: .92rem; align-items: center; }
