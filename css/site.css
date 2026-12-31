@@ -444,7 +444,7 @@ a.inline:hover { text-decoration-thickness: 2px; }
   mix-blend-mode: screen; animation: glow 9s steps(108) infinite;
 }
 .camp-ground .lit { width: 46.914%; height: 77.376%; }
-/* The dogs: each a night and a firelit picture made by tools/night_grade.py, placed in
+/* The dogs: each a night and a firelit picture graded for night and firelight, placed in
    percent of camp-night.webp (2430 x 884) so they stay put on the ground at every width */
 .camp-props button {
   position: absolute; padding: 0; border: 0; background: none; color: inherit; font: inherit;
