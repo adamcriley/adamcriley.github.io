@@ -888,6 +888,7 @@ a.inline:hover { text-decoration-thickness: 2px; }
 
 /* ------------------------------------------------------------------ no script: everything laid out and visible */
 html:not(.js) .hero { height: 100vh; }
+html:not(.js) .about { margin-top: 0; }
 html:not(.js) .campfire { height: auto; --p: 1; }
 html:not(.js) [data-local] { --lp: 1; }
 
@@ -895,7 +896,10 @@ html:not(.js) [data-local] { --lp: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
-  .hero { height: 100vh; }
+  /* the hero is one screen tall here, so it stays at its start: title up, kayak on the lake */
+  .hero { height: 100vh; --p: 0 !important; }
+  /* nothing scrolls under the hero here, so About starts below it instead of over its lake */
+  .about { margin-top: 0; }
   .campfire { height: auto; }
   .campfire .pin { background: linear-gradient(to bottom, var(--bg), #0a141d 70%, #120f10); }
   .campfire { --p: 1 !important; }

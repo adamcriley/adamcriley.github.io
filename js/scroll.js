@@ -81,7 +81,8 @@
 
     rects.forEach(function (r, i) {
       var len = r.height - vh;
-      state[i].target = len > 0 ? clamp(-r.top / len, 0, 1) : (r.top < vh && r.bottom > 0 ? 1 : 0);
+      /* a scene no taller than the screen has nothing to scroll through: it is done only once its top has passed */
+      state[i].target = len > 0 ? clamp(-r.top / len, 0, 1) : (r.top < 0 ? 1 : 0);
     });
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max, 0, 1) : 0) + ')';
     var scrolled = y > vh * 0.6;
