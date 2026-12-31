@@ -136,7 +136,8 @@ canvas.layer { width: 100%; height: 100%; }
 .cloud { animation: bob 14s steps(168) infinite; }
 .cloud.c1 { left: 5vw; top: 13vh; height: 15vh; }
 .cloud.c2 { right: 7vw; top: 30vh; height: 12vh; animation-delay: -5s; scale: -1 1; }
-.mountains { left: -3vw; bottom: 22vh; height: 42vh; transform-origin: 50% 100%; }
+/* Lake Pepin's bluffs, a 10:1 strip a little wider than the screen so the drift never shows its ends */
+.bluffs { left: -6vw; bottom: 24vh; height: 11.2vw; transform-origin: 50% 100%; }
 .hill {
   left: -6vw; right: -6vw; bottom: 18vh; height: 14vh; transform-origin: 50% 100%;
   background: url('../assets/art/hill.webp') 0 100% / auto 100% repeat-x;
@@ -164,17 +165,33 @@ canvas.layer { width: 100%; height: 100%; }
 .wave.w3 { height: 19vh; background: linear-gradient(transparent 60px, #102235 60px); }
 .wave.w3 i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='400' viewBox='0 0 240 400'%3E%3Cpath d='M-2 12Q60 -4 120 10T242 12V400H-2Z' fill='%23102235' stroke='%2327455c' stroke-width='2'/%3E%3C/svg%3E"); animation-duration: 9s; animation-timing-function: steps(216); }
 /* paddles off to the right, gone before the next section rises over the lake */
+/* The kayaker: a paper puppet, drawn back to front. The paddle is split at the middle: the far half
+   passes behind him and the boat, the near half in front, cut again at his grip so the shaft runs
+   behind his fist and the blade in front of his arm. Each arm bends at the elbow to keep hold of
+   the shaft. Sizes and moves are in cqw, hundredths of the kayak's width, so the puppet scales as
+   one piece. Every frame was worked out by a small script so the paddle never crosses his face. */
 .kayak {
   --w: clamp(190px, 21vw, 330px);
-  left: 22vw; bottom: 8.7vh; width: var(--w); height: calc(var(--w) * .528);
+  left: 22vw; bottom: 8.7vh; width: var(--w); height: calc(var(--w) * .4746);
+  container-type: inline-size;
   transform: translate3d(calc(var(--mx) * var(--dx) + var(--p, 0) * var(--run, 125vw)), calc(var(--p, 0) * var(--dy)), 0);
 }
-.kayak i {
-  position: absolute; inset: 0;
-  /* 36 frames, 6 across and 6 down */
-  background: url('../assets/art/kayak.webp') 0 0 / 600% 600% no-repeat;
-  animation: row-x .75s steps(6, jump-none) infinite, row-y 4.5s steps(6, jump-none) infinite, bob-boat 7s steps(84) infinite;
-}
+.kayak .rig { position: absolute; inset: 0; animation: bob-boat 7s steps(84) infinite; }
+.kayak .rig img { position: absolute; left: 0; top: 0; max-width: none; height: auto; animation-duration: 4.5s; animation-timing-function: steps(3); animation-iteration-count: infinite; }
+.kayak .body { width: 100cqw; }
+.kayak .upper { width: 9.718cqw; transform-origin: 1.888cqw 2.028cqw; }
+.kayak .fore { width: 17.689cqw; transform-origin: 1.189cqw 3.006cqw; }
+.kayak .paddle-near { width: 28.443cqw; transform-origin: 0 50%; }
+.kayak .paddle-far { width: 28.549cqw; transform-origin: 100% 50%; }
+.kayak .shaft { clip-path: inset(0 66.65% 0 0); }
+.kayak .blade { clip-path: inset(0 0 0 33.35%); }
+/* the first frame doubles as the still pose when motion is reduced */
+.kayak .paddle-far { transform: translate(18.591cqw, 22.272cqw) rotate(1.9213rad) scaleX(0.799); animation-name: k-paddle-far; }
+.kayak .far.upper { transform: translate(26.449cqw, 21.648cqw) rotate(-0.6696rad); animation-name: k-far-upper; }
+.kayak .far.fore { transform: translate(37.273cqw, 24.335cqw) rotate(-0.7416rad); animation-name: k-far-fore; }
+.kayak .paddle-near { transform: translate(47.14cqw, 22.272cqw) rotate(1.9213rad) scaleX(0.799); animation-name: k-paddle-near; }
+.kayak .near.upper { transform: translate(27.773cqw, 22.072cqw) rotate(0.3906rad); animation-name: k-near-upper; }
+.kayak .near.fore { transform: translate(30.222cqw, 31.718cqw) rotate(-0.3048rad); animation-name: k-near-fore; }
 .hero .fireflies { transform: translate3d(calc(var(--mx) * -60px), calc(var(--p, 0) * 18vh), 0); }
 .fern { transform-origin: 50% 100%; }
 .fern.f1 { left: -3vw; bottom: -5vh; height: 26vh; }
@@ -406,14 +423,29 @@ a.inline:hover { text-decoration-thickness: 2px; }
 /* Two pictures of the same ground: one at night, one lit by the fire. --h sets the height of
    both, and the 18% keeps the fire on the left at every width. <img>s so the browser can pick
    a size and unpack them early. */
-.camp-ground {
+.camp-ground, .camp-props {
   --h: max(78vh, 38vw); --w: calc(var(--h) * 2.749); --side: .18;
   position: absolute; left: calc((100vw - var(--w)) * var(--side)); bottom: 0; width: var(--w); height: var(--h);
   pointer-events: none; will-change: transform;
   transform: translate3d(0, calc((1 - var(--lp, 0)) * 16vh), 0);
 }
 .camp-ground img { position: absolute; left: 0; bottom: 0; max-width: none; height: 100%; width: 100%; }
-.camp-ground .lit { width: 46.914%; height: 77.376%; animation: flicker 5s steps(60) infinite; }
+.camp-ground .lit, .camp-props .lit { animation: flicker 5s steps(60) infinite; }
+.camp-ground .lit { width: 46.914%; height: 77.376%; }
+/* The dogs: each a night and a firelit picture made by tools/night_grade.py, placed in
+   percent of camp-night.webp (2430 x 884) so they stay put on the ground at every width */
+.camp-props .dog { position: absolute; }
+.camp-props .dog img { display: block; width: 100%; height: auto; }
+.camp-props .dog .lit { position: absolute; inset: 0; }
+/* A soft ground shadow under each dog, a plain gradient (no blur filter), offset down and right like the paper's */
+.camp-props .dog::before {
+  content: ""; position: absolute; z-index: -1; left: var(--sl); top: var(--st); width: var(--sw); height: var(--sh);
+  background: radial-gradient(closest-side, rgba(2, 6, 10, .85), rgba(2, 6, 10, .5) 50%, rgba(2, 6, 10, 0));
+}
+.camp-props .bernoulli { --sl: 6%; --st: 77%; --sw: 96%; --sh: 26%; }
+.camp-props .francis { --sl: 22%; --st: 83%; --sw: 84%; --sh: 24%; }
+.camp-props .bernoulli { left: 30.453%; top: 50.792%; width: 13.580%; }
+.camp-props .francis { left: 24.691%; top: 71.267%; width: 7.613%; }
 @keyframes flicker { 0%, 100% { opacity: 1; } 12% { opacity: .86; } 21% { opacity: .97; } 38% { opacity: .8; } 47% { opacity: .95; } 63% { opacity: .84; } 78% { opacity: 1; } 89% { opacity: .88; } }
 .campfire .stars { opacity: .7; }
 .embers { z-index: 2; }
@@ -437,9 +469,242 @@ a.inline:hover { text-decoration-thickness: 2px; }
 @keyframes drift { to { background-position-x: -2400px; } }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 1.2vw -4px; } }
 @keyframes lap { to { transform: translateX(-240px); } }
-@keyframes row-x { from { background-position-x: 0; } to { background-position-x: 100%; } }
-@keyframes row-y { from { background-position-y: 0; } to { background-position-y: 100%; } }
 @keyframes bob-boat { 0%, 100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(3px) rotate(.8deg); } }
+/* the kayaker's stroke: 36 poses, 3 steps between each, 24 a second */
+@keyframes k-paddle-far {
+  0% { transform: translate(18.591cqw, 22.272cqw) rotate(1.9213rad) scaleX(0.799); }
+  2.778% { transform: translate(18.687cqw, 22.224cqw) rotate(1.9656rad) scaleX(0.800); }
+  5.556% { transform: translate(18.963cqw, 22.086cqw) rotate(2.0111rad) scaleX(0.779); }
+  8.333% { transform: translate(19.386cqw, 21.875cqw) rotate(2.0605rad) scaleX(0.736); }
+  11.111% { transform: translate(19.904cqw, 21.616cqw) rotate(2.1178rad) scaleX(0.673); }
+  13.889% { transform: translate(20.456cqw, 21.34cqw) rotate(2.189rad) scaleX(0.592); }
+  16.667% { transform: translate(20.975cqw, 21.081cqw) rotate(2.2856rad) scaleX(0.497); }
+  19.444% { transform: translate(21.397cqw, 20.869cqw) rotate(2.4312rad) scaleX(0.393); }
+  22.222% { transform: translate(21.673cqw, 20.731cqw) rotate(2.6801rad) scaleX(0.292); }
+  25% { transform: translate(21.769cqw, 20.683cqw) rotate(3.1416rad) scaleX(0.218); }
+  27.778% { transform: translate(21.673cqw, 20.731cqw) rotate(3.8049rad) scaleX(0.212); }
+  30.556% { transform: translate(21.397cqw, 20.869cqw) rotate(4.3051rad) scaleX(0.279); }
+  33.333% { transform: translate(20.975cqw, 21.081cqw) rotate(4.5763rad) scaleX(0.378); }
+  36.111% { transform: translate(20.456cqw, 21.34cqw) rotate(4.7322rad) scaleX(0.482); }
+  38.889% { transform: translate(19.904cqw, 21.616cqw) rotate(4.8339rad) scaleX(0.579); }
+  41.667% { transform: translate(19.386cqw, 21.875cqw) rotate(4.9079rad) scaleX(0.662); }
+  44.444% { transform: translate(18.963cqw, 22.086cqw) rotate(4.9667rad) scaleX(0.728); }
+  47.222% { transform: translate(18.687cqw, 22.224cqw) rotate(5.017rad) scaleX(0.774); }
+  50% { transform: translate(18.591cqw, 22.272cqw) rotate(5.0629rad) scaleX(0.799); }
+  52.778% { transform: translate(18.687cqw, 22.224cqw) rotate(5.1072rad) scaleX(0.800); }
+  55.556% { transform: translate(18.963cqw, 22.086cqw) rotate(5.1527rad) scaleX(0.779); }
+  58.333% { transform: translate(19.386cqw, 21.875cqw) rotate(5.2021rad) scaleX(0.736); }
+  61.111% { transform: translate(19.904cqw, 21.616cqw) rotate(5.2594rad) scaleX(0.673); }
+  63.889% { transform: translate(20.456cqw, 21.34cqw) rotate(5.3306rad) scaleX(0.592); }
+  66.667% { transform: translate(20.975cqw, 21.081cqw) rotate(5.4272rad) scaleX(0.497); }
+  69.444% { transform: translate(21.397cqw, 20.869cqw) rotate(5.5728rad) scaleX(0.393); }
+  72.222% { transform: translate(21.673cqw, 20.731cqw) rotate(5.8217rad) scaleX(0.292); }
+  75% { transform: translate(21.769cqw, 20.683cqw) rotate(6.2832rad) scaleX(0.218); }
+  77.778% { transform: translate(21.673cqw, 20.731cqw) rotate(6.9465rad) scaleX(0.212); }
+  80.556% { transform: translate(21.397cqw, 20.869cqw) rotate(7.4467rad) scaleX(0.279); }
+  83.333% { transform: translate(20.975cqw, 21.081cqw) rotate(7.7179rad) scaleX(0.378); }
+  86.111% { transform: translate(20.456cqw, 21.34cqw) rotate(7.8738rad) scaleX(0.482); }
+  88.889% { transform: translate(19.904cqw, 21.616cqw) rotate(7.9755rad) scaleX(0.579); }
+  91.667% { transform: translate(19.386cqw, 21.875cqw) rotate(8.0495rad) scaleX(0.662); }
+  94.444% { transform: translate(18.963cqw, 22.086cqw) rotate(8.1083rad) scaleX(0.728); }
+  97.222% { transform: translate(18.687cqw, 22.224cqw) rotate(8.1586rad) scaleX(0.774); }
+  100% { transform: translate(18.591cqw, 22.272cqw) rotate(8.2044rad) scaleX(0.799); }
+}
+@keyframes k-far-upper {
+  0% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.6696rad); }
+  2.778% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.7022rad); }
+  5.556% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.7417rad); }
+  8.333% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.7876rad); }
+  11.111% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.838rad); }
+  13.889% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.8887rad); }
+  16.667% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.9295rad); }
+  19.444% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.9346rad); }
+  22.222% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.8706rad); }
+  25% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.7543rad); }
+  27.778% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.6161rad); }
+  30.556% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.4701rad); }
+  33.333% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.3236rad); }
+  36.111% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.182rad); }
+  38.889% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.0508rad); }
+  41.667% { transform: translate(26.449cqw, 21.648cqw) rotate(0.0649rad); }
+  44.444% { transform: translate(26.449cqw, 21.648cqw) rotate(0.1604rad); }
+  47.222% { transform: translate(26.449cqw, 21.648cqw) rotate(0.2315rad); }
+  50% { transform: translate(26.449cqw, 21.648cqw) rotate(0.2757rad); }
+  52.778% { transform: translate(26.449cqw, 21.648cqw) rotate(0.2914rad); }
+  55.556% { transform: translate(26.449cqw, 21.648cqw) rotate(0.2782rad); }
+  58.333% { transform: translate(26.449cqw, 21.648cqw) rotate(0.2376rad); }
+  61.111% { transform: translate(26.449cqw, 21.648cqw) rotate(0.1726rad); }
+  63.889% { transform: translate(26.449cqw, 21.648cqw) rotate(0.0882rad); }
+  66.667% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.0091rad); }
+  69.444% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.112rad); }
+  72.222% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.2137rad); }
+  75% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.308rad); }
+  77.778% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.3903rad); }
+  80.556% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.458rad); }
+  83.333% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.5105rad); }
+  86.111% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.5495rad); }
+  88.889% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.5782rad); }
+  91.667% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.6007rad); }
+  94.444% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.6212rad); }
+  97.222% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.6432rad); }
+  100% { transform: translate(26.449cqw, 21.648cqw) rotate(-0.6696rad); }
+}
+@keyframes k-far-fore {
+  0% { transform: translate(37.273cqw, 24.335cqw) rotate(-0.7416rad); }
+  2.778% { transform: translate(37.387cqw, 24.004cqw) rotate(-0.7074rad); }
+  5.556% { transform: translate(37.511cqw, 23.597cqw) rotate(-0.6588rad); }
+  8.333% { transform: translate(37.634cqw, 23.119cqw) rotate(-0.5965rad); }
+  11.111% { transform: translate(37.745cqw, 22.587cqw) rotate(-0.5223rad); }
+  13.889% { transform: translate(37.828cqw, 22.047cqw) rotate(-0.4395rad); }
+  16.667% { transform: translate(37.875cqw, 21.61cqw) rotate(-0.3561rad); }
+  19.444% { transform: translate(37.88cqw, 21.556cqw) rotate(-0.292rad); }
+  22.222% { transform: translate(37.801cqw, 22.24cqw) rotate(-0.2731rad); }
+  25% { transform: translate(37.547cqw, 23.466cqw) rotate(-0.2852rad); }
+  27.778% { transform: translate(37.063cqw, 24.872cqw) rotate(-0.3035rad); }
+  30.556% { transform: translate(36.346cqw, 26.27cqw) rotate(-0.3171rad); }
+  33.333% { transform: translate(35.43cqw, 27.552cqw) rotate(-0.3217rad); }
+  36.111% { transform: translate(34.376cqw, 28.652cqw) rotate(-0.3162rad); }
+  38.889% { transform: translate(33.269cqw, 29.529cqw) rotate(-0.3021rad); }
+  41.667% { transform: translate(32.205cqw, 30.177cqw) rotate(-0.2834rad); }
+  44.444% { transform: translate(31.276cqw, 30.615cqw) rotate(-0.2653rad); }
+  47.222% { transform: translate(30.559cqw, 30.884cqw) rotate(-0.2535rad); }
+  50% { transform: translate(30.104cqw, 31.024cqw) rotate(-0.2532rad); }
+  52.778% { transform: translate(29.942cqw, 31.069cqw) rotate(-0.2673rad); }
+  55.556% { transform: translate(30.078cqw, 31.032cqw) rotate(-0.2962rad); }
+  58.333% { transform: translate(30.496cqw, 30.904cqw) rotate(-0.3378rad); }
+  61.111% { transform: translate(31.154cqw, 30.665cqw) rotate(-0.3878rad); }
+  63.889% { transform: translate(31.982cqw, 30.292cqw) rotate(-0.4409rad); }
+  66.667% { transform: translate(32.894cqw, 29.777cqw) rotate(-0.4923rad); }
+  69.444% { transform: translate(33.8cqw, 29.138cqw) rotate(-0.5388rad); }
+  72.222% { transform: translate(34.625cqw, 28.419cqw) rotate(-0.5792rad); }
+  75% { transform: translate(35.321cqw, 27.681cqw) rotate(-0.6141rad); }
+  77.778% { transform: translate(35.87cqw, 26.985cqw) rotate(-0.6452rad); }
+  80.556% { transform: translate(36.277cqw, 26.381cqw) rotate(-0.674rad); }
+  83.333% { transform: translate(36.564cqw, 25.894cqw) rotate(-0.7013rad); }
+  86.111% { transform: translate(36.761cqw, 25.523cqw) rotate(-0.7266rad); }
+  88.889% { transform: translate(36.896cqw, 25.245cqw) rotate(-0.7478rad); }
+  91.667% { transform: translate(36.997cqw, 25.024cqw) rotate(-0.7625rad); }
+  94.444% { transform: translate(37.084cqw, 24.822cqw) rotate(-0.7678rad); }
+  97.222% { transform: translate(37.173cqw, 24.602cqw) rotate(-0.7614rad); }
+  100% { transform: translate(37.273cqw, 24.335cqw) rotate(-0.7416rad); }
+}
+@keyframes k-paddle-near {
+  0% { transform: translate(47.14cqw, 22.272cqw) rotate(1.9213rad) scaleX(0.799); }
+  2.778% { transform: translate(47.236cqw, 22.224cqw) rotate(1.9656rad) scaleX(0.800); }
+  5.556% { transform: translate(47.512cqw, 22.086cqw) rotate(2.0111rad) scaleX(0.779); }
+  8.333% { transform: translate(47.934cqw, 21.875cqw) rotate(2.0605rad) scaleX(0.736); }
+  11.111% { transform: translate(48.453cqw, 21.616cqw) rotate(2.1178rad) scaleX(0.673); }
+  13.889% { transform: translate(49.005cqw, 21.34cqw) rotate(2.189rad) scaleX(0.592); }
+  16.667% { transform: translate(49.523cqw, 21.081cqw) rotate(2.2856rad) scaleX(0.497); }
+  19.444% { transform: translate(49.946cqw, 20.869cqw) rotate(2.4312rad) scaleX(0.393); }
+  22.222% { transform: translate(50.222cqw, 20.731cqw) rotate(2.6801rad) scaleX(0.292); }
+  25% { transform: translate(50.318cqw, 20.683cqw) rotate(3.1416rad) scaleX(0.218); }
+  27.778% { transform: translate(50.222cqw, 20.731cqw) rotate(3.8049rad) scaleX(0.212); }
+  30.556% { transform: translate(49.946cqw, 20.869cqw) rotate(4.3051rad) scaleX(0.279); }
+  33.333% { transform: translate(49.523cqw, 21.081cqw) rotate(4.5763rad) scaleX(0.378); }
+  36.111% { transform: translate(49.005cqw, 21.34cqw) rotate(4.7322rad) scaleX(0.482); }
+  38.889% { transform: translate(48.453cqw, 21.616cqw) rotate(4.8339rad) scaleX(0.579); }
+  41.667% { transform: translate(47.934cqw, 21.875cqw) rotate(4.9079rad) scaleX(0.662); }
+  44.444% { transform: translate(47.512cqw, 22.086cqw) rotate(4.9667rad) scaleX(0.728); }
+  47.222% { transform: translate(47.236cqw, 22.224cqw) rotate(5.017rad) scaleX(0.774); }
+  50% { transform: translate(47.14cqw, 22.272cqw) rotate(5.0629rad) scaleX(0.799); }
+  52.778% { transform: translate(47.236cqw, 22.224cqw) rotate(5.1072rad) scaleX(0.800); }
+  55.556% { transform: translate(47.512cqw, 22.086cqw) rotate(5.1527rad) scaleX(0.779); }
+  58.333% { transform: translate(47.934cqw, 21.875cqw) rotate(5.2021rad) scaleX(0.736); }
+  61.111% { transform: translate(48.453cqw, 21.616cqw) rotate(5.2594rad) scaleX(0.673); }
+  63.889% { transform: translate(49.005cqw, 21.34cqw) rotate(5.3306rad) scaleX(0.592); }
+  66.667% { transform: translate(49.523cqw, 21.081cqw) rotate(5.4272rad) scaleX(0.497); }
+  69.444% { transform: translate(49.946cqw, 20.869cqw) rotate(5.5728rad) scaleX(0.393); }
+  72.222% { transform: translate(50.222cqw, 20.731cqw) rotate(5.8217rad) scaleX(0.292); }
+  75% { transform: translate(50.318cqw, 20.683cqw) rotate(6.2832rad) scaleX(0.218); }
+  77.778% { transform: translate(50.222cqw, 20.731cqw) rotate(6.9465rad) scaleX(0.212); }
+  80.556% { transform: translate(49.946cqw, 20.869cqw) rotate(7.4467rad) scaleX(0.279); }
+  83.333% { transform: translate(49.523cqw, 21.081cqw) rotate(7.7179rad) scaleX(0.378); }
+  86.111% { transform: translate(49.005cqw, 21.34cqw) rotate(7.8738rad) scaleX(0.482); }
+  88.889% { transform: translate(48.453cqw, 21.616cqw) rotate(7.9755rad) scaleX(0.579); }
+  91.667% { transform: translate(47.934cqw, 21.875cqw) rotate(8.0495rad) scaleX(0.662); }
+  94.444% { transform: translate(47.512cqw, 22.086cqw) rotate(8.1083rad) scaleX(0.728); }
+  97.222% { transform: translate(47.236cqw, 22.224cqw) rotate(8.1586rad) scaleX(0.774); }
+  100% { transform: translate(47.14cqw, 22.272cqw) rotate(8.2044rad) scaleX(0.799); }
+}
+@keyframes k-near-upper {
+  0% { transform: translate(27.773cqw, 22.072cqw) rotate(0.3906rad); }
+  2.778% { transform: translate(27.773cqw, 22.072cqw) rotate(0.4053rad); }
+  5.556% { transform: translate(27.773cqw, 22.072cqw) rotate(0.3903rad); }
+  8.333% { transform: translate(27.773cqw, 22.072cqw) rotate(0.3467rad); }
+  11.111% { transform: translate(27.773cqw, 22.072cqw) rotate(0.278rad); }
+  13.889% { transform: translate(27.773cqw, 22.072cqw) rotate(0.1893rad); }
+  16.667% { transform: translate(27.773cqw, 22.072cqw) rotate(0.0877rad); }
+  19.444% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.0191rad); }
+  22.222% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.124rad); }
+  25% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.2208rad); }
+  27.778% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.3053rad); }
+  30.556% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.3751rad); }
+  33.333% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.43rad); }
+  36.111% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.4716rad); }
+  38.889% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.5026rad); }
+  41.667% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.5266rad); }
+  44.444% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.5473rad); }
+  47.222% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.5677rad); }
+  50% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.5902rad); }
+  52.778% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.6158rad); }
+  55.556% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.6446rad); }
+  58.333% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.675rad); }
+  61.111% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.7033rad); }
+  63.889% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.7238rad); }
+  66.667% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.7279rad); }
+  69.444% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.7062rad); }
+  72.222% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.6524rad); }
+  75% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.5669rad); }
+  77.778% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.4567rad); }
+  80.556% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.3305rad); }
+  83.333% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.1965rad); }
+  86.111% { transform: translate(27.773cqw, 22.072cqw) rotate(-0.0621rad); }
+  88.889% { transform: translate(27.773cqw, 22.072cqw) rotate(0.0656rad); }
+  91.667% { transform: translate(27.773cqw, 22.072cqw) rotate(0.18rad); }
+  94.444% { transform: translate(27.773cqw, 22.072cqw) rotate(0.2753rad); }
+  97.222% { transform: translate(27.773cqw, 22.072cqw) rotate(0.3466rad); }
+  100% { transform: translate(27.773cqw, 22.072cqw) rotate(0.3906rad); }
+}
+@keyframes k-near-fore {
+  0% { transform: translate(30.222cqw, 31.718cqw) rotate(-0.3048rad); }
+  2.778% { transform: translate(30.066cqw, 31.743cqw) rotate(-0.3175rad); }
+  5.556% { transform: translate(30.226cqw, 31.718cqw) rotate(-0.3477rad); }
+  8.333% { transform: translate(30.686cqw, 31.632cqw) rotate(-0.3929rad); }
+  11.111% { transform: translate(31.405cqw, 31.455cqw) rotate(-0.4485rad); }
+  13.889% { transform: translate(32.311cqw, 31.154cqw) rotate(-0.5085rad); }
+  16.667% { transform: translate(33.312cqw, 30.713cqw) rotate(-0.5675rad); }
+  19.444% { transform: translate(34.31cqw, 30.142cqw) rotate(-0.6214rad); }
+  22.222% { transform: translate(35.225cqw, 29.482cqw) rotate(-0.6687rad); }
+  25% { transform: translate(36.004cqw, 28.79cqw) rotate(-0.7096rad); }
+  27.778% { transform: translate(36.626cqw, 28.127cqw) rotate(-0.7456rad); }
+  30.556% { transform: translate(37.097cqw, 27.54cqw) rotate(-0.7781rad); }
+  33.333% { transform: translate(37.438cqw, 27.057cqw) rotate(-0.808rad); }
+  36.111% { transform: translate(37.678cqw, 26.68cqw) rotate(-0.8348rad); }
+  38.889% { transform: translate(37.847cqw, 26.392cqw) rotate(-0.857rad); }
+  41.667% { transform: translate(37.972cqw, 26.165cqw) rotate(-0.8725rad); }
+  44.444% { transform: translate(38.075cqw, 25.967cqw) rotate(-0.8788rad); }
+  47.222% { transform: translate(38.172cqw, 25.77cqw) rotate(-0.8741rad); }
+  50% { transform: translate(38.275cqw, 25.551cqw) rotate(-0.857rad); }
+  52.778% { transform: translate(38.386cqw, 25.298cqw) rotate(-0.8273rad); }
+  55.556% { transform: translate(38.503cqw, 25.011cqw) rotate(-0.7854rad); }
+  58.333% { transform: translate(38.617cqw, 24.705cqw) rotate(-0.7334rad); }
+  61.111% { transform: translate(38.715cqw, 24.416cqw) rotate(-0.6742rad); }
+  63.889% { transform: translate(38.781cqw, 24.206cqw) rotate(-0.6127rad); }
+  66.667% { transform: translate(38.794cqw, 24.163cqw) rotate(-0.5552rad); }
+  69.444% { transform: translate(38.725cqw, 24.386cqw) rotate(-0.5089rad); }
+  72.222% { transform: translate(38.533cqw, 24.933cqw) rotate(-0.4779rad); }
+  75% { transform: translate(38.168cqw, 25.778cqw) rotate(-0.4608rad); }
+  77.778% { transform: translate(37.594cqw, 26.816cqw) rotate(-0.4513rad); }
+  80.556% { transform: translate(36.801cqw, 27.919cqw) rotate(-0.4426rad); }
+  83.333% { transform: translate(35.815cqw, 28.97cqw) rotate(-0.4294rad); }
+  86.111% { transform: translate(34.693cqw, 29.883cqw) rotate(-0.4093rad); }
+  88.889% { transform: translate(33.523cqw, 30.604cqw) rotate(-0.3831rad); }
+  91.667% { transform: translate(32.404cqw, 31.118cqw) rotate(-0.3539rad); }
+  94.444% { transform: translate(31.433cqw, 31.447cqw) rotate(-0.3273rad); }
+  97.222% { transform: translate(30.688cqw, 31.631cqw) rotate(-0.3091rad); }
+  100% { transform: translate(30.222cqw, 31.718cqw) rotate(-0.3048rad); }
+}
 
 /* ------------------------------------------------------------------ narrow screens */
 @media (max-width: 820px) {
@@ -474,7 +739,7 @@ a.inline:hover { text-decoration-thickness: 2px; }
   .hero { height: 130vh; }
   .moon { right: 6vw; top: 12vh; height: 13vh; }
   .cloud.c1 { height: 8vh; top: 16vh; } .cloud.c2 { height: 7vh; top: 27vh; }
-  .mountains { height: 26vh; bottom: 22vh; left: -12vw; }
+  .bluffs { height: 12vh; left: calc(50vw - 60vh); bottom: 24vh; }
   .pines.p1 { height: 18vh; } .pines.p2 { height: 15vh; }
   .kayak { left: 10vw; bottom: 9.6vh; --run: 145vw; }
   .fern.f1 { height: 18vh; } .fern.f4 { height: 19vh; }
@@ -506,7 +771,7 @@ a.inline:hover { text-decoration-thickness: 2px; }
   .js .skillmap.picked .pin-tag:not(.on) { opacity: 1; background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--cream)) 38%, transparent); }
   .js .skillmap.picked .project:not(.on) { color: var(--text); }
   .campfire { height: 112vh; }
-  .camp-ground { --h: 46vh; --side: .14; }
+  .camp-ground, .camp-props { --h: 46vh; --side: .14; }
 }
 
 /* ------------------------------------------------------------------ performance */

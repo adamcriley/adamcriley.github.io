@@ -53,7 +53,7 @@
       <div class="d moon" style="--dx:-10px; --dy:12vh; --ds:.04; --px:3"><img src="assets/art/moon.webp" alt=""></div>
       <div class="d cloud c1" style="--dx:-16px; --dy:-8vh; --ds:.1; --px:-6"><img src="assets/art/cloud-a.webp" alt=""></div>
       <div class="d cloud c2" style="--dx:-22px; --dy:-6vh; --ds:.12; --px:6"><img src="assets/art/cloud-a.webp" alt=""></div>
-      <div class="d mountains" style="--dx:-18px; --dy:-3vh; --ds:.14; --px:-6"><img src="assets/art/mountains.webp" alt=""></div>
+      <div class="d bluffs" style="--dx:-18px; --dy:-3vh; --ds:.14; --px:-3"><img src="assets/art/bluffs.webp" srcset="assets/art/bluffs-sm.webp 1200w, assets/art/bluffs.webp 2400w" sizes="(max-width: 820px) 120vh, 112vw" width="2400" height="240" alt=""></div>
       <div class="d hill" style="--dx:-28px; --dy:3vh; --ds:.25; --px:0"></div>
       <div class="d pines p1" style="--dx:-34px; --dy:6vh; --ds:.4; --px:-9"><img src="assets/art/pines-a.webp" alt=""></div>
       <div class="d pines p2" style="--dx:-34px; --dy:6vh; --ds:.4; --px:9"><img src="assets/art/pines-b.webp" alt=""></div>
@@ -66,7 +66,16 @@
     </div>
 
     <div class="scenery front" aria-hidden="true">
-      <div class="d kayak" style="--dx:-40px; --dy:4vh; --ds:.1"><i></i></div>
+      <div class="d kayak" style="--dx:-40px; --dy:4vh; --ds:.1"><div class="rig">
+        <img class="paddle-far" src="assets/art/kayak-paddle-far.webp" width="257" height="61" alt="">
+        <img class="far upper" src="assets/art/kayak-arm-far-upper.webp" width="133" height="185" alt="">
+        <img class="far fore" src="assets/art/kayak-arm-far-fore.webp" width="241" height="110" alt="">
+        <img class="body" src="assets/art/kayak-body.webp" width="900" height="427" alt="">
+        <img class="paddle-near shaft" src="assets/art/kayak-paddle-near.webp" width="256" height="61" alt="">
+        <img class="near upper" src="assets/art/kayak-arm-upper.webp" width="133" height="185" alt="">
+        <img class="near fore" src="assets/art/kayak-arm-fore.webp" width="241" height="110" alt="">
+        <img class="paddle-near blade" src="assets/art/kayak-paddle-near.webp" width="256" height="61" alt="">
+      </div></div>
       <div class="d wave w2" style="--dx:-48px; --dy:8vh; --ds:.3; --px:0"><i></i></div>
       <div class="d wave w3" style="--dx:-64px; --dy:12vh; --ds:.4; --px:0"><i></i></div>
     </div>
@@ -315,6 +324,10 @@
     <div class="camp-ground" aria-hidden="true">
       <img class="night" alt="" decoding="async" width="2430" height="884" sizes="(max-width: 820px) 128vh, max(215vh, 104vw)" srcset="assets/art/camp-night-sm.webp 1336w, assets/art/camp-night.webp 2430w" src="assets/art/camp-night.webp">
       <img class="lit" alt="" decoding="async" width="1140" height="684" sizes="(max-width: 820px) 60vh, max(101vh, 49vw)" srcset="assets/art/camp-lit-sm.webp 627w, assets/art/camp-lit.webp 1140w" src="assets/art/camp-lit.webp">
+    </div>
+    <div class="camp-props" aria-hidden="true">
+      <div class="dog bernoulli"><img class="night" src="assets/art/bernoulli-night.webp" width="660" height="406" alt="" decoding="async"><img class="lit" src="assets/art/bernoulli-lit.webp" width="660" height="406" alt="" decoding="async"></div>
+      <div class="dog francis"><img class="night" src="assets/art/francis-night.webp" width="370" height="296" alt="" decoding="async"><img class="lit" src="assets/art/francis-lit.webp" width="370" height="296" alt="" decoding="async"></div>
     </div>
     <canvas class="layer embers" data-particles="embers" aria-hidden="true"></canvas>
     <p class="footnote">© 2026 Adam Riley</p>
