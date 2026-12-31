@@ -427,7 +427,7 @@ a.inline:hover { text-decoration-thickness: 2px; }
 .cta-row { display: flex; justify-content: center; flex-wrap: wrap; }
 /* Two pictures of the same ground: one at night, one lit by the fire. --h sets the height of
    both, and the 18% keeps the fire on the left at every width. <img>s so the browser can pick
-   a size and unpack them early. */
+   a size; they load a screen or two ahead and decode off the main thread. */
 .camp-ground, .camp-props {
   --h: max(78vh, 38vw); --w: calc(var(--h) * 2.749); --side: .18;
   position: absolute; left: calc((100vw - var(--w)) * var(--side)); bottom: 0; width: var(--w); height: var(--h);

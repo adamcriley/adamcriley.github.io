@@ -94,8 +94,9 @@
   }
 
   /* Per-element progress. Runs while anything is moving, because a pinned track
-     keeps gliding (eased) after the scroll event that moved it. */
-  function readLocals() {
+     keeps gliding (eased) after the scroll event that moved it. Measured at the
+     start of a frame, before any style is written, so the browser lays out once. */
+  function measureLocals() {
     var sideways = !narrow.matches && !reduced;
     var vals = locals.map(function (el) {
       var r = el.getBoundingClientRect();
@@ -103,6 +104,9 @@
       var span = el.dataset.range ? vh * parseFloat(el.dataset.range) : Math.min(r.height, vh) * 0.9;
       return clamp((vh - r.top) / span, 0, 1);
     });
+    return vals;
+  }
+  function applyLocals(vals) {
     vals.forEach(function (lp, i) {
       var v = lp.toFixed(3), el = locals[i];
       if (el._lp !== v) { el._lp = v; el.style.setProperty('--lp', v); }
@@ -133,6 +137,7 @@
     lastT = t;
     var ease = reduced ? 1 : 1 - Math.pow(touch ? 0.78 : 0.88, dt / 16.7);
     var moving = false;
+    var lps = measureLocals();
     scenes.forEach(function (s, i) {
       var st = state[i], d = st.target - st.cur;
       if (d === 0) return;
@@ -146,7 +151,7 @@
       applyPointer();
       moving = true;
     }
-    readLocals();
+    applyLocals(lps);
     if (moving) requestAnimationFrame(frame); else running = false;
   }
 
