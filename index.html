@@ -352,9 +352,12 @@
       <img class="night" alt="" decoding="async" width="2430" height="884" sizes="(max-width: 820px) 128vh, max(215vh, 104vw)" srcset="assets/art/camp-night-sm.webp 1336w, assets/art/camp-night.webp 2430w" src="assets/art/camp-night.webp">
       <img class="lit" alt="" decoding="async" width="1140" height="684" sizes="(max-width: 820px) 60vh, max(101vh, 49vw)" srcset="assets/art/camp-lit-sm.webp 627w, assets/art/camp-lit.webp 1140w" src="assets/art/camp-lit.webp">
     </div>
-    <div class="camp-props" aria-hidden="true">
-      <div class="dog bernoulli"><img class="night" src="assets/art/bernoulli-night.webp" width="660" height="406" alt="" decoding="async"><img class="lit" src="assets/art/bernoulli-lit.webp" width="660" height="406" alt="" decoding="async"></div>
-      <div class="dog francis"><img class="night" src="assets/art/francis-night.webp" width="370" height="296" alt="" decoding="async"><img class="lit" src="assets/art/francis-lit.webp" width="370" height="296" alt="" decoding="async"></div>
+    <!-- things to tap: the dogs perk up and say their names; the marshmallow toasts a step at a time -->
+    <div class="camp-props">
+      <button class="dog bernoulli" type="button" aria-label="Bernoulli"><span class="pose"><img class="night" src="assets/art/bernoulli-night.webp" width="660" height="406" alt="" decoding="async"><img class="lit" src="assets/art/bernoulli-lit.webp" width="660" height="406" alt="" decoding="async"></span><span class="dog-name" aria-hidden="true">Bernoulli</span></button>
+      <button class="dog francis" type="button" aria-label="Francis"><span class="pose"><img class="night" src="assets/art/francis-night.webp" width="370" height="296" alt="" decoding="async"><img class="lit" src="assets/art/francis-lit.webp" width="370" height="296" alt="" decoding="async"></span><span class="dog-name" aria-hidden="true">Francis</span></button>
+      <button class="mallow" type="button" aria-label="Toast the marshmallow" data-step="0"><img class="s0" src="assets/art/marshmallow-0.webp" width="300" height="386" alt="" decoding="async"><img class="s1" src="assets/art/marshmallow-1.webp" width="300" height="386" alt="" decoding="async" loading="lazy"><img class="s2" src="assets/art/marshmallow-2.webp" width="300" height="386" alt="" decoding="async" loading="lazy"><img class="s3" src="assets/art/marshmallow-3.webp" width="300" height="386" alt="" decoding="async" loading="lazy"><img class="s4" src="assets/art/marshmallow-4.webp" width="300" height="386" alt="" decoding="async" loading="lazy"></button>
+      <p class="sr-only" id="camp-say" aria-live="polite"></p>
     </div>
     <canvas class="layer embers" data-particles="embers" aria-hidden="true"></canvas>
     <p class="footnote">© 2026 Adam Riley</p>
@@ -364,5 +367,6 @@
 </main>
 
 <script src="js/scroll.js"></script>
+<script src="js/camp.js"></script>
 </body>
 </html>
