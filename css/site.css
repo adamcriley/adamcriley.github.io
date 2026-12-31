@@ -830,6 +830,7 @@ a.inline:hover { text-decoration-thickness: 2px; }
   .windows { aspect-ratio: auto; display: grid; gap: 2.2rem; }
   .window, .window.back, .window.front { position: relative; inset: auto; width: 100%; }
   .window img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
+  .window.front img { aspect-ratio: auto; }
   .grid, .grid.two { grid-template-columns: 1fr; }
   .feature.game { grid-template-columns: 1fr; }
   .shot { width: 170px; justify-self: center; }
