@@ -151,7 +151,7 @@ At the moment there is no scenery between the hero and the campfire, only the se
 
 - [x] Retake the Suitless screenshots that show the hero as "Wren". The hero has no name now. In `assets/suitless/`: `screen-battle`. In `assets/suitless/devlog/`: `battle`, `scene`.
 - [x] (Already fixed in the game: the gold dot now shows only on new entries.) In the Suitless repo, the journal shows two bullets on every line. Fix that, then retake `journal`.
-- [ ] Swap `card-masterpiece` in "A lawyer, an AI and a card game". It looks glossy and 3D beside the other two cards.
+- [x] (Swapped for The Old Oak, `card-oldoak`.) Swap `card-masterpiece` in "A lawyer, an AI and a card game". It looks glossy and 3D beside the other two cards.
 - [x] Replace the Cryptmas picture (`cryptmas.webp`) with a real screenshot of a puzzle.
 - [x] Clean the specks off the Lionstone badge and export it larger than 240 px.
 - [x] Adam confirmed (December 30, 2026) that the "ACR" tab and the "KM" icon in the Westlaw screenshots are fine to show publicly.
