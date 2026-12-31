@@ -21,6 +21,8 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/atkinson-next.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/art/sky.webp" media="(min-width: 821px) and (pointer: fine)">
   <link rel="preload" as="image" href="assets/art/sky-sm.webp" media="(max-width: 820px), (pointer: coarse)">
+  <link rel="preload" as="image" href="assets/art/hill.webp" media="(min-width: 821px) and (pointer: fine)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/art/hill-sm.webp" media="(max-width: 820px), (pointer: coarse)" fetchpriority="high">
   <link rel="stylesheet" href="css/site.css">
 </head>
 
@@ -52,13 +54,13 @@
     <canvas class="layer stars" data-particles="stars" aria-hidden="true"></canvas>
 
     <div class="scenery" aria-hidden="true">
-      <div class="d moon" style="--dx:-10px; --dy:12vh; --ds:.04; --px:3"><img src="assets/art/moon.webp" alt=""></div>
-      <div class="d cloud c1" style="--dx:-16px; --dy:-8vh; --ds:.1; --px:-6"><img src="assets/art/cloud-a.webp" alt=""></div>
-      <div class="d cloud c2" style="--dx:-22px; --dy:-6vh; --ds:.12; --px:6"><img src="assets/art/cloud-b.webp" alt=""></div>
-      <div class="d bluffs" style="--dx:-18px; --dy:-3vh; --ds:.14; --px:-3"><img src="assets/art/bluffs.webp" srcset="assets/art/bluffs-sm.webp 1200w, assets/art/bluffs.webp 2400w" sizes="(max-width: 820px) 120vh, 112vw" width="2400" height="240" alt=""></div>
+      <div class="d moon" style="--dx:-10px; --dy:12vh; --ds:.04; --px:3"><img src="assets/art/moon.webp" width="328" height="332" alt=""></div>
+      <div class="d cloud c1" style="--dx:-16px; --dy:-8vh; --ds:.1; --px:-6"><img src="assets/art/cloud-a.webp" srcset="assets/art/cloud-a-sm.webp 400w, assets/art/cloud-a.webp 725w" sizes="(max-width: 820px) 18vh, 34vh" width="725" height="326" alt=""></div>
+      <div class="d cloud c2" style="--dx:-22px; --dy:-6vh; --ds:.12; --px:6"><img src="assets/art/cloud-b.webp" srcset="assets/art/cloud-b-sm.webp 400w, assets/art/cloud-b.webp 725w" sizes="(max-width: 820px) 16vh, 27vh" width="725" height="267" alt=""></div>
+      <div class="d bluffs" style="--dx:-18px; --dy:-3vh; --ds:.14; --px:-3"><img src="assets/art/bluffs.webp" srcset="assets/art/bluffs-sm.webp 1200w, assets/art/bluffs-md.webp 1600w, assets/art/bluffs.webp 2400w" sizes="(max-width: 820px) 120vh, 112vw" width="2400" height="240" alt=""></div>
       <div class="d hill" style="--dx:-28px; --dy:3vh; --ds:.25; --px:0"></div>
-      <div class="d pines p1" style="--dx:-34px; --dy:6vh; --ds:.4; --px:-9"><img src="assets/art/pines-a.webp" alt=""></div>
-      <div class="d pines p2" style="--dx:-34px; --dy:6vh; --ds:.4; --px:9"><img src="assets/art/pines-b.webp" alt=""></div>
+      <div class="d pines p1" style="--dx:-34px; --dy:6vh; --ds:.4; --px:-9"><img src="assets/art/pines-a.webp" srcset="assets/art/pines-a-sm.webp 240w, assets/art/pines-a.webp 429w" sizes="(max-width: 820px) 14vh, 19vh" width="429" height="560" alt=""></div>
+      <div class="d pines p2" style="--dx:-34px; --dy:6vh; --ds:.4; --px:9"><img src="assets/art/pines-b.webp" srcset="assets/art/pines-b-sm.webp 248w, assets/art/pines-b.webp 443w" sizes="(max-width: 820px) 12vh, 15vh" width="443" height="560" alt=""></div>
       <div class="d wave w1" style="--dx:-30px; --dy:6vh; --ds:.2; --px:0"><i></i></div>
     </div>
 
@@ -72,7 +74,7 @@
         <img class="paddle-far" src="assets/art/kayak-paddle-far.webp" width="257" height="61" alt="">
         <img class="far upper" src="assets/art/kayak-arm-far-upper.webp" width="133" height="185" alt="">
         <img class="far fore" src="assets/art/kayak-arm-far-fore.webp" width="241" height="110" alt="">
-        <img class="body" src="assets/art/kayak-body.webp" width="900" height="427" alt="">
+        <img class="body" src="assets/art/kayak-body.webp" srcset="assets/art/kayak-body-sm.webp 480w, assets/art/kayak-body.webp 900w" sizes="(max-width: 820px) 190px, min(21vw, 330px)" width="900" height="427" alt="">
         <img class="paddle-near shaft" src="assets/art/kayak-paddle-near.webp" width="256" height="61" alt="">
         <img class="near upper" src="assets/art/kayak-arm-upper.webp" width="133" height="185" alt="">
         <img class="near fore" src="assets/art/kayak-arm-fore.webp" width="241" height="110" alt="">
@@ -100,7 +102,7 @@
     <div class="col-side reveal">
       <h2>About me</h2>
       <figure class="portrait">
-        <img src="assets/portrait.webp" alt="Adam Riley, smiling, in browline glasses and a navy suit" width="720" height="720" loading="lazy" decoding="async">
+        <img src="assets/portrait.webp" srcset="assets/portrait-sm.webp 480w, assets/portrait.webp 720w" sizes="256px" alt="Adam Riley, smiling, in browline glasses and a navy suit" width="720" height="720" loading="lazy" decoding="async">
       </figure>
     </div>
     <div class="col-main">
@@ -112,7 +114,7 @@
   <div class="trip shore" data-local aria-hidden="true">
     <img class="sc grass-l" src="assets/art/grass-left.webp" width="700" height="665" alt="" loading="lazy" decoding="async" srcset="assets/art/grass-left-sm.webp 360w, assets/art/grass-left.webp 700w" sizes="(max-width: 820px) 16vh, 26vh">
     <img class="sc rocks" src="assets/art/rocks.webp" width="723" height="249" alt="" loading="lazy" decoding="async" srcset="assets/art/rocks-sm.webp 380w, assets/art/rocks.webp 723w" sizes="(max-width: 820px) 22vh, 36vh">
-    <img class="sc grass-r" src="assets/art/grass-right.webp" width="700" height="665" alt="" loading="lazy" decoding="async" srcset="assets/art/grass-right-sm.webp 360w, assets/art/grass-right.webp 700w" sizes="(max-width: 820px) 16vh, 22vh">
+    <img class="sc grass-r" src="assets/art/grass-right.webp" width="700" height="594" alt="" loading="lazy" decoding="async" srcset="assets/art/grass-right-sm.webp 360w, assets/art/grass-right.webp 700w" sizes="(max-width: 820px) 16vh, 22vh">
   </div>
 </section>
 
@@ -129,7 +131,7 @@
     </div>
     <div class="windows" data-local>
       <figure class="window back">
-        <img src="assets/westlaw/deep-research.webp" width="1231" height="583" alt="Westlaw Advantage Deep Research: a report answering a question about failure-to-hire discrimination, with a linked table of contents and cited statutes" loading="lazy">
+        <img src="assets/westlaw/deep-research.webp" srcset="assets/westlaw/deep-research-sm.webp 800w, assets/westlaw/deep-research.webp 1231w" sizes="(max-width: 820px) 90vw, 784px" width="1231" height="583" alt="Westlaw Advantage Deep Research: a report answering a question about failure-to-hire discrimination, with a linked table of contents and cited statutes" loading="lazy">
         <figcaption>Deep Research</figcaption>
       </figure>
       <figure class="window front">
