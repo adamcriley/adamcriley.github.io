@@ -193,9 +193,10 @@ canvas.layer { width: 100%; height: 100%; }
 .kayak .near.upper { transform: translate(27.773cqw, 22.072cqw) rotate(0.3906rad); animation-name: k-near-upper; }
 .kayak .near.fore { transform: translate(30.222cqw, 31.718cqw) rotate(-0.3048rad); animation-name: k-near-fore; }
 .hero .fireflies { transform: translate3d(calc(var(--mx) * -60px), calc(var(--p, 0) * 18vh), 0); }
-.fern { transform-origin: 50% 100%; }
-.fern.f1 { left: -3vw; bottom: -5vh; height: 26vh; }
-.fern.f4 { right: -3vw; bottom: -5vh; height: 28vh; }
+/* shore plants from Lake Pepin in the two front corners: two different clumps, never one mirrored */
+.grass { transform-origin: 50% 100%; }
+.grass.left { left: -3vw; bottom: -5vh; height: 26vh; }
+.grass.right { right: -3vw; bottom: -5vh; height: 23vh; }
 
 .hero-title::before {
   content: ''; position: absolute; inset: -22% -14%; z-index: -1; border-radius: 50%;
@@ -742,7 +743,7 @@ a.inline:hover { text-decoration-thickness: 2px; }
   .bluffs { height: 12vh; left: calc(50vw - 60vh); bottom: 24vh; }
   .pines.p1 { height: 18vh; } .pines.p2 { height: 15vh; }
   .kayak { left: 10vw; bottom: 9.6vh; --run: 145vw; }
-  .fern.f1 { height: 18vh; } .fern.f4 { height: 19vh; }
+  .grass.left { height: 17vh; } .grass.right { height: 15vh; }
   .windows { aspect-ratio: auto; display: grid; gap: 2.2rem; }
   .window, .window.back, .window.front { position: relative; inset: auto; width: 100%; }
   .window img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
