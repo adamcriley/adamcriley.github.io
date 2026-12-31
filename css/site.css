@@ -58,6 +58,8 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.05; margin: 0 0 .5em; letter-spacing: -.01em; }
 h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
 h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+/* a heading and its lead line read as one unit */
+h2:has(+ .lead) { margin-bottom: .2em; }
 p { margin: 0 0 1.1em; }
 .lead { font-size: clamp(1.15rem, 1.6vw, 1.35rem); color: #f0f4f1; }
 strong { color: var(--accent); font-weight: 600; }
@@ -130,7 +132,6 @@ canvas.layer { width: 100%; height: 100%; }
 /* The shadow belongs to the picture inside, so it is drawn once into the moving
    layer. On the layer itself it would be recalculated for every frame. */
 .d > img { height: 100%; width: auto; max-width: none; filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .35)); }
-/* the dark side of the moon is a navy paper disc, so stars never show through the crescent */
 .moon { right: 12vw; top: 11vh; height: 22vh; }
 .moon > img { filter: drop-shadow(0 0 30px rgba(239, 230, 210, .18)) drop-shadow(3px 5px 4px rgba(0, 0, 0, .35)); }
 /* Ambient motion moves in 24 steps a second, like film, so the GPU rests in between */
@@ -434,7 +435,14 @@ a.inline:hover { text-decoration-thickness: 2px; }
   transform: translate3d(0, calc((1 - var(--lp, 0)) * 16vh), 0);
 }
 .camp-ground img { position: absolute; left: 0; bottom: 0; max-width: none; height: 100%; width: 100%; }
-.camp-ground .lit, .camp-props .lit { animation: flicker 5s steps(60) infinite; }
+.camp-ground .lit, .camp-props .lit { animation: glow 9s steps(108) infinite; }
+.camp-ground .lit { filter: brightness(1.18) saturate(1.12); }
+/* warm light around the fire, at the fire's spot in camp-night.webp; it breathes with the lit pictures */
+.camp-ground::after {
+  content: ""; position: absolute; left: 9.1%; top: 38.7%; width: 22%; height: 60%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 170, 70, .55), rgba(255, 130, 40, .22) 45%, rgba(255, 120, 40, 0));
+  mix-blend-mode: screen; animation: glow 9s steps(108) infinite;
+}
 .camp-ground .lit { width: 46.914%; height: 77.376%; }
 /* The dogs: each a night and a firelit picture made by tools/night_grade.py, placed in
    percent of camp-night.webp (2430 x 884) so they stay put on the ground at every width */
@@ -465,15 +473,16 @@ a.inline:hover { text-decoration-thickness: 2px; }
   box-shadow: 2px 3px 0 rgba(0, 0, 0, .35); opacity: 0; transition: opacity .25s;
 }
 .dog.said .dog-name { opacity: 1; }
-/* The marshmallow, propped on the log with its tip over the fire. Five pictures of the same
+/* The marshmallow, its stick leaning on the left log and its tip over the fire. Five pictures of the same
    size; data-step shows one. In percent of camp-night.webp, like the dogs. */
-.camp-props .mallow { left: 10.9%; top: 39.5%; width: 12.8%; }
+.camp-props .mallow { left: 9.1%; top: 33.1%; width: 12.8%; transform-origin: 1% 99%; transform: rotate(14deg); }
 .mallow img { display: block; width: 100%; height: auto; opacity: 0; }
 .mallow img + img { position: absolute; left: 0; top: 0; }
 .mallow[data-step="0"] .s0, .mallow[data-step="1"] .s1, .mallow[data-step="2"] .s2,
 .mallow[data-step="3"] .s3, .mallow[data-step="4"] .s4 { opacity: 1; }
 .mallow[data-step="4"] .s4 { animation: flicker 2s steps(24) infinite; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@keyframes glow { 0%, 100% { opacity: 1; } 30% { opacity: .86; } 55% { opacity: .97; } 75% { opacity: .84; } }
 @keyframes flicker { 0%, 100% { opacity: 1; } 12% { opacity: .86; } 21% { opacity: .97; } 38% { opacity: .8; } 47% { opacity: .95; } 63% { opacity: .84; } 78% { opacity: 1; } 89% { opacity: .88; } }
 .campfire .stars { opacity: .7; }
 .embers { z-index: 2; }
@@ -498,8 +507,9 @@ a.inline:hover { text-decoration-thickness: 2px; }
   transform-origin: 100% 100%;
   transform: translate3d(0, calc((1 - var(--lp, 1)) * 6vh), 0) rotate(-4deg);
 }
-.woods .pine-l { left: -3vw; bottom: clamp(20px, 3vw, 50px); height: 30vh; }
-.woods .pine-r { right: -1vw; bottom: clamp(20px, 3vw, 50px); height: 25vh; }
+/* rooted at the very bottom, so the campfire's hill rises over their trunks */
+.woods .pine-l { left: -3vw; bottom: 0; height: 33vh; }
+.woods .pine-r { right: -1vw; bottom: 0; height: 28vh; }
 /* tablets and small laptops: the margins are narrow, so the scenery stays low */
 @media (min-width: 821px) and (max-width: 1180px) {
   .shore .grass-l { height: 16vh; }
@@ -790,8 +800,8 @@ a.inline:hover { text-decoration-thickness: 2px; }
   .shore .grass-r, .ff-side { display: none; }
   .landing .rocks { right: -6vw; bottom: 12px; height: 6vh; }
   .landing .boat { right: 8vw; bottom: 4.2vh; width: 44vw; }
-  .woods .pine-l { height: 16vh; }
-  .woods .pine-r { height: 13vh; }
+  .woods .pine-l { height: 18vh; }
+  .woods .pine-r { height: 15vh; }
   .camp-moon { left: 6vw; top: 52vh; height: 7vh; }
   .brand, .nav-links .nav-cta { display: inline-flex; align-items: center; min-height: 44px; }
   .nav-links { gap: .4rem; }
